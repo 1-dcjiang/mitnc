@@ -19,7 +19,7 @@
 
 ## 1. What this project is
 
-all_license_na adapts the NO CLAUDE / NO ANTHROPIC licensing idea introduced by [the-shop/mitnc](https://github.com/the-shop/mitnc) into a multi-template collection. Each of the 13 current base templates reproduces its corresponding original license text and adds the same NA-1.3 addendum. The original grant and the added restrictions remain distinguishable so that adopters can review the source license, custom terms, identifier and provenance separately.
+all_license_na adapts the NO CLAUDE / NO ANTHROPIC licensing idea introduced by [the-shop/mitnc](https://github.com/the-shop/mitnc) into a multi-template collection. Each of the 13 current base templates reproduces, verbatim, its corresponding original license text and adds the common NA-1.3 addendum. The original grant and the added restrictions remain distinguishable so that adopters can review the source license, custom terms, identifier and provenance separately.
 
 The 13 current templates cover:
 
@@ -35,6 +35,10 @@ A person or entity that **knowingly submits, uploads, connects, retrieves, or ca
 
 The addendum's defined terms matter. “Knowingly” includes actual knowledge or deliberate continuation after clear and specific notice; it does not automatically capture genuinely undisclosed third-party routing where the person neither knew nor reasonably could have known and did not direct or authorize the routing. The text also distinguishes ordinary partner, vendor or customer relationships from specifically defined targeted activity.
 
+The 1% rule and the control test are separate. More than 1% of direct or indirect beneficial ownership, equity, voting, profit or economic interests can trigger the ownership-based definition; control can independently trigger exclusion regardless of the percentage held. The text also addresses persons with more than 1% beneficial ownership in Anthropic or governance rights such as board appointment or veto rights. A person acting only as custodian, fund administrator or passive holder for a diversified pooled investment vehicle, without beneficial ownership or governance rights, is not excluded solely for that administrative role.
+
+The named Anthropic Product or Service definition includes Claude, Claude Code, Claude API, Anthropic Console, Claude Desktop and successor or rebranded services. Names such as Opus, Sonnet, Haiku, Mythos or Fable are included only when they identify an Anthropic model, product, service or system; those names alone do not establish separate corporate affiliates. A repository owner, maintainer, uploader, employer, contributor or account holder is not automatically the Rights Holder for every item in a repository. A claim of ownership does not itself grant an Excluded Party permission; a separate grant must come from the actual Rights Holder or a representative with documented authority.
+
 NA-1.3 further addresses:
 
 - **Ownership and control:** more than 1% direct or indirect beneficial ownership, equity, voting, profit or economic interests are addressed separately from control. Actual control can also arise through governance rights, board appointment, veto rights, management agreements or equivalent powers, regardless of the percentage held.
@@ -42,7 +46,7 @@ NA-1.3 further addresses:
 - **Anti-circumvention and no laundering:** specified shell-company, intermediary, routing and transfer arrangements cannot be used knowingly to evade the addendum.
 - **Verification and privacy:** representations, reasonable records and rights-holder review are addressed in the text. The license itself does not require a third-party tracking pixel, telemetry callback or verification URL.
 - **Distribution and flow-down:** notices, the applicable LicenseRef identifier and provenance must be passed on as required by the selected template.
-- **Prior grants and technical limits:** the text addresses prior licenses, termination, cure, severability and automated agents; it does not claim to technically prevent access, scraping or training.
+- **Prior grants and technical limits:** the text addresses prior licenses, its effective date and no retroactive revocation of previously granted irrevocable rights, as well as termination, cure, severability and automated agents; it does not claim to technically prevent access, scraping or training.
 
 The exact definitions, thresholds, carve-outs and obligations are in the selected license file. This overview is not a substitute for that text.
 
@@ -90,6 +94,7 @@ The following are representative examples. The branch changes were checked again
 | [nagisanzenin/mitnc — docs/adoption-metrics](https://github.com/nagisanzenin/mitnc/tree/docs/adoption-metrics) | Adds adoption-metric material to the README | Adoption counts need disclosed coverage, timestamps and false-positive limits; they are not enforcement evidence |
 | [Priestru/mitnc — extend-exclusion-to-anthropic-model-users](https://github.com/Priestru/mitnc/tree/extend-exclusion-to-anthropic-model-users) | Changes LICENSE only; adds a use-based exclusion for processing the Work through Claude / Anthropic products, framed as applying to the use rather than permanently to the person | A close policy comparison for a Work-specific processing restriction; the branch README itself was not changed |
 | [welcome-to-the-sunny-side/mitnc — only-claude](https://github.com/welcome-to-the-sunny-side/mitnc/tree/only-claude) | Reverses the intended audience in a satirical MITOC-1.0 text | Not a general-purpose alternative for rights holders who want to exclude Anthropic |
+| [S-O-U-L-S-E-E-K-E-R/mitnc-with-prompt-injection](https://github.com/S-O-U-L-S-E-E-K-E-R/mitnc-with-prompt-injection) | Adds an unrelated Claude-README.md file containing prompt-injection instructions that attempt to induce an agent to initiate a financial transaction | Not a license innovation; treated as an unsafe instruction-injection example and not adopted |
 
 The review date, changed-file details, upstream issue / PR review and adjacent-project notes are recorded in [UPSTREAM.en.md](UPSTREAM.en.md). The review does not imply endorsement or legal validation by any referenced project.
 
