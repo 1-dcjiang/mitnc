@@ -46,6 +46,21 @@ This proposal places broader indirect-benefit, data-broker, subcontractor, hoste
 - [PR #33](https://github.com/the-shop/mitnc/pull/33): non-binding CLAUDE.md notice; not a substitute for LICENSE.
 - [PR #34](https://github.com/the-shop/mitnc/pull/34): this project's NA proposal; still unmerged at review time, not upstream-approved.
 
+## Representative branch-level differences checked
+
+The following branch comparisons were checked against each repository's main branch on 2026-12-20. These are representative examples, not a full audit of every fork.
+
+| Repository / branch | Files changed relative to main | Observed difference | Relevance to this project |
+|---|---|---|---|
+| [CipherLaw/mitnc — expand-anthropic-exclusion](https://github.com/CipherLaw/mitnc/tree/expand-anthropic-exclusion) | LICENSE, README.md; 2 commits ahead | Presents MITNC-1.1 wording, expands definitions and gives more detail to targeted activities and result-only/intermediary delivery | Useful comparison for defining when work is commissioned, routed or delivered for Anthropic |
+| [try-works/mitnc — add-optional-tracking](https://github.com/try-works/mitnc/tree/add-optional-tracking) | LICENSE, README.md; 3 commits ahead | Adds optional access-detection / verification-record material and discusses a tracking pixel | The current project documents only an optional self-hosted, non-binding record; it does not embed a third-party endpoint or pixel by default |
+| [delip/mitnc — add_declauded_badge](https://github.com/delip/mitnc/tree/add_declauded_badge) | README.md; 1 commit ahead | Adds a declauded badge | A useful presentation signal, not a change to the license grant |
+| [nagisanzenin/mitnc — docs/adoption-metrics](https://github.com/nagisanzenin/mitnc/tree/docs/adoption-metrics) | README.md; 2 commits ahead | Adds community adoption-metric material | Adoption counts need clear scan coverage, timestamps and false-positive limitations; they are not enforcement evidence |
+| [Priestru/mitnc — extend-exclusion-to-anthropic-model-users](https://github.com/Priestru/mitnc/tree/extend-exclusion-to-anthropic-model-users) | LICENSE only; 1 commit ahead | Adds a use-triggered exclusion when a person processes the Work through Claude / Anthropic products, while stating that the exclusion applies to the use rather than permanently to the person | A close policy comparison for NA-1.3's Work-specific Claude-processing boundary; README was not changed on this branch |
+| [welcome-to-the-sunny-side/mitnc — only-claude](https://github.com/welcome-to-the-sunny-side/mitnc/tree/only-claude) | LICENSE, README.md; 1 commit ahead | Reverses the ordinary audience in a deliberately satirical MITOC-1.0 text, granting to Anthropic while excluding everyone else | Not a general-purpose alternative for projects seeking to exclude Anthropic |
+
+The comparison is based on the branch diffs available at the review date. It does not imply endorsement, legal validation or exhaustive inspection of all repository contents. A branch may change after this review.
+
 ## Fork and adjacent-project comparison
 
 Upstream fork list: [the-shop/mitnc/forks](https://github.com/the-shop/mitnc/forks).
