@@ -4,6 +4,21 @@
 
 本文件记录公开 issues、pull requests、forks 和相邻项目的审查结果，不构成法律意见，也不表示上游或相关项目认可本项目。
 
+## 代表性分支的实际差异检查
+
+以下分支差异以各仓库当时的 main 为比较基准，检查日期为 2026-12-20。这些是代表性案例，并不构成对所有 Fork 的完整审计。
+
+| 仓库 / 分支 | 相对 main 修改的文件 | 实际观察到的变化 | 对本项目的参考意义 |
+|---|---|---|---|
+| [CipherLaw/mitnc — expand-anthropic-exclusion](https://github.com/CipherLaw/mitnc/tree/expand-anthropic-exclusion) | LICENSE、README.md；领先 2 个提交 | 提出 MITNC-1.1 文案，扩展定义，并更详细地描述定向活动、结果交付和中介链 | 可用于比较如何界定为 Anthropic 定向委托、路由或交付作品的情形 |
+| [try-works/mitnc — add-optional-tracking](https://github.com/try-works/mitnc/tree/add-optional-tracking) | LICENSE、README.md；领先 3 个提交 | 增加可选访问检测、验证记录，并讨论追踪像素 | 当前项目仅说明可选的自托管、非绑定记录，不默认嵌入第三方端点或像素 |
+| [delip/mitnc — add_declauded_badge](https://github.com/delip/mitnc/tree/add_declauded_badge) | README.md；领先 1 个提交 | 增加 declauded 徽章 | 属于展示层辅助，不改变许可授权条件 |
+| [nagisanzenin/mitnc — docs/adoption-metrics](https://github.com/nagisanzenin/mitnc/tree/docs/adoption-metrics) | README.md；领先 2 个提交 | 增加社区采用情况统计 | 采用量需要披露扫描覆盖、时间戳和误报局限，不能当作执法证据 |
+| [Priestru/mitnc — extend-exclusion-to-anthropic-model-users](https://github.com/Priestru/mitnc/tree/extend-exclusion-to-anthropic-model-users) | 仅 LICENSE；领先 1 个提交 | 增加使用行为触发：个人通过 Claude / Anthropic 产品处理作品时，就该次作品处理受到排除；条款强调排除针对使用行为，不永久针对个人 | 与 NA-1.3 针对作品的 Claude 处理边界具有直接比较价值；该分支没有同步修改 README |
+| [welcome-to-the-sunny-side/mitnc — only-claude](https://github.com/welcome-to-the-sunny-side/mitnc/tree/only-claude) | LICENSE、README.md；领先 1 个提交 | 以明显讽刺性的 MITOC-1.0 文本反转普通授权对象，只授予 Anthropic，排除其他人 | 不是面向一般项目的排除 Anthropic 替代方案 |
+
+以上比较基于检查日期可见的分支差异，不代表相关项目认可本项目，也不构成法律有效性验证或对全部仓库内容的穷尽审查。分支内容之后仍可能变化。
+
 ## 上游 issue 讨论
 
 - [Issue #7 / PR #7](https://github.com/the-shop/mitnc/pull/7)：专项资助、委托、代理和中介链。应区分普通合作关系与定向支持的具体项目，避免无限扩张排除范围。
