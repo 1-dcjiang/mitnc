@@ -23,9 +23,10 @@ all_license_na 将 [the-shop/mitnc](https://github.com/the-shop/mitnc) 提出的
 
 当前 13 个模板覆盖：
 
-- **宽松许可证及公有领域贡献型文本：** MIT、Apache-2.0、BSD-2-Clause、BSD-3-Clause、BSL-1.0、CC0-1.0 和 Unlicense。
+- **宽松许可证：** MIT、Apache-2.0、BSD-2-Clause、BSD-3-Clause 和 BSL-1.0。
+- **公有领域奉献 / 权利放弃类文本：** CC0-1.0 和 Unlicense。
 - **强 Copyleft：** GPL-2.0、GPL-3.0 和 AGPL-3.0。
-- **弱 Copyleft / 文件级 Copyleft：** LGPL-2.1、MPL-2.0 和 EPL-2.0。
+- **弱 Copyleft：** LGPL-2.1、MPL-2.0 和 EPL-2.0（MPL 和 EPL 采用文件级 Copyleft 机制）。
 
 ### NA-1.3 的核心区别：限制针对具体作品
 
