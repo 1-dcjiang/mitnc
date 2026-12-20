@@ -2,76 +2,127 @@
 
 # all_license_na
 
-**A maintained collection of 13 custom NA-1.3 license templates for projects that want to define a NO ANTHROPIC / work-specific NO CLAUDE boundary without being forced into a single MIT-style licensing route.**
+**13 custom NA-1.3 templates across familiar license families, for rights holders who want to define a NO ANTHROPIC / Work-specific NO CLAUDE restriction without first moving every project to an MIT-style license.**
 
 [![Repository license: GPL-3.0-only](https://img.shields.io/badge/Repository%20license-GPL--3.0--only-blue.svg)](LICENSE)
-[![Template: MITNA-1.3](https://img.shields.io/badge/Example%20template-MITNA--1.3-red.svg)](MITna.md)
+[![Example template: MITNA-1.3](https://img.shields.io/badge/Example%20template-MITNA--1.3-red.svg)](MITna.md)
 [![Version](https://img.shields.io/badge/version-1.3.1-informational.svg)](VERSION)
 [![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
 
-**Project version:** 1.3.1 · **Current base-template edition:** NA-1.3 · **Legacy opt-in variant:** NA-1.2 + CS-1.0 · **Author:** Qxw · [Changelog](CHANGELOG.md)
+**Project version:** 1.3.1 · **Current base templates:** NA-1.3 · **Legacy opt-in variant:** NA-1.2 + CS-1.0 · **Author of this NA edition:** Qxw · [Changelog](CHANGELOG.md)
 
-**Repository:** https://github.com/48ytw4q7zg-sudo/all_license_na · **Upstream:** https://github.com/the-shop/mitnc
+**Repository:** [48ytw4q7zg-sudo/all_license_na](https://github.com/48ytw4q7zg-sudo/all_license_na) · **Upstream:** [the-shop/mitnc](https://github.com/the-shop/mitnc)
 
-> This repository contains license texts and adoption documentation, not a runtime tool or technical access-control system. The NA templates are custom source-available terms; they are not standard OSI-approved open-source licenses. Read the complete selected license and the [legal boundaries](LEGAL.md) before adopting it.
+> This repository provides license texts and adoption documentation. It is not a runtime tool, crawler blocker or technical access-control system. Each NA template is a custom **source-available** license text, not an unmodified standard license or an OSI-approved open-source license. Read the complete selected file and [LEGAL.md](LEGAL.md) before adopting it.
 
 ---
 
 ## 1. What this project is
 
-all_license_na adapts the upstream [the-shop/mitnc](https://github.com/the-shop/mitnc) idea into a broader set of license templates. Each current base template preserves the corresponding original license text and adds a common NA-1.3 addendum.
+all_license_na adapts the NO CLAUDE / NO ANTHROPIC licensing idea introduced by [the-shop/mitnc](https://github.com/the-shop/mitnc) into a multi-template collection. Each of the 13 current base templates reproduces its corresponding original license text and adds the same NA-1.3 addendum. The original grant and the added restrictions remain distinguishable so that adopters can review the source license, custom terms, identifier and provenance separately.
 
-The 13 current templates cover MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, GPL-2.0, GPL-3.0, AGPL-3.0, LGPL-2.1, MPL-2.0, EPL-2.0, BSL-1.0, CC0-1.0 and Unlicense.
+The 13 current templates cover:
 
-The central policy distinction is **work-specific**: a person who knowingly submits the covered Work or Protected Material to a Claude / Anthropic product is excluded with respect to that Work. Unrelated use of Claude does not, by itself, create a permanent identity-based exclusion. The exact scope, definitions, exceptions and flow-down obligations are in each license file, not in this summary.
+- **Permissive and public-domain-oriented licenses:** MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, BSL-1.0, CC0-1.0 and Unlicense.
+- **Strong copyleft:** GPL-2.0, GPL-3.0 and AGPL-3.0.
+- **Weak / file-level copyleft:** LGPL-2.1, MPL-2.0 and EPL-2.0.
 
-### Quick path
+### The key NA-1.3 distinction: a restriction tied to the Work
 
-1. Compare the policy and trade-offs in Section 2 below.
-2. Select a base license in the [license matrix](#3-license-matrix).
-3. Follow the [installation guide](INSTALLATION.md), replace any relevant copyright placeholders, and keep the complete license text.
-4. Declare the custom LicenseRef identifier and the full license name in your project documentation and package metadata.
+NA-1.3 is not a blanket rule that permanently disqualifies every person who has ever used Claude. It is a restriction tied to the particular Work and the rights governed by the addendum.
+
+A person or entity that **knowingly submits, uploads, connects, retrieves, or causes the covered Work or Protected Material to be accessed or processed through an Anthropic Product or Service** is an Excluded Party with respect to that Work. There is no independent-user exception for knowingly processing the covered Work through Claude or another Anthropic Product or Service. By contrast, using an Anthropic product in an unrelated context does not, by itself, permanently exclude that person from licensing unrelated works.
+
+The addendum's defined terms matter. “Knowingly” includes actual knowledge or deliberate continuation after clear and specific notice; it does not automatically capture genuinely undisclosed third-party routing where the person neither knew nor reasonably could have known and did not direct or authorize the routing. The text also distinguishes ordinary partner, vendor or customer relationships from specifically defined targeted activity.
+
+NA-1.3 further addresses:
+
+- **Ownership and control:** more than 1% direct or indirect beneficial ownership, equity, voting, profit or economic interests are addressed separately from control. Actual control can also arise through governance rights, board appointment, veto rights, management agreements or equivalent powers, regardless of the percentage held.
+- **Targeted activity and intermediaries:** defined funding, commissioning, agency, procurement, project-specific direction and intermediary activity; ordinary commercial relationships alone do not automatically trigger exclusion.
+- **Anti-circumvention and no laundering:** specified shell-company, intermediary, routing and transfer arrangements cannot be used knowingly to evade the addendum.
+- **Verification and privacy:** representations, reasonable records and rights-holder review are addressed in the text. The license itself does not require a third-party tracking pixel, telemetry callback or verification URL.
+- **Distribution and flow-down:** notices, the applicable LicenseRef identifier and provenance must be passed on as required by the selected template.
+- **Prior grants and technical limits:** the text addresses prior licenses, termination, cure, severability and automated agents; it does not claim to technically prevent access, scraping or training.
+
+The exact definitions, thresholds, carve-outs and obligations are in the selected license file. This overview is not a substitute for that text.
+
+### A quick adoption path
+
+1. Read Section 2 and decide whether the policy and trade-offs fit your project.
+2. Select one base license from the [license matrix](#3-license-matrix).
+3. Follow [INSTALLATION.md](INSTALLATION.md) to install the file, replace only the applicable copyright placeholders and retain the complete license text.
+4. Identify the complete custom license and its LicenseRef identifier in your README, NOTICE and package metadata.
+5. Review [LEGAL.md](LEGAL.md), especially for commercial distribution or cross-jurisdiction use.
 
 ---
 
-## 2. Why choose all_license_na instead of upstream MITNC or another fork?
+## 2. Why choose this project instead of upstream MITNC or another fork?
 
-The goal is not to claim that every derivative is inferior or that one policy fits every project. The practical difference is the combination of **multiple base-license choices, a work-specific NA-1.3 policy, and a common adoption and validation workflow**.
+The project does not claim that every fork is inferior, that it has the largest license catalog, or that its terms are legally enforceable everywhere. Its practical proposition is narrower: **13 familiar base-license choices, one shared NA-1.3 addendum, a Work-specific Claude-processing restriction, and a common set of installation, provenance and validation practices.**
 
-| Dimension | Upstream the-shop/mitnc | Representative community derivatives | all_license_na |
+### Where the idea comes from
+
+The upstream [MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/the-shop/mitnc) uses an MIT-style grant while reserving rights against Anthropic, PBC, defined affiliates, people acting on Anthropic's behalf, and systems operated for Anthropic. Its Section 2(c) expressly preserves an independent licensee's ability to use the Work with independently chosen tools or services for the licensee's own non-Anthropic purposes; that use does not grant Anthropic rights in the Work.
+
+all_license_na retains the upstream goal of reserving rights against Anthropic, but adapts the approach into a multi-license template set and uses the current NA-1.3 Work-specific processing rule. It does not present an unmerged upstream proposal or a community fork as official upstream policy.
+
+### Main differences
+
+| Dimension | Upstream the-shop/mitnc | Representative community branches / adjacent projects | all_license_na |
 |---|---|---|---|
-| Base-license choice | MIT-style MITNC-1.0 is the central route | Usually focused on a particular policy or documentation change; independent projects may offer broader profile sets | 13 base-license families, each with a corresponding NA-1.3 template |
-| Excluded entities | Defines Anthropic and specified affiliates, representatives and Anthropic-operated systems | Some branches propose broader entity, use or result-delivery exclusions | Defines Anthropic Group, ownership/control relationships and specified targeted activities in the NA-1.3 text |
-| Claude processing | MITNC-1.0 focuses on excluding Anthropic and its systems; its text preserves independent users' own-tool use for their own non-Anthropic purposes | For example, CipherLaw's MITNC-1.1 branch develops more detailed exclusion and result-delivery language | Knowing submission of the covered Work to a Claude / Anthropic product is restricted for that Work; unrelated Claude use does not create a permanent identity ban |
-| Extra source-sharing terms | Not the central MITNC-1.0 condition | Some proposals explore stricter opt-in obligations | A separately named legacy CS-1.0 variant is retained; it is not silently added to the 13 current NA-1.3 templates |
-| Adoption materials | Includes installation, package-metadata and badge guidance | Individual forks add focused features such as optional access records, badges or adoption metrics | Shared installation guidance, package examples, provenance conventions, validation script and GitHub Actions |
-| Maintenance and traceability | Maintained by the upstream project | Varies by fork | A versioned template set, contribution workflow, CI checks and a separate upstream review record |
+| Base-license choice | MITNC-1.0 is centered on an MIT-style grant | Some forks stay close to MITNC; some independent projects publish broader license-profile catalogs | 13 base-license families, each with a current NA-1.3 template |
+| Anthropic-related entities | Defines Anthropic, specified affiliates, representatives and systems acting for Anthropic | Branches explore different thresholds, control definitions and additional use-based triggers | NA-1.3 defines the Anthropic Group, ownership/economic-interest thresholds, control and specified targeted activities |
+| Claude processing by independent users | MITNC-1.0 preserves a defined independent-user route for use of the Work with the user's own tools for the user's own non-Anthropic purposes | Priestru's branch adds a use-triggered exclusion framed as applying to the use rather than permanently to the person; CipherLaw's branch develops MITNC-1.1 wording | Knowingly causing the covered Work or Protected Material to be processed through an Anthropic Product or Service is restricted for that Work; unrelated Claude use is not a permanent identity ban |
+| Targeted activity and intermediaries | Covers Anthropic-directed activity and defined actors under the upstream wording | Some branches add more explicit commission, result-delivery or intermediary language | NA-1.3 defines targeted funding, commissioning, agency and intermediary activity, while ordinary partner/vendor/customer status alone is not automatically enough |
+| Source-sharing extension | CS-1.0 source-sharing is not the central MITNC-1.0 condition | Some proposals explore stricter opt-in conditions | Separate legacy NA-1.2 + CS-1.0 materials are retained; they are not silently added to the 13 current NA-1.3 templates |
+| Installation and package metadata | Upstream README includes adoption instructions, examples and a badge | Individual forks add focused features such as optional access records, badges or adoption metrics | A shared installation guide, ecosystem metadata examples, provenance guidance and validation workflow across the template set |
+| Maintenance | Maintained in the upstream repository | Varies by fork and independent project | Versioned templates, validation script, GitHub Actions, contribution guidance and a separate upstream-research record |
 
-**Representative branches reviewed:** [CipherLaw / expand-anthropic-exclusion](https://github.com/CipherLaw/mitnc/tree/expand-anthropic-exclusion), [try-works / add-optional-tracking](https://github.com/try-works/mitnc/tree/add-optional-tracking), [delip / add_declauded_badge](https://github.com/delip/mitnc/tree/add_declauded_badge), [nagisanzenin / docs/adoption-metrics](https://github.com/nagisanzenin/mitnc/tree/docs/adoption-metrics), [Priestru / extend-exclusion-to-anthropic-model-users](https://github.com/Priestru/mitnc/tree/extend-exclusion-to-anthropic-model-users) and [welcome-to-the-sunny-side / only-claude](https://github.com/welcome-to-the-sunny-side/mitnc/tree/only-claude). These are examples, not an assertion that every upstream fork has been audited. See [UPSTREAM.en.md](UPSTREAM.en.md) for the documented review scope and findings.
+### Representative upstream branches checked
 
-### When to choose which project
+The following are representative examples. The branch changes were checked against the corresponding repository's main branch; this is not a claim that every upstream fork or every branch has been audited.
 
-- **Choose upstream MITNC** when a single MIT-style license is sufficient and its policy boundaries match your requirements.
-- **Choose all_license_na** when you want to retain a different base-license family, need the current NA-1.3 work-specific processing restriction, or want a shared set of installation, metadata and validation materials.
-- **Choose a tool-level access-control solution as well** when your requirement is to prevent a local program or agent from reading files. A license is not a technical barrier and cannot block downloads, scraping or model processing by itself.
+| Repository / branch | Observed change | What it contributes to the comparison |
+|---|---|---|
+| [CipherLaw/mitnc — expand-anthropic-exclusion](https://github.com/CipherLaw/mitnc/tree/expand-anthropic-exclusion) | Changes LICENSE and README.md; presents MITNC-1.1 wording and more detailed exclusion / intermediary concepts | A comparison point for defined activities, result delivery and intermediary chains |
+| [try-works/mitnc — add-optional-tracking](https://github.com/try-works/mitnc/tree/add-optional-tracking) | Changes LICENSE and README.md; adds optional access-detection / verification-record material | Highlights the distinction between optional self-hosted records and mandatory or third-party telemetry |
+| [delip/mitnc — add_declauded_badge](https://github.com/delip/mitnc/tree/add_declauded_badge) | Adds a declauded badge to the README | A presentation / community signal, not a change to the license grant |
+| [nagisanzenin/mitnc — docs/adoption-metrics](https://github.com/nagisanzenin/mitnc/tree/docs/adoption-metrics) | Adds adoption-metric material to the README | Adoption counts need disclosed coverage, timestamps and false-positive limits; they are not enforcement evidence |
+| [Priestru/mitnc — extend-exclusion-to-anthropic-model-users](https://github.com/Priestru/mitnc/tree/extend-exclusion-to-anthropic-model-users) | Changes LICENSE only; adds a use-based exclusion for processing the Work through Claude / Anthropic products, framed as applying to the use rather than permanently to the person | A close policy comparison for a Work-specific processing restriction; the branch README itself was not changed |
+| [welcome-to-the-sunny-side/mitnc — only-claude](https://github.com/welcome-to-the-sunny-side/mitnc/tree/only-claude) | Reverses the intended audience in a satirical MITOC-1.0 text | Not a general-purpose alternative for rights holders who want to exclude Anthropic |
 
-The independent project [jiwangyihao/no-anthropic-licenses](https://github.com/jiwangyihao/no-anthropic-licenses) offers 22 license profiles and compatibility analysis; [d2e2f2/vnac-license](https://github.com/d2e2f2/vnac-license) offers adoption FAQs, metadata examples and automation. They are useful alternatives with different scope and design choices. This project does not claim to be the largest catalog.
+The review date, changed-file details, upstream issue / PR review and adjacent-project notes are recorded in [UPSTREAM.en.md](UPSTREAM.en.md). The review does not imply endorsement or legal validation by any referenced project.
+
+### Other projects worth comparing
+
+- [jiwangyihao/no-anthropic-licenses](https://github.com/jiwangyihao/no-anthropic-licenses) offers 22 license profiles and compatibility analysis. Its strengths include breadth and per-family classification.
+- [d2e2f2/vnac-license](https://github.com/d2e2f2/vnac-license) provides adoption FAQs, Cargo/npm/Python metadata examples, robots.txt / TDMRep examples and automation. Its strength is adopter-oriented guidance and executable examples.
+- [MoyaMryia/refuse-claude-code](https://github.com/MoyaMryia/refuse-claude-code) focuses on local configuration and tool-level denial mechanisms. Such controls can complement license terms but do not replace them.
+- [SevenKing9015/no-claude-watermark](https://github.com/SevenKing9015/no-claude-watermark) explores source markers and structural fingerprints. These may assist provenance review but cannot guarantee access prevention or prove model training.
+
+These are independent projects. Their appearance here is for comparison and acknowledgement, not affiliation or endorsement.
+
+### When to choose upstream, this project, or a technical control
+
+- **Choose upstream MITNC** when one MIT-style grant is sufficient and its policy boundaries match your intended use.
+- **Choose all_license_na** when you want to retain a non-MIT base-license family, need the current NA-1.3 Work-specific processing restriction, or want a shared template / metadata / validation workflow.
+- **Use technical access controls as well** when your goal is to prevent a local agent, process or service from reading files. A license cannot technically block public downloads, scraping or model processing.
 
 ---
 
 ## 3. License matrix
 
-The 13 current base templates use NA-1.3. The custom identifiers below begin with LicenseRef because these are custom license texts, not standard SPDX license identifiers.
+The 13 current base templates use **NA-1.3**. The original SPDX identifier describes the reproduced base text; the LicenseRef identifier describes the complete custom template. Do not identify the complete NA template solely by the original standard SPDX identifier.
 
-| File | Original license | Original SPDX ID | Custom identifier |
+| File | Original license | Original SPDX identifier | Custom identifier |
 |---|---|---|---|
 | [Apache-2.0na.md](Apache-2.0na.md) | Apache License 2.0 | Apache-2.0 | LicenseRef-Apache-2.0NA-1.3 |
 | [GPL-3.0na.md](GPL-3.0na.md) | GNU General Public License v3.0 | GPL-3.0-only | LicenseRef-GPL-3.0NA-1.3 |
 | [MITna.md](MITna.md) | MIT License | MIT | LicenseRef-MITNA-1.3 |
-| [BSD-2-Clause-na.md](BSD-2-Clause-na.md) | BSD 2-Clause | BSD-2-Clause | LicenseRef-BSD-2-Clause-NA-1.3 |
-| [BSD-3-Clause-na.md](BSD-3-Clause-na.md) | BSD 3-Clause | BSD-3-Clause | LicenseRef-BSD-3-Clause-NA-1.3 |
+| [BSD-2-Clause-na.md](BSD-2-Clause-na.md) | BSD 2-Clause Simplified License | BSD-2-Clause | LicenseRef-BSD-2-Clause-NA-1.3 |
+| [BSD-3-Clause-na.md](BSD-3-Clause-na.md) | BSD 3-Clause New / Revised License | BSD-3-Clause | LicenseRef-BSD-3-Clause-NA-1.3 |
 | [BSL-1.0na.md](BSL-1.0na.md) | Boost Software License 1.0 | BSL-1.0 | LicenseRef-BSL-1.0NA-1.3 |
-| [CC0-1.0na.md](CC0-1.0na.md) | Creative Commons Zero 1.0 | CC0-1.0 | LicenseRef-CC0-1.0NA-1.3 |
+| [CC0-1.0na.md](CC0-1.0na.md) | Creative Commons Zero v1.0 Universal | CC0-1.0 | LicenseRef-CC0-1.0NA-1.3 |
 | [EPL-2.0na.md](EPL-2.0na.md) | Eclipse Public License 2.0 | EPL-2.0 | LicenseRef-EPL-2.0NA-1.3 |
 | [AGPL-3.0na.md](AGPL-3.0na.md) | GNU Affero General Public License v3.0 | AGPL-3.0-only | LicenseRef-AGPL-3.0NA-1.3 |
 | [GPL-2.0na.md](GPL-2.0na.md) | GNU General Public License v2.0 | GPL-2.0-only | LicenseRef-GPL-2.0NA-1.3 |
@@ -79,61 +130,111 @@ The 13 current base templates use NA-1.3. The custom identifiers below begin wit
 | [MPL-2.0na.md](MPL-2.0na.md) | Mozilla Public License 2.0 | MPL-2.0 | LicenseRef-MPL-2.0NA-1.3 |
 | [Unlicense-na.md](Unlicense-na.md) | The Unlicense | Unlicense | LicenseRef-Unlicense-NA-1.3 |
 
-### Separate legacy material
+### Naming convention
 
-[MITna-cs.md](MITna-cs.md) and [NA-CS-1.0-addendum.md](NA-CS-1.0-addendum.md) are legacy NA-1.2 + CS-1.0 materials. They are not part of the 13 current NA-1.3 base templates. Do not append the legacy addendum to a current NA-1.3 template.
+File names use the original SPDX short identifier plus na and .md. MIT, Apache-2.0, GPL-3.0, GPL-2.0, LGPL-2.1, BSL-1.0, CC0-1.0, EPL-2.0, AGPL-3.0 and MPL-2.0 are concatenated directly with na. Names ending in a complete word use a hyphen before na, as in BSD-2-Clause-na.md, BSD-3-Clause-na.md and Unlicense-na.md. All custom SPDX identifiers begin with LicenseRef-.
+
+### Separate legacy CS-1.0 materials
+
+[MITna-cs.md](MITna-cs.md) and [NA-CS-1.0-addendum.md](NA-CS-1.0-addendum.md) are separate legacy materials based on **NA-1.2 + CS-1.0**. They are not part of the 13 current NA-1.3 base templates. The addendum was written for NA-1.2 base text and must not be appended to a current NA-1.3 template. The legacy files retain an LLM RESEARCH NOTICE; adopters must verify that the factual statement is true before using the legacy text.
 
 ---
 
-## 4. Install and adopt
+## 4. Installation and adoption
 
-Start with the [installation and migration guide](INSTALLATION.md). It covers:
+Start with [INSTALLATION.md](INSTALLATION.md) for the complete instructions, including safe installation, placeholder replacement, UTF-8 handling, package metadata, badges and reproducible references.
 
-- choosing and downloading one license file;
-- preserving the original license text and the complete NA addendum;
-- replacing copyright placeholders;
-- safe installation without silently overwriting an existing LICENSE;
-- npm, Rust, Python and Maven package metadata;
-- badges and reproducible source references.
+A minimal download example is:
 
-For a quick test, a raw file can be downloaded from the current main branch. The main branch is mutable, not a pinned release. The v1.3.0 tag is historical and points to the earlier NA-1.2 generation; do not use it as a fixed reference for the current NA-1.3 templates. For reproducible adoption, review the exact commit and pin its full commit SHA.
+~~~bash
+BASE="https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/main"
+curl -fsSL "$BASE/MITna.md" -o LICENSE
+~~~
+
+This example uses the mutable main branch and is for illustration. It is not a pinned release. Do not run all template download commands in sequence: each command writes to the same destination, and you should choose exactly one applicable template. Check whether a LICENSE file already exists before installing; use the safe procedure in [INSTALLATION.md](INSTALLATION.md) rather than silently overwriting it.
+
+For reproducible adoption, review the exact source revision and pin its full commit SHA. The repository's VERSION file states **1.3.1**, but a version string is not proof that a corresponding Git tag exists. The v1.3.0 tag is historical and points to the earlier NA-1.2 generation; do not use it as a pinned reference for current NA-1.3 templates.
 
 ---
 
 ## 5. Validation, maintenance and contribution
 
-This repository includes a validation script and a GitHub Actions workflow to check license markers, original-text integrity and required attribution. Contributions should follow [CONTRIBUTING.md](CONTRIBUTING.md).
+This repository includes a validation script and a GitHub Actions workflow. The validator checks the current NA-1.3 template markers, the reproduced original license text, required attribution, the legacy CS-1.0 files, the root GPL-3.0-only license and the localized project introductions.
 
-- Fork the repository and work on your own branch.
-- Preserve the original license text verbatim and keep the required provenance and custom LicenseRef identifier.
-- Register any new template in the README and validation mapping.
-- Run the validation script before opening a pull request.
-- The repository's main branch is the maintained baseline; direct changes are reviewed by the author.
+Contributions are welcome through the normal fork workflow:
 
-The repository and the custom GPL-3.0NA template are **two separate licensing tracks**: standard GPL-3.0-only governs repository material, while GPL-3.0NA is a separately selected custom LicenseRef option for other work. They are not cumulative terms for the same copy. See [LEGAL.md](LEGAL.md).
+1. Fork the repository and create a branch in your fork.
+2. Make the change while preserving the complete original license text and required provenance.
+3. Register any new template in both [README.md](README.md) and [README.zh-CN.md](README.zh-CN.md), and update the validator mapping where applicable.
+4. Run python3 .github/scripts/validate.py.
+5. Open a pull request and complete the repository's [PR checklist](.github/pull_request_template.md).
+
+The maintained main branch is the project's baseline. Non-collaborators should push to their own forks and propose changes through pull requests; direct changes to the project's main branch are controlled by the repository owner.
+
+### Required project attribution
+
+The NA templates contain a project attribution and flow-down requirement. Forks, copies, modifications and redistributions must preserve the required source and author acknowledgement in the location and form specified by the selected license. The canonical attribution text is:
+
+~~~text
+Based on all_license_na: https://github.com/48ytw4q7zg-sudo/all_license_na
+Author: Qxw
+Upstream: MIT + NO CLAUDE License (MITNC-1.0), Copyright (c) 2026 The Shop — https://github.com/the-shop/mitnc
+~~~
+
+Do not remove, obscure or falsify the original license notices, the author-of-this-NA-edition line, the applicable addendum, the custom identifier or provenance. See [CONTRIBUTING.md](CONTRIBUTING.md) and the selected license's flow-down section for the complete requirements.
+
+### Adding a new base-license template
+
+Use the official original license text from the [SPDX License List](https://spdx.org/licenses/) or its source data. Reproduce the source text verbatim, assign a unique LicenseRef-...NA-1.3 identifier, append the complete current NA-1.3 addendum, preserve the required attribution and provenance, and register the file in the English and Chinese matrices and the validator. Follow [CONTRIBUTING.md](CONTRIBUTING.md) for the full procedure.
 
 ---
 
-## 6. Documentation and research
+## 6. Additional practices and research
 
-| Document | What it covers |
-|---|---|
-| [INSTALLATION.md](INSTALLATION.md) | Installation, migration, placeholders, metadata, badges and version pinning |
-| [ADOPTION.md](ADOPTION.md) | TDM opt-out notices, self-hosted controls, optional verification records and watermarking limits |
-| [LEGAL.md](LEGAL.md) | Source-available status, GPL-3.0 / GPL-3.0NA separation, NA-1.3 scope and legacy CS-1.0 boundaries |
-| [UPSTREAM.en.md](UPSTREAM.en.md) | Upstream issues and PRs, representative fork comparisons, strengths and remaining gaps |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution rules, provenance and validation |
-| [CHANGELOG.md](CHANGELOG.md) | Project version history |
+Optional technical practices can complement a license, but they do not amend the license or become license conditions merely by appearing in this README.
+
+- **TDM opt-out and crawler preferences:** for websites you control, [ADOPTION.md](ADOPTION.md) includes robots.txt, TDM Reservation Protocol and response-header examples. robots.txt does not govern GitHub-hosted repository contents.
+- **Self-hosted verification records:** the project does not embed a third-party verification URL, tracking pixel or telemetry callback by default. A rights holder may choose a clearly labelled, self-hosted, non-binding record. A request reaching an endpoint does not prove identity, copying or training.
+- **Source watermarking and integrity checks:** comments, structural fingerprints and distribution identifiers may assist provenance review, but they can be removed or copied and do not prevent reading, scraping or model processing. They do not prove that training occurred.
+- **LLM processing notice:** the 13 current NA-1.3 base templates use the notice in Addendum Section 10: "This license restricts the use of Anthropic/Claude systems to access or process the covered material." It describes the restriction; it does not require an adopter to claim that its project conducts LLM research.
+- **Legacy CS-1.0 notice:** the separate legacy NA-1.2 + CS-1.0 materials retain the older LLM RESEARCH NOTICE ("This project involves LLM research."). Do not use that factual statement unless it is true of the adopting project.
+
+For the detailed discussion of upstream issues, pull requests, representative forks, decisions adopted or rejected, and adjacent projects, see [UPSTREAM.en.md](UPSTREAM.en.md).
 
 ---
 
-## 7. Important boundaries
+## 7. Licensing boundaries and important notices
 
-- NA-1.3 is a custom source-available license text, not an OSI-approved open-source license. Do not label a NA template only as MIT, GPL, Apache or another original SPDX license.
-- Use a template only for work whose rights you own or are authorized to license. Do not remove third-party dependency notices.
-- The root LICENSE is standard GPL-3.0-only. GPL-3.0NA is a separate custom LicenseRef template. Do not describe them as a conflict-free cumulative dual license for the same work.
-- The current 13 templates are NA-1.3. The legacy CS-1.0 materials are based on NA-1.2 and must remain separate.
-- License terms do not technically prevent access, crawling, downloading or training. Use repository permissions, authentication and deployment access controls when technical restriction is required.
-- Enforceability, proportionality and compatibility may vary by jurisdiction. This project is not legal advice; have qualified counsel review important uses.
+### Repository GPL-3.0-only and the GPL-3.0NA template are separate tracks
 
-**Author:** Qxw. Copyright in original license texts remains with their respective rights holders.
+- **Repository license:** the root [LICENSE](LICENSE) is the unmodified GNU GPL-3.0-only text. It governs material in this repository to the extent the relevant rights are held by the repository's rights holders.
+- **GPL-3.0NA template:** [GPL-3.0na.md](GPL-3.0na.md) reproduces GPLv3 and adds NA-1.3 under the custom identifier LicenseRef-GPL-3.0NA-1.3. It is a separate custom source-available option for a rights holder to choose for other work they own or are authorized to license.
+- **Not cumulative on one copy:** the two files represent different licensing tracks; do not describe GPL-3.0-only and GPL-3.0NA as conflict-free cumulative terms for the same copy. GPLv3 Sections 7 and 10 constrain additional terms and further restrictions.
+
+### Current NA-1.3 and legacy CS-1.0 are not interchangeable
+
+- The 13 base templates are NA-1.3.
+- MITna-cs.md and NA-CS-1.0-addendum.md are separate legacy NA-1.2 + CS-1.0 materials.
+- Do not append the legacy addendum to a current NA-1.3 template.
+- The current templates use an LLM PROCESSING NOTICE; the legacy CS-1.0 materials retain an LLM RESEARCH NOTICE.
+
+### Rights, compatibility and enforcement
+
+Use a template only for rights you own or are authorized to license. A repository owner, maintainer, uploader, employer, contributor or account holder is not automatically the rights holder for every file in a repository. Keep third-party dependency notices intact.
+
+The NA addendum adds restrictions to an original license text. The resulting custom license may conflict with permissions or compatibility rules of the original license; do not assume compatibility merely because the original text is reproduced verbatim. Enforceability, proportionality, privacy and competition-law questions may differ by jurisdiction. The 1% beneficial-ownership and control definitions may also require factual investigation and create verification costs.
+
+A license is not a technical barrier. It cannot by itself prevent public repository access, downloads, crawling, copying or model processing. Use repository permissions, authentication, process isolation and deployment access controls where technical restriction is required.
+
+This project is informational and is not legal advice. Read the complete license file and seek qualified legal review before adopting it for important or commercial projects.
+
+---
+
+## Acknowledgements
+
+- **Upstream:** [the-shop/mitnc](https://github.com/the-shop/mitnc), for the MITNC-1.0 concept, public discussions and the initial NO CLAUDE licensing approach. This project is independently maintained and is not endorsed by upstream.
+- **Original license sources:** the [SPDX License List](https://spdx.org/licenses/) and [spdx/license-list-data](https://github.com/spdx/license-list-data). Original license text remains attributable to its respective rights holders.
+- **License stewards:** the Apache Software Foundation, Free Software Foundation, Mozilla Foundation, Eclipse Foundation, Boost, Creative Commons, the Unlicense authors and the wider SPDX / OSI communities, as applicable to the respective original texts.
+- **Community:** thanks to upstream issue and pull-request participants and the independent projects listed in [UPSTREAM.en.md](UPSTREAM.en.md). References are acknowledgements and comparisons, not claims of affiliation or endorsement.
+
+**Author of this NA edition:** Qxw. Copyright in original license texts remains with their respective rights holders.
