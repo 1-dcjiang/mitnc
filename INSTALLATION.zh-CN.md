@@ -1,0 +1,237 @@
+# 安装与迁移指南
+
+本指南说明如何采用 all_license_na 的一个许可证模板。本指南不能替代所选许可证正文，也不能替代法律审查。
+
+## 1. 选择一个模板
+
+根据项目权利结构和分发方式，选择合适的基础许可证。当前 13 个基础模板见 [README.zh-CN.md](README.zh-CN.md)。
+
+不要把多个模板文件合并成一个 LICENSE。应为相应作品选择一种适用许可证；若项目包含分别授权的组件，应明确记录各组件的许可证边界。
+
+## 2. 下载所选文件
+
+以下示例使用当前 main 分支。main 是可变分支。如需可复现采用，请先审查相关提交，再将 main 替换为该提交的完整 commit SHA。
+
+v1.3.0 Tag 属于历史版本，对应较早的 NA-1.2 代际，不要将其作为当前 NA-1.3 模板的固定引用。仓库 VERSION 文件当前记录 1.3.1；但不要把这个版本字符串当作 v1.3.1 Git Tag 已存在的证明。
+
+先设置基础 URL：
+
+~~~bash
+BASE="https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/main"
+~~~
+
+从下列文件中**只选择一个**：
+
+~~~bash
+# Apache License 2.0
+curl -fsSL "$BASE/Apache-2.0na.md" -o LICENSE
+
+# GNU General Public License v3.0
+curl -fsSL "$BASE/GPL-3.0na.md" -o LICENSE
+
+# MIT License
+curl -fsSL "$BASE/MITna.md" -o LICENSE
+
+# BSD 2-Clause
+curl -fsSL "$BASE/BSD-2-Clause-na.md" -o LICENSE
+
+# BSD 3-Clause
+curl -fsSL "$BASE/BSD-3-Clause-na.md" -o LICENSE
+
+# Boost Software License 1.0
+curl -fsSL "$BASE/BSL-1.0na.md" -o LICENSE
+
+# Creative Commons Zero 1.0
+curl -fsSL "$BASE/CC0-1.0na.md" -o LICENSE
+
+# Eclipse Public License 2.0
+curl -fsSL "$BASE/EPL-2.0na.md" -o LICENSE
+
+# GNU Affero General Public License v3.0
+curl -fsSL "$BASE/AGPL-3.0na.md" -o LICENSE
+
+# GNU General Public License v2.0
+curl -fsSL "$BASE/GPL-2.0na.md" -o LICENSE
+
+# GNU Lesser General Public License v2.1
+curl -fsSL "$BASE/LGPL-2.1na.md" -o LICENSE
+
+# Mozilla Public License 2.0
+curl -fsSL "$BASE/MPL-2.0na.md" -o LICENSE
+
+# The Unlicense
+curl -fsSL "$BASE/Unlicense-na.md" -o LICENSE
+~~~
+
+以上命令是互斥的备选项。如果依次执行全部命令，后面的命令会不断覆盖前面下载到 LICENSE 的文件。
+
+## 3. 安全安装：不静默替换已有文件
+
+对于兼容 POSIX 的 shell，以下示例会先下载到目标目录中的临时文件，再通过硬链接创建 LICENSE；只有目标文件尚不存在时才会成功：
+
+~~~bash
+set -eu
+
+BASE="https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/main"
+FILE="MITna.md"       # 改为你实际选择的一个模板
+DEST="LICENSE"        # 也可以使用 LICENSE.md
+
+if [ -e "$DEST" ]; then
+  echo "拒绝覆盖已有文件：$DEST" >&2
+  exit 1
+fi
+
+TMP="$(mktemp "./.license-download.XXXXXX")"
+trap 'rm -f "$TMP"' EXIT
+
+curl -fsSL "$BASE/$FILE" -o "$TMP"
+chmod 644 "$TMP"
+
+if ln "$TMP" "$DEST"; then
+  rm -f "$TMP"
+  trap - EXIT
+  echo "已将 $FILE 安装为 $DEST"
+else
+  echo "无法创建 $DEST；目标可能已存在，或当前环境不支持硬链接。" >&2
+  exit 1
+fi
+~~~
+
+如果环境不支持硬链接，请下载到单独的临时路径、检查下载结果、再次确认目标文件不存在，然后使用操作系统支持的“不覆盖”方式将文件移动到目标位置。
+
+PowerShell 示例：
+
+~~~powershell
+$Base = "https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/main"
+$File = "MITna.md"
+$Destination = "LICENSE"
+
+if (Test-Path $Destination) {
+    throw "拒绝覆盖已有文件：$Destination"
+}
+
+$Temporary = Join-Path $PWD ".license-download.tmp"
+try {
+    Invoke-WebRequest -Uri "$Base/$File" -OutFile $Temporary
+    if (Test-Path $Destination) {
+        throw "下载期间目标文件已出现；拒绝覆盖。"
+    }
+    Move-Item -LiteralPath $Temporary -Destination $Destination -NoClobber
+}
+finally {
+    if (Test-Path $Temporary) {
+        Remove-Item -LiteralPath $Temporary
+    }
+}
+~~~
+
+## 4. 替换版权占位符
+
+只有原始许可证文本明确要求填写的地方才需要替换占位符。
+
+- MIT、BSD-2-Clause 和 BSD-3-Clause：替换相应的年份及版权人占位符。
+- Apache-2.0：替换附录中表示年份和版权所有者的占位符。
+- GPL、AGPL、LGPL、EPL、MPL、BSL、CC0 和 Unlicense：按照具体文件的说明处理；如果原文没有占位符，只能在你确实拥有相应权利的范围内添加自己的版权声明。
+
+Python UTF-8 安全编辑示例：
+
+~~~python
+from pathlib import Path
+
+path = Path("LICENSE")
+text = path.read_text(encoding="utf-8")
+
+if "<year>" not in text:
+    raise SystemExit("未找到预期占位符；请检查实际下载的许可证文件。")
+
+text = text.replace("<year>", "2026")
+text = text.replace("<copyright holders>", "YOUR NAME OR ORGANIZATION")
+
+path.write_text(text, encoding="utf-8")
+~~~
+
+不同许可证使用的占位符名称并不相同。运行替换脚本前应先检查所选文件，不要假设所有模板都包含相同的占位符。
+
+## 5. 保留完整许可证和来源信息
+
+不得删除或改写：
+
+- 完整的原始许可证文本；
+- 完整的 NA-1.3 附加条款；
+- 自定义 LicenseRef 标识；
+- LLM PROCESSING NOTICE；
+- 作者和上游署名；
+- 来源信息与逐级传递通知。
+
+如果使用历史 CS-1.0 变体，必须保留其完整且独立的文本和通知。不得将历史 NA-CS-1.0 附录追加到当前 NA-1.3 基础模板。
+
+仅对你拥有相关权利或获得授权许可的作品使用模板。不要删除或替换第三方依赖项附带的许可证声明。
+
+## 6. 包管理器元数据
+
+这些模板属于定制许可证。不要在元数据中填写 MIT 或 GPL-3.0-only 等标准 SPDX 标识，并把完整的定制模板伪装成对应的标准许可证。
+
+### npm / Node.js / TypeScript — package.json
+
+~~~json
+{
+  "license": "SEE LICENSE IN LICENSE"
+}
+~~~
+
+### Rust — Cargo.toml
+
+~~~toml
+license-file = "LICENSE"
+~~~
+
+使用 license-file 时应删除 license 字段；Cargo 将这两个字段视为互斥配置。
+
+### Python — pyproject.toml（PEP 639）
+
+~~~toml
+license = "LicenseRef-MITNA-1.3"
+license-files = ["LICENSE"]
+~~~
+
+请将该标识替换为你所选模板中的准确 LicenseRef 值。
+
+### Maven — pom.xml
+
+~~~xml
+<licenses>
+  <license>
+    <name>MITNA-1.3</name>
+    <url>https://github.com/48ytw4q7zg-sudo/all_license_na/blob/main/MITna.md</url>
+  </license>
+</licenses>
+~~~
+
+根据你选择的模板，替换名称和 URL。
+
+### Go 及其他生态
+
+在源码分发包中保留完整 LICENSE 文件，并在项目文档中写明完整的定制许可证名称和 LicenseRef 标识。其他元数据字段请遵循对应生态当前的规范。
+
+## 7. 可选徽章
+
+MITNA-1.3 示例：
+
+~~~markdown
+[![License: MITNA-1.3](https://img.shields.io/badge/License-MITNA--1.3-red.svg)](https://github.com/48ytw4q7zg-sudo/all_license_na/blob/main/MITna.md)
+~~~
+
+徽章仅用于导航，不能替代实际许可证文件或准确的包元数据。
+
+## 8. 发布前检查
+
+发布前请确认：
+
+1. 所选基础模板与项目预期的授权模式一致。
+2. 已阅读完整原始许可证文本及 NA 附加条款。
+3. 你拥有或有权许可所有纳入范围的权利。
+4. 已检查包元数据、通知和第三方依赖。
+5. 已记录下载文件所依据的、经过审查的 commit SHA。
+6. 对重要或商业用途已请合格法律专业人士审阅。
+
+可选的自托管 TDM 通知及其他技术实践见 [ADOPTION.zh-CN.md](ADOPTION.zh-CN.md)。授权范围和兼容性边界见 [LEGAL.zh-CN.md](LEGAL.zh-CN.md)。
