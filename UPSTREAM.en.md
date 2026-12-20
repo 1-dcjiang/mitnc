@@ -69,7 +69,7 @@ Upstream fork list: [the-shop/mitnc/forks](https://github.com/the-shop/mitnc/for
 
 - Project version: **1.3.1** (three dot-separated numeric components; unchanged by this update).
 - Root repository license: **GPL-3.0-only**.
-- NA templates: **NA-1.2**; optional source-sharing variant: **CS-1.0**.
+- Base NA templates: **NA-1.3**; legacy optional source-sharing variant: **NA-1.2 + CS-1.0**.
 - GPL-3.0NA is a custom source-available LicenseRef, not standard GPL-3.0.
 - Upstream: [the-shop/mitnc](https://github.com/the-shop/mitnc); author/NA adaptation: Qxw.
 - Links: [Issues](https://github.com/the-shop/mitnc/issues) · [Pull requests](https://github.com/the-shop/mitnc/pulls) · [Forks](https://github.com/the-shop/mitnc/forks).

@@ -7,7 +7,7 @@
 ## 上游 issue 讨论
 
 - [Issue #7 / PR #7](https://github.com/the-shop/mitnc/pull/7)：专项资助、委托、代理和中介链。应区分普通合作关系与定向支持的具体项目，避免无限扩张排除范围。
-- [Issue #15 / PR #4](https://github.com/the-shop/mitnc/pull/4)：用户主动把作品交给 Claude 处理可能绕过实体排除。NA-1.2 选择更严格的 use-based 排除，但比上游允许独立用户自由选择工具更严，也可能影响普通个人用户。
+- [Issue #15 / PR #4](https://github.com/the-shop/mitnc/pull/4)：用户主动把作品交给 Claude 处理可能绕过实体排除。NA-1.3 将禁令限定为明知地把本作品交给 Claude 处理；与本作品无关的 Claude 使用不会导致永久身份排除。早期 NA-1.2 曾采用更宽的身份排除，现仅保留在旧版 CS-1.0 变体中。
 - [Issue #16](https://github.com/the-shop/mitnc/issues/16)：A→B→C 每一跳都应传递完整条款、标识和来源；合同同意、衍生作品与纯事实数据仍需分别判断。
 - [Issue #13](https://github.com/the-shop/mitnc/issues/13)：商业许可、间接控制、互惠、过渡、国际 IP 和安装卫生。吸收结构化定义、定向活动和 flow-down，不宜把所有投资者/伙伴一概排除。
 - [Issue #50](https://github.com/the-shop/mitnc/issues/50)：真正权利人仍可依法处分其拥有的权利；要求独立书面授权比依赖用户自我声明更可靠。
@@ -52,13 +52,13 @@
 
 **优势：** 覆盖 13 个许可证家族；区分原始许可证正文与 NA 附加条款并保留 provenance；NA-1.2 的实体/控制链和 Claude 使用排除更严格；CS-1.0 独立命名并选择加入；有中英文主文档、验证脚本、贡献规范和上游问题映射；根目录 GPL-3.0-only 与可选 GPL-3.0NA 模板分轨，避免把自定义 LicenseRef 冒充标准 GPL。
 
-**差距：** NA-1.2 对任何曾使用 Claude 的独立用户作身份排除，范围极宽，可能带来比例性、可执行性、隐私核验和误伤风险。“This project involves LLM research”对部分采用者可能不真实，未来修订应改为准确描述许可政策的通知。GPL-3.0NA 不应描述为与标准 GPL 无冲突的累计许可。许可证不能技术上阻止抓取或训练；法律条款、仓库权限、部署访问控制和证据保存应分层设计。
+**差距：** 旧版 NA-1.2 对任何曾使用 Claude 的独立用户作身份排除，范围极宽；当前 NA-1.3 已把排除限定为明知地处理本作品，仍需审查受益所有权、定向活动和跨法域可执行性。“This project involves LLM research”对部分采用者可能不真实，未来修订应改为准确描述许可政策的通知。GPL-3.0NA 不应描述为与标准 GPL 无冲突的累计许可。许可证不能技术上阻止抓取或训练；法律条款、仓库权限、部署访问控制和证据保存应分层设计。
 
 ## 当前版本和授权状态
 
 - 项目版本：**1.3.1**（三段点号格式，本次不提高版本号）。
 - 根目录项目许可证：**GPL-3.0-only**。
-- NA 模板：**NA-1.2**；可选源码共享变体：**CS-1.0**。
+- 13 个基础模板：**NA-1.3**；旧式可选源码共享变体：**NA-1.2 + CS-1.0**。
 - GPL-3.0NA 是自定义 source-available LicenseRef，不是标准 GPL-3.0。
 - 上游：[the-shop/mitnc](https://github.com/the-shop/mitnc)；作者及 NA 改编：Qxw。
 - 公开讨论：[Issues](https://github.com/the-shop/mitnc/issues) · [Pull requests](https://github.com/the-shop/mitnc/pulls) · [Forks](https://github.com/the-shop/mitnc/forks)。

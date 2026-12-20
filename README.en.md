@@ -9,11 +9,11 @@
 **English** · [简体中文](README.md)
 
 [![License: GPL-3.0-only](https://img.shields.io/badge/License-GPL--3.0--only-blue.svg)](LICENSE)
-[![License: MITNA-1.2](https://img.shields.io/badge/License-MITNA--1.2-red.svg)](MITna.md)
+[![License: MITNA-1.3](https://img.shields.io/badge/License-MITNA--1.2-red.svg)](MITna.md)
 [![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
 [![Version](https://img.shields.io/badge/version-1.3.1-informational.svg)](VERSION)
 
-**Author: Qxw** · **Project version: 1.3.1** · **NA template: NA-1.2** · **Optional variant: CS-1.0** · [Changelog](CHANGELOG.md) · **Upstream fork**: this repository is a GitHub fork of [the-shop/mitnc](https://github.com/the-shop/mitnc) and appears in the [upstream forks list](https://github.com/the-shop/mitnc/forks).
+**Author: Qxw** · **Project version: 1.3.1** · **NA template: NA-1.3** · **Optional variant: CS-1.0** · [Changelog](CHANGELOG.md) · **Upstream fork**: this repository is a GitHub fork of [the-shop/mitnc](https://github.com/the-shop/mitnc) and appears in the [upstream forks list](https://github.com/the-shop/mitnc/forks).
 
 ---
 
@@ -37,14 +37,16 @@ The expanded review of upstream discussions, PRs #59/#58, forks and adjacent pro
 - **Adjacent prior art**: [Learnmore-smart/mitna](https://github.com/Learnmore-smart/mitna), [jiwangyihao/no-anthropic-licenses](https://github.com/jiwangyihao/no-anthropic-licenses), [GHOST-AKU/no-anthropic-addendum](https://github.com/GHOST-AKU/no-anthropic-addendum), [d2e2f2/vnac-license](https://github.com/d2e2f2/vnac-license), [hxxalpha/MN-AL](https://github.com/hxxalpha/MN-AL), [sakura-madoromi/noants](https://github.com/sakura-madoromi/noants), [PolyForm Noncommercial](https://polyformproject.org/licenses/noncommercial/1.0.0), [delip/declauded](https://github.com/delip/declauded), [nagisanzenin/mitnc-pulse](https://github.com/nagisanzenin/mitnc-pulse), [SevenKing9015/no-claude-watermark](https://github.com/SevenKing9015/no-claude-watermark).
 - This project is not affiliated with, and is not endorsed by, any of the projects above, any license steward, or any community badge project.
 
+> **CS-1.0 version boundary:** the 13 current base license files are NA-1.3. MITna-cs.md and NA-CS-1.0-addendum.md are separate legacy NA-1.2 + CS-1.0 materials. They retain the older LLM RESEARCH NOTICE, and the addendum is written for NA-1.2 base text only; do not append it to the current NA-1.3 templates.
+
 ## GPL-3.0 and GPL-3.0NA: two separate licensing tracks
 
 - **The repository itself:** the root LICENSE is the unmodified GNU GPL v3.0, identified as GPL-3.0-only.
-- **The NA template:** GPL-3.0na.md retains the GPLv3 text and adds NA-1.2 terms under the custom identifier LicenseRef-GPL-3.0NA-1.2. It is a separate source-available custom license, not standard GPL-3.0.
+- **The NA template:** GPL-3.0na.md retains the GPLv3 text and adds NA-1.3 terms under the custom identifier LicenseRef-GPL-3.0NA-1.3. It is a separate source-available custom license, not standard GPL-3.0.
 - **Both are offered, but are not stacked on one work:** this project offers GPL-3.0-only and GPL-3.0NA as two options. The former governs Qxw-owned project material in this repository; the latter is for a rights holder to separately choose for other work they own or are authorized to license. They are different works/grant tracks, not cumulative terms that a single copy must obey simultaneously.
 - **Compatibility boundary:** GPLv3 Sections 7 and 10 place limits on additional terms and further restrictions. The NA exclusion may conflict with the scope of standard GPL permissions. GPL-3.0NA must therefore use a custom LicenseRef and must not be advertised as a standard GPL variant that is fully compatible with GPL-3.0 but merely stricter for selected recipients.
 
-> Project version remains 1.3.1 (three dot-separated numeric components); NA templates remain NA-1.2 and the CS variant remains CS-1.0. This change replaces only the root AGPL-3.0 project license with standard GPL-3.0; it does not bump NA or CS template versions.
+> Project version remains 1.3.1 (three dot-separated numeric components); the 13 base templates are NA-1.3; the legacy CS-1.0 variant remains based on NA-1.2. This change replaces only the root AGPL-3.0 project license with standard GPL-3.0; it does not bump NA or CS template versions.
 
 ## Upstream philosophy: why NC / NA exists
 
@@ -57,7 +59,7 @@ Upstream's answer: public builders should not donate code, research, benchmarks 
 3. **Flow-down** — the exclusion travels with copies and derivative works; any purported license to an excluded party is void.
 4. **Everyone else unaffected** — all other parties keep the original license's grant.
 
-This project keeps those four points and upgrades "NO CLAUDE" to **NO ANTHROPIC (NA)**; under **NA-1.2** it adopts the **strictest approach**: **Anthropic, PBC and entities on its chain of control**, together with **any independent developer or independent user who uses Claude or any Anthropic product, model or service**, are excluded. There is no independent-user exemption.
+This project keeps those four points and upgrades "NO CLAUDE" to **NO ANTHROPIC (NA)**; under **NA-1.2** it adopts the **strictest approach**: **Anthropic, PBC and entities on its chain of control**, together with **any independent developer or independent user who uses Claude or any Anthropic product, model or service**, are excluded. There is no exemption allowing an independent user to submit the Work to Claude.
 
 ## What NA means: Not Anthropic + Strict No Claude (strictest approach)
 
@@ -122,9 +124,9 @@ This review samples selected forks and adjacent projects rather than claiming an
 | Source repo / branch | Summary | Essence adopted | Dross dropped / why not adopted |
 |---|---|---|---|
 | [CipherLaw/mitnc](https://github.com/CipherLaw/mitnc) `expand-anthropic-exclusion` | MITNC-1.1; tighter definitions; 2(a)(iv) activity list (commissioned/directed/procured, earmarked support, joint development, hosting/resale); results-only counts; partner/investment/ordinary API use safe harbour; termination on failure | Activity list, every subcontracting tier, concise definitions; its product-level "submitting to an Excluded Party is a violation" now matches NA-1.2 **Strict No Claude** and is folded into 1(iv)/1(viii)/2.4/3.7/6 | Partner/investment alone still does not trigger under 1(iv); but "ordinary API use" is no longer a safe harbour — any Anthropic product/service use triggers 1(viii) |
-| [Learnmore-smart/mitna](https://github.com/Learnmore-smart/mitna) (independent MITNA-1.0) | 10% equity threshold; named Anthropic acquisitions (Bun/Stainless/Vercept…); governance trusts; change-of-control poison pill; anti-laundering; data brokers; Japan law; no cure period | Affiliate list plus future unnamed entities, automatic change-of-control termination, anti-laundering (synthetic rewrites/AST/distillation/clean-room), no cure for excluded parties, database rights and Japan TDM; its product-based "anyone processing via Claude is excluded" is now included in NA-1.2's strictest approach | Its 10% threshold is too loose; changed to **>1%** per the user's instruction; no longer rejects its product-based rule on "company-not-product" grounds |
+| [Learnmore-smart/mitna](https://github.com/Learnmore-smart/mitna) (independent MITNA-1.0) | 10% equity threshold; named Anthropic acquisitions (Bun/Stainless/Vercept…); governance trusts; change-of-control poison pill; anti-laundering; data brokers; Japan law; no cure period | Affiliate list plus future unnamed entities, automatic change-of-control termination, anti-laundering (synthetic rewrites/AST/distillation/clean-room), no cure for excluded parties, database rights and Japan TDM; its product-based "anyone processing via Claude is excluded" is now included in NA-1.3's Work-specific strict approach | Its 10% threshold is too loose; changed to **>1%** per the user's instruction; no longer rejects its product-based rule on "company-not-product" grounds |
 | [jiwangyihao/no-anthropic-licenses](https://github.com/jiwangyihao/no-anthropic-licenses) | Viral No-Anthropic suite across 22 licenses; hop-2, binaries/containers/SaaS/APIs, weights/synthetic data/student-model lineage, provenance | Every-hop flow-down (including section 5 itself), binaries/containers/hosted APIs/SaaS, outputs and derivation chains, full text/SPDX/lineage; used for the shared addendum in all 13 files | Kept to the 13 licenses the user specified rather than 22; its tool-level/product-level exclusion direction is now adopted in NA-1.2 Strict No Claude |
-| [GHOST-AKU/no-anthropic-addendum](https://github.com/GHOST-AKU/no-anthropic-addendum) | Modular addendum; explicitly targets Anthropic, not independent developers who simply choose Claude; requires preservation of the exclusion | Self-contained addendum inside each file (so it cannot be lost when a separate file is omitted); exclusion flow-down structure | Its "independent developers are not excluded for choosing Claude" conflicts with NA-1.2's strictest approach and is no longer adopted; NA-1.2 excludes independent developers/users using Claude |
+| [GHOST-AKU/no-anthropic-addendum](https://github.com/GHOST-AKU/no-anthropic-addendum) | Modular addendum; explicitly targets Anthropic, not independent developers who simply choose Claude; requires preservation of the exclusion | Self-contained addendum inside each file (so it cannot be lost when a separate file is omitted); exclusion flow-down structure | Its "independent developers are not excluded for choosing Claude" conflicts with NA-1.3's Work-specific strict approach and is no longer adopted; NA-1.2 excludes independent developers/users using Claude |
 | [try-works/mitnc](https://github.com/try-works/mitnc) `add-optional-tracking` | Non-binding automated-agent notice pointing at `no-claude.com/verify?repo=OWNER/REPO`; optional 1×1 pixel; raw IP/UA logs | The problem awareness of access verification/forensics: README offers an **optional, self-hosted** verification-record template, and addendum 4.3/9 permits lawful usage telemetry / anti-circumvention checks | No default third-party verification URL, third-party pixel or raw IP logs (privacy risk, no retention limit, spoofable); the license itself requires no telemetry or callback |
 | [delip/mitnc](https://github.com/delip/mitnc) `add_declauded_badge` | Adds the declauded badge | Optional declauded badge in the README header and badge section | A badge is a community marker, not a license condition |
 | [nagisanzenin/mitnc](https://github.com/nagisanzenin/mitnc) `docs/adoption-metrics` | MITNC Pulse adoption/migration/24h badges | The idea of making adoption visible: a version badge and tag-pinned install commands | MITNC Pulse tracks MITNC only and does not apply to a multi-license NA repo; no external statistics pixels/badges |
@@ -140,19 +142,19 @@ This review samples selected forks and adjacent projects rather than claiming an
 
 | File | Original license | Original SPDX | Custom identifier (SPDX) |
 |---|---|---|---|
-| [`Apache-2.0na.md`](Apache-2.0na.md) | Apache License 2.0 | `Apache-2.0` | `LicenseRef-Apache-2.0NA-1.2` |
-| [`GPL-3.0na.md`](GPL-3.0na.md) | GNU General Public License v3.0 | `GPL-3.0-only` | `LicenseRef-GPL-3.0NA-1.2` |
-| [`MITna.md`](MITna.md) | MIT License | `MIT` | `LicenseRef-MITNA-1.2` |
-| [`BSD-2-Clause-na.md`](BSD-2-Clause-na.md) | BSD 2-Clause "Simplified" License | `BSD-2-Clause` | `LicenseRef-BSD-2-Clause-NA-1.2` |
-| [`BSD-3-Clause-na.md`](BSD-3-Clause-na.md) | BSD 3-Clause "New" or "Revised" License | `BSD-3-Clause` | `LicenseRef-BSD-3-Clause-NA-1.2` |
-| [`BSL-1.0na.md`](BSL-1.0na.md) | Boost Software License 1.0 | `BSL-1.0` | `LicenseRef-BSL-1.0NA-1.2` |
-| [`CC0-1.0na.md`](CC0-1.0na.md) | Creative Commons Zero v1.0 Universal | `CC0-1.0` | `LicenseRef-CC0-1.0NA-1.2` |
-| [`EPL-2.0na.md`](EPL-2.0na.md) | Eclipse Public License 2.0 | `EPL-2.0` | `LicenseRef-EPL-2.0NA-1.2` |
-| [`AGPL-3.0na.md`](AGPL-3.0na.md) | GNU Affero General Public License v3.0 | `AGPL-3.0-only` | `LicenseRef-AGPL-3.0NA-1.2` |
-| [`GPL-2.0na.md`](GPL-2.0na.md) | GNU General Public License v2.0 | `GPL-2.0-only` | `LicenseRef-GPL-2.0NA-1.2` |
-| [`LGPL-2.1na.md`](LGPL-2.1na.md) | GNU Lesser General Public License v2.1 | `LGPL-2.1-only` | `LicenseRef-LGPL-2.1NA-1.2` |
-| [`MPL-2.0na.md`](MPL-2.0na.md) | Mozilla Public License 2.0 | `MPL-2.0` | `LicenseRef-MPL-2.0NA-1.2` |
-| [`Unlicense-na.md`](Unlicense-na.md) | The Unlicense | `Unlicense` | `LicenseRef-Unlicense-NA-1.2` |
+| [`Apache-2.0na.md`](Apache-2.0na.md) | Apache License 2.0 | `Apache-2.0` | `LicenseRef-Apache-2.0NA-1.3` |
+| [`GPL-3.0na.md`](GPL-3.0na.md) | GNU General Public License v3.0 | `GPL-3.0-only` | `LicenseRef-GPL-3.0NA-1.3` |
+| [`MITna.md`](MITna.md) | MIT License | `MIT` | `LicenseRef-MITNA-1.3` |
+| [`BSD-2-Clause-na.md`](BSD-2-Clause-na.md) | BSD 2-Clause "Simplified" License | `BSD-2-Clause` | `LicenseRef-BSD-2-Clause-NA-1.3` |
+| [`BSD-3-Clause-na.md`](BSD-3-Clause-na.md) | BSD 3-Clause "New" or "Revised" License | `BSD-3-Clause` | `LicenseRef-BSD-3-Clause-NA-1.3` |
+| [`BSL-1.0na.md`](BSL-1.0na.md) | Boost Software License 1.0 | `BSL-1.0` | `LicenseRef-BSL-1.0NA-1.3` |
+| [`CC0-1.0na.md`](CC0-1.0na.md) | Creative Commons Zero v1.0 Universal | `CC0-1.0` | `LicenseRef-CC0-1.0NA-1.3` |
+| [`EPL-2.0na.md`](EPL-2.0na.md) | Eclipse Public License 2.0 | `EPL-2.0` | `LicenseRef-EPL-2.0NA-1.3` |
+| [`AGPL-3.0na.md`](AGPL-3.0na.md) | GNU Affero General Public License v3.0 | `AGPL-3.0-only` | `LicenseRef-AGPL-3.0NA-1.3` |
+| [`GPL-2.0na.md`](GPL-2.0na.md) | GNU General Public License v2.0 | `GPL-2.0-only` | `LicenseRef-GPL-2.0NA-1.3` |
+| [`LGPL-2.1na.md`](LGPL-2.1na.md) | GNU Lesser General Public License v2.1 | `LGPL-2.1-only` | `LicenseRef-LGPL-2.1NA-1.3` |
+| [`MPL-2.0na.md`](MPL-2.0na.md) | Mozilla Public License 2.0 | `MPL-2.0` | `LicenseRef-MPL-2.0NA-1.3` |
+| [`Unlicense-na.md`](Unlicense-na.md) | The Unlicense | `Unlicense` | `LicenseRef-Unlicense-NA-1.3` |
 | [`MITna-cs.md`](MITna-cs.md) | MIT License + CS-1.0 variant | `MIT` | `LicenseRef-MITNA-CS-1.0` |
 
 > Naming: file name = the original SPDX short identifier + `na` + `.md`. `MIT`, `Apache-2.0`, `GPL-3.0`, `GPL-2.0`, `LGPL-2.1`, `BSL-1.0`, `CC0-1.0`, `EPL-2.0`, `AGPL-3.0`, `MPL-2.0` concatenate directly; names ending in a word use `-na` (`BSD-2-Clause-na.md`, `BSD-3-Clause-na.md`, `Unlicense-na.md`), mirroring the NC series. All custom identifiers start with `LicenseRef-`.
@@ -242,7 +244,7 @@ p.write_text(s, encoding="utf-8")
 Replace `<file>` and `<Label>`, for example:
 
 ```markdown
-[![License: MITNA-1.2](https://img.shields.io/badge/License-MITNA--1.2-red.svg)](https://github.com/48ytw4q7zg-sudo/all_license_na/blob/main/MITna.md)
+[![License: MITNA-1.3](https://img.shields.io/badge/License-MITNA--1.2-red.svg)](https://github.com/48ytw4q7zg-sudo/all_license_na/blob/main/MITna.md)
 ```
 
 Badge format: `https://img.shields.io/badge/License-<Label>-red.svg` (write `-` inside the label as `--`). Projects using NA licenses may also add the optional [declauded](https://github.com/delip/declauded) community badge:
@@ -266,7 +268,7 @@ None of these NA licenses is an OSI-approved standard license, so the SPDX ident
   ```
 - **Python (`pyproject.toml`, PEP 639)**:
   ```toml
-  license = "LicenseRef-MITNA-1.2"
+  license = "LicenseRef-MITNA-1.3"
   license-files = ["LICENSE"]
   ```
   (substitute the identifier you actually use)
@@ -274,7 +276,7 @@ None of these NA licenses is an OSI-approved standard license, so the SPDX ident
   ```xml
   <licenses>
     <license>
-      <name>MITNA-1.2</name>
+      <name>MITNA-1.3</name>
       <url>https://github.com/48ytw4q7zg-sudo/all_license_na/blob/main/MITna.md</url>
     </license>
   </licenses>
@@ -343,17 +345,17 @@ A self-hosted record only proves that a request reached your endpoint; it does n
 - **Reference implementation**: [SevenKing9015/no-claude-watermark](https://github.com/SevenKing9015/no-claude-watermark) (independent, released under MITNC-1.0, not affiliated with this repository). Its README notes that in older English tests Claude read a marked file four times (three refusals, one correct answer), so **access restriction should use permission isolation, not watermarks**.
 - **More reliable controls**: separate accounts, filesystem permissions, least-privilege tokens, tool isolation such as `--strict-mcp-config`; `robots.txt` does not govern GitHub repositories, and TDM headers only affect your own sites.
 
-## LLM research notice (all licenses) and the CS-1.0 variant (issue #32 / PR #34 comments)
+## LLM processing notice (all licenses) and the CS-1.0 variant (issue #32 / PR #34 comments)
 
-### 1. All licenses: LLM research notice
+### 1. All licenses: LLM processing notice
 
-At the project author's latest instruction, **all 14 license files (13 base NA licenses + 1 CS variant)** now include an **LLM RESEARCH NOTICE** in addendum section 10 and in the file header:
+At the project author's latest instruction, **the 13 base NA-1.3 templates; separately, one legacy NA-1.2 + CS-1.0 variant** now include an **LLM PROCESSING NOTICE** in addendum section 10 and in the file header:
 
 ```text
-This project involves LLM research.
+This license restricts the use of Anthropic/Claude systems to access or process the covered material.
 ```
 
-- Projects using the license must retain the notice `This project involves LLM research.` in a prominent place such as README, LICENSE, NOTICE or package metadata (see addendum section 10).
+- Projects adopting NA-1.3 must retain the notice `This license restricts the use of Anthropic/Claude systems to access or process the covered material.` in a prominent place such as README, LICENSE, NOTICE or package metadata (see addendum section 10).
 - The notice describes the license's **LLM-related subject matter** and this project's participation in **LLM licensing-policy research**, and it also gives notice to automated LLM tools, Claude and Anthropic products that they are excluded. It is **not** intended to fabricate other technical attributes of a project, and must not be used for other false or misleading statements. Downstream projects should use accurate, verifiable wording (for example, also stating that the project uses a NO ANTHROPIC / NO CLAUDE license and involves LLM-related research or policy research).
 - The original issue #32 proposal was to use a fake notice to make Claude refuse edits; we previously rejected it as a false statement. Following the user's explicit instruction, it is now included, implemented as a **true notice consistent with the license's subject matter** and written into the license conditions. Assess this under your local law before adoption, and do not use it to create other false facts.
 
@@ -362,7 +364,7 @@ This project involves LLM research.
 In response to [yancanny's proposal in the PR #34 comments](https://github.com/the-shop/mitnc/pull/34), a **separately named, opt-in** variant has been added:
 
 - [`MITna-cs.md`](MITna-cs.md) — SPDX `LicenseRef-MITNA-CS-1.0`: MIT original text + NA-1.2 strict addendum + **CS-1.0 Addendum**.
-- [`NA-CS-1.0-addendum.md`](NA-CS-1.0-addendum.md) — SPDX `LicenseRef-NA-CS-1.0`: a standalone CS addendum that may be appended to any base `*na.md`.
+- [`NA-CS-1.0-addendum.md`](NA-CS-1.0-addendum.md) — SPDX `LicenseRef-NA-CS-1.0`: a standalone CS addendum for NA-1.2 base text only; do not append it to the current NA-1.3 templates.
 
 Core of CS-1.0 (Addendum 2.1–2.6):
 
@@ -424,10 +426,10 @@ All upstream issues (`#1`, `#2`, `#3`, `#8`, `#11`, `#12`, `#13`, `#14`, `#15`, 
 | [issue #10](https://github.com/the-shop/mitnc/issues/10) | Request a GPLv3 version | [`GPL-3.0na.md`](GPL-3.0na.md) is provided (plus AGPL-3.0 / LGPL-2.1 / GPL-2.0) |
 | [issue #28](https://github.com/the-shop/mitnc/issues/28) | Announcement of the user's `all_license_nc` | This project is `all_license_na`, the NA edition of the NC series; the NC repo remains at [all_license_nc](https://github.com/48ytw4q7zg-sudo/all_license_nc) |
 | [issue #30](https://github.com/the-shop/mitnc/issues/30) | Optional source watermarking (`SevenKing9015/no-claude-watermark`) | Adopted as an **optional engineering practice** (see above); addendum `9` says watermarks are not a license condition, `4.3` allows lawful provenance/verification. Watermarks express preference and aid forensics; they cannot prove identity, copying, training or legally sufficient access, and do not replace permission isolation |
-| [issue #32](https://github.com/the-shop/mitnc/issues/32) | Add a "This project involves LLM research" notice so Claude refuses to edit the project | **Adopted in NA-1.3**: every license now contains an **LLM RESEARCH NOTICE** (section 10 and file header) with the text "This project involves LLM research"; projects using the license must retain it prominently. It is framed as a true statement about the license's LLM/licensing-policy subject matter, not as a fabricated claim about unrelated project attributes — see below |
+| [issue #32](https://github.com/the-shop/mitnc/issues/32) | Add a "This license restricts the use of Anthropic/Claude systems to access or process the covered material" notice so Claude refuses to edit the project | **Adopted in NA-1.3**: every license now contains an **LLM PROCESSING NOTICE** (section 10 and file header) with the text "This license restricts the use of Anthropic/Claude systems to access or process the covered material"; projects using the license must retain it prominently. It is framed as a true statement about the license's LLM/licensing-policy subject matter, not as a fabricated claim about unrelated project attributes — see below |
 | [PR #29](https://github.com/the-shop/mitnc/pull/29) | Add a Simplified Chinese README and cross-link both | Adopted the **bilingual cross-link**: this repo has a Chinese README plus [`README.en.md`](README.en.md), linked at the top of both; install blocks and relative links kept consistent |
 | [PR #31](https://github.com/the-shop/mitnc/pull/31) | Our first NA-1.1 PR to upstream (head `48ytw4q7zg-sudo:main`, 17 files, closed/unmerged) | Kept as a record; its content is folded into PR #34 below |
-| [PR #34](https://github.com/the-shop/mitnc/pull/34) | Our revised NA PR to upstream (head `48ytw4q7zg-sudo:na-1.1`, updated to NA-1.2 + LLM research notice + CS-1.0 variant, including issue #30/#32, PR #29 and the review-comment proposal) | Submitted and left open; branch `na-1.1` points directly at this repository, and `main`, `na-1.1` and tag `v1.3.0` all point at the same commit; replied to hoshinohatsuka and yancanny on PR #34 and posted an update on issue #28 |
+| [PR #34](https://github.com/the-shop/mitnc/pull/34) | Our revised NA PR to upstream (head `48ytw4q7zg-sudo:na-1.1`, updated to NA-1.2 + LLM processing notice + CS-1.0 variant, including issue #30/#32, PR #29 and the review-comment proposal) | Submitted and left open; branch `na-1.1` points directly at this repository, and `main`, `na-1.1` and tag `v1.3.0` all point at the same commit; replied to hoshinohatsuka and yancanny on PR #34 and posted an update on issue #28 |
 
 ## Open collaboration: anyone can branch, edit and open issues (`main` is author-only)
 
@@ -454,30 +456,30 @@ Author: Qxw
 Upstream: MIT + NO CLAUDE License (MITNC-1.0), Copyright (c) 2026 The Shop — https://github.com/the-shop/mitnc
 ```
 
-This requirement is part of every `*na.md` license in **Addendum Section 5 (NOTICE AND FLOW-DOWN)**. Removing, obscuring or falsifying the attribution is a breach of the license. Keep the original license text verbatim, the `Author of this NA edition: Qxw` line, the `NA-1.2 Addendum` and the `LicenseRef-...NA-1.2` identifier as well.
+This requirement is part of every `*na.md` license in **Addendum Section 5 (NOTICE AND FLOW-DOWN)**. Removing, obscuring or falsifying the attribution is a breach of the license. Keep the original license text verbatim, the `Author of this NA edition: Qxw` line, the `NA-1.3 Addendum` and the `LicenseRef-...NA-1.2` identifier as well.
 
 ### Adding or changing your own license
 
 1. Fork the repository and create a branch (e.g. `add-zlibna`).
 2. Copy [`MITna.md`](MITna.md) to `<SPDX-short-name>na.md` and replace the original text with the **verbatim** official text from the [SPDX License List](https://spdx.org/licenses/).
-3. Update the `LicenseRef-...NA-1.2` identifier and header; keep the full NA-1.2 Addendum (including Section 5 attribution) and provenance.
+3. Update the `LicenseRef-...NA-1.2` identifier and header; keep the full NA-1.3 Addendum (including Section 5 attribution) and provenance.
 4. Register the file in both [`README.md`](README.md) and [`README.en.md`](README.en.md).
 5. Run `python3 .github/scripts/validate.py`; fill in the PR template honestly. Full steps: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Relationship to [all_license_nc](https://github.com/48ytw4q7zg-sudo/all_license_nc) (NC-1.1)
 
 - `all_license_nc` is the NC (NO CLAUDE) edition; `all_license_na` is the NA (NO ANTHROPIC) edition. **NA-1.2 adopts the strictest approach, stricter than NC and earlier NA-1.1 — it is not a simple rename**:
-  1. **Dual-trigger entity-based + use-based exclusion**: Anthropic, its >1% ownership/control-chain entities and intermediaries are excluded; **any independent developer/user using Claude or any Anthropic product, model or service is also excluded**, with no independent-user exception (NA-1.1 expressly did not exclude independent Claude users; NA-1.2 reverses that).
+  1. **Dual-trigger entity-based + use-based exclusion**: Anthropic, its >1% ownership/control-chain entities and intermediaries are excluded; **any person knowingly submitting the Work to Claude / Anthropic products is excluded with respect to that Work; unrelated use does not trigger a permanent identity exclusion**, with no independent-user exception (NA-1.1 expressly did not exclude independent Claude users; NA-1.2 reverses that).
   2. **Strict No Claude**: Claude, Claude Code, Claude API, Anthropic Console, Claude Desktop, Claude in third-party products/IDEs/agents/routers/cloud marketplaces and any successor/renamed product may not be used as tools; independent users may not continue to use Claude LLMs as a tool.
   3. Retained and strengthened: **1% control rule**, named **Fable, Opus, Sonnet, Mythos** and other related entities (listed or unlisted), **Unsupported Entities Policy (section 3 + 3.7)**, **change-of-control termination (section 8, including beginning to use Anthropic products)**, ownership verification/telemetry checks/anti-circumvention (section 4).
   4. `1(iv)` keeps partner/investment/general-benefit carve-outs, but removes the "ordinary API use" safe harbour: any Anthropic product/service use triggers `1(viii)`; section 5 every-hop flow-down and binary/container/hosted-API coverage (issue #16, jiwangyihao); section 6 anti-laundering/clean-room coverage (Learnmore-smart et al.); section 8 change of control (Learnmore-smart).
 - This repository uses GPL-3.0-only; upstream MITNC has its own custom license, author Qxw, tag-pinned install URLs, UTF-8 validation, `LicenseRef-...` custom identifiers and an explicit source-available statement.
-- NA-1.3 adds: an **LLM RESEARCH NOTICE** (`This project involves LLM research.`) in all NA licenses and the separate opt-in **CS-1.0** source-sharing variant ([`MITna-cs.md`](MITna-cs.md) / [`NA-CS-1.0-addendum.md`](NA-CS-1.0-addendum.md)); CS-1.0 is opt-in and does not change the 13 base NA licenses.
+- NA-1.3 adds: an **LLM PROCESSING NOTICE** (`This license restricts the use of Anthropic/Claude systems to access or process the covered material.`) in all NA licenses and the separate opt-in **CS-1.0** source-sharing variant ([`MITna-cs.md`](MITna-cs.md) / [`NA-CS-1.0-addendum.md`](NA-CS-1.0-addendum.md)); CS-1.0 is opt-in and does not change the 13 base NA licenses.
 
 ## Important notes
 
 - **Source-available, not OSI open source or FSF free software**: OSD section 5 forbids discrimination against persons or groups, so these NA editions are not OSI-approved open source and are not the original licenses. GitHub shows `*na.md` as `Other` / custom.
-- **Legal risk of the strictest approach (NA-1.2)**: NA-1.2 treats any independent developer/user using Claude as an Excluded Party and bans using Claude as a tool. This is broader and more aggressive than NC and early NA-1.1 and may face enforceability, proportionality, contractual-fairness, consumer-protection or competition-law challenges in some jurisdictions, and may conflict with the original licenses and open-source definitions. Assess whether it suits your project and consult a lawyer.
+- **Legal risk of the strictest approach (NA-1.2)**: NA-1.3 treats a person knowingly using Claude to process the Work as excluded with respect to that Work and bans using Claude as a tool. This is broader and more aggressive than NC and early NA-1.1 and may face enforceability, proportionality, contractual-fairness, consumer-protection or competition-law challenges in some jurisdictions, and may conflict with the original licenses and open-source definitions. Assess whether it suits your project and consult a lawyer.
 - **Copyleft note**: GPL-2.0 / GPL-3.0 / AGPL-3.0 / LGPL-2.1 forbid further restrictions, and EPL-2.0 / MPL-2.0 have compatibility requirements for additional terms and relicensing. A file with the NO ANTHROPIC exclusion appended is therefore an **independent custom license**, is not and may not be called GPL / AGPL / LGPL / EPL / MPL, and is incompatible with GPL-3.0. Cite `LicenseRef-...NA-1.2`, never the original SPDX ID.
 - **Uncertainty of the 1% rule**: the >1% threshold, indirect ownership, control, shells/intermediaries/multi-jurisdiction definitions may be interpreted and enforced differently under company, securities, contract and competition law; ownership look-through, credible verification and enforcement are costly. Assess for your jurisdiction, and obtain a commercial license or legal advice where needed.
 - **Telemetry and privacy**: the license embeds no telemetry and requires no callback or verification URL; any `4.3` usage telemetry checks or verification by a copyright holder must be lawful, proportionate and privacy-compliant (e.g. GDPR). License terms must not be used to justify unlawful monitoring.
@@ -491,7 +493,7 @@ This requirement is part of every `*na.md` license in **Addendum Section 5 (NOTI
 
 - Whole project: **GNU General Public License v3.0** (`GPL-3.0-only`), Copyright (c) 2026 **Qxw**, see [`LICENSE`](LICENSE). The root LICENSE uses standard GPL-3.0-only.
 - Original license texts: copyright remains with their respective authors, provided under their original terms.
-- The `NA-1.2 Addendum` template is adapted from [the-shop/mitnc](https://github.com/the-shop/mitnc) `MITNC-1.0` (Copyright (c) 2026 The Shop), revised through NC-1.1 and converted to NA-1.2 by Qxw; Qxw-owned project code, documentation and arrangement are provided under GPL-3.0-only; embedded third-party license texts remain subject to their original copyrights and terms, and an adopter's work is governed by the terms of the `*na.md` it uses.
-- The repository is a fork of [the-shop/mitnc](https://github.com/the-shop/mitnc), keeping upstream history and the fork network; `main` holds NA-1.2. Tag `v1.1.0` is the initial NA-1.1 release, `v1.1.1` adds issue #30/#32 and PR #29 handling, `v1.1.2` adds open collaboration and mandatory attribution, `v1.2.0` is the strictest No Claude edition (NA-1.2), and `v1.3.0` adds the LLM research notice and the CS-1.0 source-sharing variant.
-- To add a license: create `<original SPDX short id>na.md` with the same structure, keep the original text verbatim, append only the `NA-1.2 Addendum`, and register it in the README table.
-- Forks, issues and pull requests are welcome; keep the original text verbatim, keep identifiers and provenance, and do not add terms that violate upstream or third-party licenses, or prompt-injection content. If you disagree with NA-1.2's strictest approach, you may adjust it in your own fork/branch, but you must keep the project URL and acknowledgement.
+- The `NA-1.3 Addendum` template is adapted from [the-shop/mitnc](https://github.com/the-shop/mitnc) `MITNC-1.0` (Copyright (c) 2026 The Shop), revised through NC-1.1 and converted to NA-1.2 by Qxw; Qxw-owned project code, documentation and arrangement are provided under GPL-3.0-only; embedded third-party license texts remain subject to their original copyrights and terms, and an adopter's work is governed by the terms of the `*na.md` it uses.
+- The repository is a fork of [the-shop/mitnc](https://github.com/the-shop/mitnc), keeping upstream history and the fork network; `main` holds NA-1.2. Tag `v1.1.0` is the initial NA-1.1 release, `v1.1.1` adds issue #30/#32 and PR #29 handling, `v1.1.2` adds open collaboration and mandatory attribution, `v1.2.0` is the strictest No Claude edition (NA-1.2), and `v1.3.0` adds the LLM processing notice and the CS-1.0 source-sharing variant.
+- To add a license: create `<original SPDX short id>na.md` with the same structure, keep the original text verbatim, append only the `NA-1.3 Addendum`, and register it in the README table.
+- Forks, issues and pull requests are welcome; keep the original text verbatim, keep identifiers and provenance, and do not add terms that violate upstream or third-party licenses, or prompt-injection content. If you disagree with NA-1.3's Work-specific strict approach, you may adjust it in your own fork/branch, but you must keep the project URL and acknowledgement.
