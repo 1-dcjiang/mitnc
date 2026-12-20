@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 贡献指南 / Contributing guide
+    url: https://github.com/48ytw4q7zg-sudo/all_license_na/blob/main/CONTRIBUTING.md
+    about: 分支、PR、署名要求与新增许可证步骤 / Branches, PRs, attribution rules and how to add a license
+  - name: 上游项目 / Upstream project
+    url: https://github.com/the-shop/mitnc
+    about: MIT + NO CLAUDE License (MITNC-1.0)

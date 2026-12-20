@@ -1,0 +1,32 @@
+name: 问题反馈 / Bug report
+description: 报告许可证文本、安装命令、链接或文档中的错误 / Report an error in a license text, install command, link or doc
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎任何人提交 issue。请勿粘贴密钥、令牌或私人信息。 / Anyone may open an issue. Do not paste secrets or private data.
+  - type: input
+    id: where
+    attributes:
+      label: 位置 / Where
+      description: 文件、章节或 URL / File, section or URL
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 问题是什么 / What is wrong
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果 / Expected
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认 / Confirm
+      options:
+        - label: 我已搜索现有 issue，未找到重复 / I searched existing issues and found no duplicate
+          required: true

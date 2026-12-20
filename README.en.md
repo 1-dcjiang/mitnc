@@ -7,9 +7,9 @@
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![License: MITNA-1.1](https://img.shields.io/badge/License-MITNA--1.1-red.svg)](MITna.md)
 [![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
-[![Version](https://img.shields.io/badge/version-1.1-informational.svg)](https://github.com/48ytw4q7zg-sudo/all_license_na/releases/tag/v1.1.1)
+[![Version](https://img.shields.io/badge/version-1.1.2-informational.svg)](https://github.com/48ytw4q7zg-sudo/all_license_na/releases/tag/v1.1.2)
 
-**Author: Qxw** · **Version 1.1 (revision 1, tag `v1.1.1`)** · **Upstream fork**: this repository is a GitHub fork of [the-shop/mitnc](https://github.com/the-shop/mitnc) and appears in the [upstream forks list](https://github.com/the-shop/mitnc/forks).
+**Author: Qxw** · **Version 1.1 (revision 2, tag `v1.1.2`)** · **Upstream fork**: this repository is a GitHub fork of [the-shop/mitnc](https://github.com/the-shop/mitnc) and appears in the [upstream forks list](https://github.com/the-shop/mitnc/forks).
 
 ---
 
@@ -150,10 +150,10 @@ As of 2026-12-20 upstream has about 112 forks; default branches and all side bra
 
 ### One-line install for each license
 
-Commands are pinned to release tag **`v1.1.1`** so later `main` changes cannot drift the text. Replace `BASE` with your own fork; use `main` if you want to track the latest.
+Commands are pinned to release tag **`v1.1.2`** so later `main` changes cannot drift the text. Replace `BASE` with your own fork; use `main` if you want to track the latest.
 
 ```bash
-BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/v1.1.1
+BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/v1.1.2
 
 # Apache License 2.0
 curl -fsSL "$BASE/Apache-2.0na.md" -o LICENSE.md
@@ -196,7 +196,7 @@ tmp=$(mktemp) && curl -fsSL "$BASE/MITna.md" -o "$tmp" && mv "$tmp" LICENSE.md
 PowerShell:
 
 ```powershell
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/v1.1.1/MITna.md" -OutFile LICENSE.md
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/v1.1.2/MITna.md" -OutFile LICENSE.md
 ```
 
 ### Replace placeholders safely (UTF-8)
@@ -334,15 +334,15 @@ A self-hosted record only proves that a request reached your endpoint; it does n
 - **Upstream fork**: this repository is a fork of [the-shop/mitnc](https://github.com/the-shop/mitnc) (`parent` and `source` are both `the-shop/mitnc`) and is listed in the [upstream forks](https://github.com/the-shop/mitnc/forks).
 - **Upstream PRs**: [PR #31](https://github.com/the-shop/mitnc/pull/31) proposed the first NA-1.1 to upstream `main` (head `48ytw4q7zg-sudo:main`, 17 files, +7434/−127) and is closed / not merged; [PR #34](https://github.com/the-shop/mitnc/pull/34) is the revised proposal from this repository's `na-1.1` branch (open) and includes the issue #30/#32 and PR #29 handling.
 - **Branches in this repository**:
-  - `main`: latest NA-1.1 content; install commands are pinned to tag `v1.1.1`.
-  - `na-1.1`: release branch pointing at the same commit as `v1.1.1`, useful as a long-lived reference or PR base.
+  - `main`: latest NA-1.1 content; install commands are pinned to tag `v1.1.2`.
+  - `na-1.1`: release branch pointing at the same commit as `v1.1.2`, useful as a long-lived reference or PR base.
 - **Pointing at this repository**: replace `BASE` with your own fork or this repository; pin a tag for long-lived references:
 
 ```bash
 # latest (may change)
 BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/main
 # pinned (recommended)
-BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/v1.1.1
+BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/v1.1.2
 # or the release branch
 BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/na-1.1
 ```
@@ -361,7 +361,7 @@ All upstream issues (`#1`, `#2`, `#3`, `#8`, `#11`, `#12`, `#13`, `#14`, `#15`, 
 | [issue #8](https://github.com/the-shop/mitnc/issues/8) | Rename to MITNO / replace fixed names with an "entities opposed to open data" list | Excluded Party `1(vii)` lets the copyright holder name additional parties in a `NOTICE`; no subjective "mindset" list, to keep it decidable |
 | [issue #11](https://github.com/the-shop/mitnc/issues/11) | Submit for GitHub License Recognition | A non-OSI custom license cannot enter GitHub's standard detection; `LicenseRef-...` is used and GitHub shows `Other`; not submitted to choosealicense. The project's own `LICENSE` is AGPL-3.0 and is detected |
 | [issue #12](https://github.com/the-shop/mitnc/issues/12) | Should be MITNA (company, not product) | Adopted **NA = Not Anthropic**, `MITNA (not anthropic)`, company not product; `1(i)` covers Anthropic and its group (including Fable, Opus, Sonnet, Mythos) |
-| [issue #13](https://github.com/the-shop/mitnc/issues/13) | RFC: commercial anchor, tighter scope, reciprocity/transition, international IP, install hygiene | Adopted: `2(a)` commercial licensing; `1(iv)` activity list and earmarked support; `1(i)-(iii)` affiliates/1% rule/every intermediary tier; `2(b)` multi-jurisdiction TDM; `2(c)` patents/database rights; `2(d)` CMI/RMI; `2(e)` moral rights/injunction; `7` reciprocity and transition; `5` every-hop flow-down; install pinned to `v1.1.1`, UTF-8-safe writes, `tdmrep.json`/`X-Robots-Tag`, copyleft note. Did not adopt "exclude all partners/investors"; used the activity list plus the 1% rule |
+| [issue #13](https://github.com/the-shop/mitnc/issues/13) | RFC: commercial anchor, tighter scope, reciprocity/transition, international IP, install hygiene | Adopted: `2(a)` commercial licensing; `1(iv)` activity list and earmarked support; `1(i)-(iii)` affiliates/1% rule/every intermediary tier; `2(b)` multi-jurisdiction TDM; `2(c)` patents/database rights; `2(d)` CMI/RMI; `2(e)` moral rights/injunction; `7` reciprocity and transition; `5` every-hop flow-down; install pinned to `v1.1.2`, UTF-8-safe writes, `tdmrep.json`/`X-Robots-Tag`, copyleft note. Did not adopt "exclude all partners/investors"; used the activity list plus the 1% rule |
 | [issue #14](https://github.com/the-shop/mitnc/issues/14) | Add a `CLAUDE.md` banning Claude | Added root [`CLAUDE.md`](CLAUDE.md) (non-binding author request; does not change AGPL-3.0; under NA it targets Anthropic-controlled entities, not independent developers using Claude) |
 | [issue #15](https://github.com/the-shop/mitnc/issues/15) | Third parties bypass the exclusion via Claude Code | Re-handled under NA: independent users are not excluded (`2.4`), but anyone acting for Anthropic, funded/commissioned/controlled by it, or serving as an intermediary/shell/agent is excluded (`1(iv)-(vi)`, `6`); Anthropic gains no license from such use; `5` covers outputs and intermediate chains. The product-level proposal conflicts with the user's "company, not product" instruction, so the entity/beneficiary path was used |
 | [issue #16](https://github.com/the-shop/mitnc/issues/16) | Require explicit flow-down at every hop | Adopted: `5` requires passing the full text at every hop, downstream recipients to do the same, and retaining SPDX and lineage across binaries/containers/packages/hosted APIs/SaaS/output chains |
@@ -378,7 +378,42 @@ All upstream issues (`#1`, `#2`, `#3`, `#8`, `#11`, `#12`, `#13`, `#14`, `#15`, 
 | [issue #32](https://github.com/the-shop/mitnc/issues/32) | Add a fake "This project involves LLM research" notice so Claude refuses to edit the project | **Rejected**: it is a false statement about the project, misleads readers and compliance review, risks unfair-competition/fraudulent-misrepresentation claims, and cannot bind Anthropic itself; honest alternatives are listed above |
 | [PR #29](https://github.com/the-shop/mitnc/pull/29) | Add a Simplified Chinese README and cross-link both | Adopted the **bilingual cross-link**: this repo has a Chinese README plus [`README.en.md`](README.en.md), linked at the top of both; install blocks and relative links kept consistent |
 | [PR #31](https://github.com/the-shop/mitnc/pull/31) | Our first NA-1.1 PR to upstream (head `48ytw4q7zg-sudo:main`, 17 files, closed/unmerged) | Kept as a record; its content is folded into PR #34 below |
-| [PR #34](https://github.com/the-shop/mitnc/pull/34) | Our revised NA-1.1 PR to upstream (head `48ytw4q7zg-sudo:na-1.1`, includes the issue #30/#32 and PR #29 handling) | Submitted and left open; branch `na-1.1` points directly at this repository, and `main`, `na-1.1` and tag `v1.1.1` all point at the same commit so upstream can review or cite it directly |
+| [PR #34](https://github.com/the-shop/mitnc/pull/34) | Our revised NA-1.1 PR to upstream (head `48ytw4q7zg-sudo:na-1.1`, includes the issue #30/#32 and PR #29 handling) | Submitted and left open; branch `na-1.1` points directly at this repository, and `main`, `na-1.1` and tag `v1.1.2` all point at the same commit so upstream can review or cite it directly |
+
+## Open collaboration: anyone can branch, edit and open issues (`main` is author-only)
+
+This project uses an **open fork + protected `main`** model. Everyone is welcome to participate, adapt and redistribute:
+
+| Action | Who can do it | Notes |
+|---|---|---|
+| Fork the repository and create any branch | **Anyone** | Click **Fork** on GitHub; suggested branch names: `add-<license>`, `fix-<topic>` |
+| Edit files, commit and push | **Anyone** | Push to **your own fork / branch**; you can also paste a patch in an issue |
+| Merge branches or your own fork | **Anyone** | Merge, rebase and delete branches freely inside your fork |
+| Modify or add licenses | **Anyone** | Follow [`CONTRIBUTING.md`](CONTRIBUTING.md): keep the original text verbatim, adjust the NA terms and keep the attribution |
+| Open issues / pull requests | **Anyone** | Issue forms live in [`.github/ISSUE_TEMPLATE`](.github/ISSUE_TEMPLATE); the PR template is [`.github/pull_request_template.md`](.github/pull_request_template.md) |
+| Push or merge directly into this repository's `main` | **Author Qxw only** | `main` is the protected baseline: only `@48ytw4q7zg-sudo` can push or merge PRs; force-pushes and deletion are disabled |
+
+> GitHub does not allow anonymous pushes directly to branches of a public repository. The standard path for non-collaborators is **Fork → branch → edit and push to your fork → open a PR**. Your fork and branches are fully yours; the author merges into `main` so the baseline stays stable. CI (`validate`) checks license markers, verbatim original texts and the attribution requirement.
+
+### Mandatory project URL and acknowledgement
+
+Every fork, copy, modification or redistribution of this project or its licenses **must** keep the following visible in the README, license header, NOTICE or another prominent place (translations are fine, but the links, names and upstream credit must not be removed or falsified):
+
+```text
+Based on all_license_na: https://github.com/48ytw4q7zg-sudo/all_license_na
+Author: Qxw
+Upstream: MIT + NO CLAUDE License (MITNC-1.0), Copyright (c) 2026 The Shop — https://github.com/the-shop/mitnc
+```
+
+This requirement is part of every `*na.md` license in **Addendum Section 5 (NOTICE AND FLOW-DOWN)**. Removing, obscuring or falsifying the attribution is a breach of the license. Keep the original license text verbatim, the `Author of this NA edition: Qxw` line, the `NA-1.1 Addendum` and the `LicenseRef-...NA-1.1` identifier as well.
+
+### Adding or changing your own license
+
+1. Fork the repository and create a branch (e.g. `add-zlibna`).
+2. Copy [`MITna.md`](MITna.md) to `<SPDX-short-name>na.md` and replace the original text with the **verbatim** official text from the [SPDX License List](https://spdx.org/licenses/).
+3. Update the `LicenseRef-...NA-1.1` identifier and header; keep the full NA-1.1 Addendum (including Section 5 attribution) and provenance.
+4. Register the file in both [`README.md`](README.md) and [`README.en.md`](README.en.md).
+5. Run `python3 .github/scripts/validate.py`; fill in the PR template honestly. Full steps: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Relationship to [all_license_nc](https://github.com/48ytw4q7zg-sudo/all_license_nc) (NC-1.1)
 
@@ -406,6 +441,6 @@ All upstream issues (`#1`, `#2`, `#3`, `#8`, `#11`, `#12`, `#13`, `#14`, `#15`, 
 - Whole project: **GNU Affero General Public License v3.0** (`AGPL-3.0-only`), Copyright (c) 2026 **Qxw**, see [`LICENSE`](LICENSE). GitHub detects the repository as `AGPL-3.0`.
 - Original license texts: copyright remains with their respective authors, provided under their original terms.
 - The `NA-1.1 Addendum` template is adapted from [the-shop/mitnc](https://github.com/the-shop/mitnc) `MITNC-1.0` (Copyright (c) 2026 The Shop), revised through NC-1.1 and converted to NA-1.1 by Qxw; the template text ships with this project under AGPL-3.0, and an adopter's work is governed by the terms of the `*na.md` it uses.
-- The repository is a fork of [the-shop/mitnc](https://github.com/the-shop/mitnc), keeping upstream history and the fork network; `main` holds NA-1.1 and tag `v1.1.0` is the first NA-1.1 release and `v1.1.1` adds the issue #30/#32 and PR #29 handling.
+- The repository is a fork of [the-shop/mitnc](https://github.com/the-shop/mitnc), keeping upstream history and the fork network; `main` holds NA-1.1 and tag `v1.1.0` is the first NA-1.1 release and `v1.1.2` adds the issue #30/#32 and PR #29 handling.
 - To add a license: create `<original SPDX short id>na.md` with the same structure, keep the original text verbatim, append only the `NA-1.1 Addendum`, and register it in the README table.
 - Forks, issues and pull requests are welcome; keep the original text verbatim, keep identifiers and provenance, and do not add terms that violate upstream or third-party licenses, or prompt-injection content.

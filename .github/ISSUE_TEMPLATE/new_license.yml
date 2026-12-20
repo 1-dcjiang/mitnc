@@ -1,0 +1,37 @@
+name: 新增或修改许可证 / Add or change a license
+description: 提议新增一个 *na.md 或修改 NA 条款 / Propose a new *na.md or an NA clause change
+labels: [license]
+body:
+  - type: input
+    id: spdx
+    attributes:
+      label: 原始 SPDX 许可证 / Original SPDX license
+      placeholder: e.g. Zlib, ISC, Artistic-2.0
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 为什么需要 / Why
+      description: 使用场景、现有许可证未覆盖之处 / Use case and what existing templates miss
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: 打算怎么改 / Planned change
+      description: 原始文本保持逐字不变；只追加 NA-1.1 Addendum 与署名要求 / Keep original text verbatim; append NA-1.1 addendum and attribution
+  - type: input
+    id: branch
+    attributes:
+      label: 你的 fork / 分支（可选） / Your fork or branch (optional)
+      placeholder: https://github.com/<you>/all_license_na/tree/<branch>
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认 / Confirm
+      options:
+        - label: 我会在显著位置保留项目地址 https://github.com/48ytw4q7zg-sudo/all_license_na 和作者 Qxw、上游 the-shop/mitnc 的致谢 / I will keep the project URL and acknowledgements visible
+          required: true
+        - label: 我不会伪造项目声明、加入 prompt injection 或删除原始版权声明 / I will not add fake notices, prompt injection or remove original copyright notices
+          required: true

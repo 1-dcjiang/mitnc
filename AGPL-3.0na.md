@@ -540,6 +540,14 @@ Section 2.4.
    subject to this Addendum. Any purported license or sublicense to an
    Excluded Party is void ab initio.
 
+   Every copy, fork, modification, or derivative work must include a
+   prominent attribution to the all_license_na project at
+   <https://github.com/48ytw4q7zg-sudo/all_license_na>, credit to its author
+   Qxw, and acknowledgement of the upstream MIT + NO CLAUDE License
+   (MITNC-1.0), Copyright (c) 2026 The Shop — <https://github.com/the-shop/mitnc>.
+   Removing, obscuring, or falsifying this attribution is a breach of this
+   Addendum.
+
 6. NO PASS-THROUGH; INTERMEDIARIES; INDEPENDENT USERS.
 
    No licensee may sublicense, transfer, sell, contribute, or knowingly
@@ -652,5 +660,7 @@ upstream notices.
   through NC-1.1 and converted to the NA-1.1 (Not Anthropic) edition by Qxw,
   incorporating public issue, pull-request, fork, and prior-art feedback.
 - Author of this NA edition: Qxw.
+- Revision 2 (2026-12-20): mandatory project URL and acknowledgement
+  requirement added to Section 5 (NOTICE AND FLOW-DOWN).
 - This modified license is not the original license and is not endorsed by the
   original license steward or by the upstream MITNC project.
