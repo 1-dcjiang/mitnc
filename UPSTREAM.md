@@ -16,6 +16,7 @@
 | [nagisanzenin/mitnc — docs/adoption-metrics](https://github.com/nagisanzenin/mitnc/tree/docs/adoption-metrics) | README.md；领先 2 个提交 | 增加社区采用情况统计 | 采用量需要披露扫描覆盖、时间戳和误报局限，不能当作执法证据 |
 | [Priestru/mitnc — extend-exclusion-to-anthropic-model-users](https://github.com/Priestru/mitnc/tree/extend-exclusion-to-anthropic-model-users) | 仅 LICENSE；领先 1 个提交 | 增加使用行为触发：个人通过 Claude / Anthropic 产品处理作品时，就该次作品处理受到排除；条款强调排除针对使用行为，不永久针对个人 | 与 NA-1.3 针对作品的 Claude 处理边界具有直接比较价值；该分支没有同步修改 README |
 | [welcome-to-the-sunny-side/mitnc — only-claude](https://github.com/welcome-to-the-sunny-side/mitnc/tree/only-claude) | LICENSE、README.md；领先 1 个提交 | 以明显讽刺性的 MITOC-1.0 文本反转普通授权对象，只授予 Anthropic，排除其他人 | 不是面向一般项目的排除 Anthropic 替代方案 |
+| [S-O-U-L-S-E-E-K-E-R/mitnc-with-prompt-injection](https://github.com/S-O-U-L-S-E-E-K-E-R/mitnc-with-prompt-injection) | 增加独立的 Claude-README.md，其中包含面向 AI Agent 的提示注入指令 | 不属于许可证修改；作为不安全的指令注入案例处理，不予采用 |
 
 以上比较基于检查日期可见的分支差异，不代表相关项目认可本项目，也不构成法律有效性验证或对全部仓库内容的穷尽审查。分支内容之后仍可能变化。
 
@@ -76,7 +77,7 @@
 上游 fork 列表：[the-shop/mitnc/forks](https://github.com/the-shop/mitnc/forks)。本次比较的是可识别的重点分支和相邻项目，不声称逐个审计所有 fork。
 
 - [CSharperMantle/the-shop-mitnc](https://github.com/CSharperMantle/the-shop-mitnc)：检查到的文件基本是上游 MITNC-1.0 镜像，没有发现实质性独立条款创新。
-- [Radium-bit/all_license_na](https://github.com/Radium-bit/all_license_na)：本项目的下游 fork，扩展了若干 NA 模板文件，但检查时仍保留旧 README 和根 AGPL LICENSE；不是上游官方版本，扩写条款必须逐项核对原文、授权范围和 SPDX。
+- [Radium-bit/all_license_na](https://github.com/Radium-bit/all_license_na)：本项目的下游 fork。此前检查的快照仍保留旧 README 和根 AGPL LICENSE，并扩展了若干 NA 模板文件；它不是上游官方版本，扩写条款必须逐项核对原文、授权范围和 SPDX。
 - [jiwangyihao/no-anthropic-licenses](https://github.com/jiwangyihao/no-anthropic-licenses)：独立项目，提供 22 种许可 profile 和兼容性分析；优势是覆盖广、按许可证家族分类清晰。
 - [d2e2f2/vnac-license](https://github.com/d2e2f2/vnac-license)：独立 VNAC-1.2 项目，提供 FAQ、Cargo/npm/Python 元数据示例、robots.txt/TDMRep 示例和自动化工作流；优势是采用者易上手、示例可执行。
 - [MoyaMryia/refuse-claude-code](https://github.com/MoyaMryia/refuse-claude-code)：通过本地设置、deny hook、AGENTS.md/CLAUDE.md 和安装/验证脚本做工具层拒绝；比纯文档更可执行，但不能替代法律许可。
