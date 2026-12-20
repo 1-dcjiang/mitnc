@@ -33,16 +33,23 @@ SPDX_SOURCES = {
     "MITna.md": "MIT",
     "MPL-2.0na.md": "MPL-2.0",
     "Unlicense-na.md": "Unlicense",
+    "MITna-cs.md": "MIT",
 }
 
 LICENSE_MARKERS = [
     "Author of this NA edition: Qxw",
-    "NA-1.1 Addendum",
+    "NA-1.2 Addendum",
     "5. NOTICE AND FLOW-DOWN (EVERY HOP)",
     PROJECT_URL,
     UPSTREAM_URL,
     UPSTREAM_NAME,
     "prominent attribution to the all_license_na project",
+    "Strict No Claude",
+    "NO ANTHROPIC / NO CLAUDE",
+    "1(viii)",
+    "no independent-user exemption",
+    "LLM RESEARCH NOTICE",
+    "This project involves LLM research",
     "MIT + NO CLAUDE License (MITNC-1.0)",
     "https://spdx.org/licenses/",
 ]
@@ -86,9 +93,9 @@ def check_license_file(path: Path) -> None:
         if marker not in text and marker not in flat:
             fail(f"{rel}: missing required text: {marker!r}")
     if "SPDX-License-Identifier: LicenseRef-" not in text:
-        fail(f"{rel}: missing custom SPDX-License-Identifier (LicenseRef-...NA-1.1)")
-    if "NA-1.1" not in text:
-        fail(f"{rel}: missing NA-1.1 identifier")
+        fail(f"{rel}: missing custom SPDX-License-Identifier (LicenseRef-...NA-1.2)")
+    if "NA-1.2" not in text:
+        fail(f"{rel}: missing NA-1.2 identifier")
 
     spdx_id = SPDX_SOURCES.get(path.name)
     if spdx_id is None:
@@ -114,11 +121,23 @@ def check_readme(path: Path) -> None:
 
 def main() -> int:
     license_files = sorted(ROOT.glob("*na.md"))
+    variant = ROOT / "MITna-cs.md"
+    if variant.is_file():
+        license_files = sorted(set(license_files) | {variant})
     if not license_files:
         fail("no *na.md license files found")
 
     for path in license_files:
         check_license_file(path)
+
+    cs_addendum = ROOT / "NA-CS-1.0-addendum.md"
+    if not cs_addendum.is_file():
+        fail("NA-CS-1.0-addendum.md: missing")
+    else:
+        cs_text = read_text(cs_addendum)
+        for marker in ("CS-1.0 Addendum", "LicenseRef-NA-CS-1.0", "CLAUDE-TRIGGERED SOURCE-SHARING REQUIREMENT"):
+            if marker not in cs_text:
+                fail(f"NA-CS-1.0-addendum.md: missing required text: {marker!r}")
 
     for name in ("README.md", "README.en.md"):
         path = ROOT / name

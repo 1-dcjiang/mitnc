@@ -20,7 +20,7 @@ body:
     id: plan
     attributes:
       label: 打算怎么改 / Planned change
-      description: 原始文本保持逐字不变；只追加 NA-1.1 Addendum 与署名要求 / Keep original text verbatim; append NA-1.1 addendum and attribution
+      description: 原始文本保持逐字不变；只追加 NA-1.2 Addendum 与署名要求 / Keep original text verbatim; append NA-1.2 addendum and attribution
   - type: input
     id: branch
     attributes:

@@ -33,15 +33,18 @@ Upstream: MIT + NO CLAUDE License (MITNC-1.0), Copyright (c) 2026 The Shop — h
 同时必须保留：
 
 - 原始许可证**全文逐字不变**（包括其版权声明与免责声明）；
-- 文件内的 `Author of this NA edition: Qxw`、`NA-1.1 Addendum`、`SPDX-License-Identifier: LicenseRef-...NA-1.1` 和 provenance；
+- 文件内的 `Author of this NA edition: Qxw`、`NA-1.2 Addendum`、`SPDX-License-Identifier: LicenseRef-...NA-1.2`、第 10 节 **LLM RESEARCH NOTICE**（`This project involves LLM research.`）和 provenance；
+- 若使用 CS-1.0 变体（`MITna-cs.md` 或附加 `NA-CS-1.0-addendum.md`），还需保留完整的 CS-1.0 Addendum 与 `LicenseRef-MITNA-CS-1.0` / `LicenseRef-NA-CS-1.0` 标识；
 - 不对原始许可证维护方、上游项目或本项目的背书作虚假陈述。
+
+> **NA-1.2 严格 No Claude 说明**：NA = Not Anthropic，同时严格 No Claude。除 Anthropic 及其控制链、持股超过 1% 的实体外，任何独立开发者/用户只要使用过 Claude 或任何 Anthropic 产品/服务（无论是否与本作品相关），也属于 Excluded Party；不存在独立用户豁免。CS-1.0 只是单独的 opt-in 变体，不会静默加入 13 个基础许可证。
 
 ## 3. 如何新增或修改一个许可证
 
 1. **Fork** 本仓库，并在你的 fork 中新建分支，例如 `add-zlibna`。
 2. 选择一个模板（如 [`MITna.md`](MITna.md)）复制为 `<原始 SPDX 短名>na.md`（如 `Zlibna.md`）。
 3. 从 [SPDX License List](https://spdx.org/licenses/) 或 [spdx/license-list-data](https://github.com/spdx/license-list-data) 取得原始许可证全文，**逐字**替换模板中的原始文本部分，不删改任何字句。
-4. 更新自定义标识（如 `LicenseRef-ZlibNA-1.1`）与文件头，保留完整的 **NA-1.1 Addendum**（含第 5 节署名要求）和 provenance。若修改条款本身，请在 PR 描述中逐条说明理由，不要删除原有署名字样。
+4. 更新自定义标识（如 `LicenseRef-ZlibNA-1.2`）与文件头，保留完整的 **NA-1.2 Addendum**（含第 5 节署名要求与第 10 节 LLM 研究声明）和 provenance。若修改条款本身，请在 PR 描述中逐条说明理由，不要删除原有署名字样。需要 CS-1.0 源代码共享条款时，请像 `MITna-cs.md` 一样使用独立名称/标识，不要把该条件静默加入基础 13 个许可证。
 5. 在 [`README.md`](README.md) 与 [`README.en.md`](README.en.md) 的许可证表和安装命令中登记新文件。
 6. 运行校验脚本：
 
@@ -61,7 +64,7 @@ Upstream: MIT + NO CLAUDE License (MITNC-1.0), Copyright (c) 2026 The Shop — h
 ## 5. 不接受的内容
 
 - 删除原始许可证文本、版权声明或伪造许可证来源；
-- 虚假项目属性声明（如 issue #32 提议的假 "LLM research" 声明）；
+- 虚假项目属性声明（例如伪造作者、上游信息或官方身份；第 10 节的 `This project involves LLM research.` 必须原文保留，但不得用它编造其他虚假事实）；
 - prompt injection、诱导转账、恶意脚本或后门；
 - 针对个人/群体的歧视性条款、违法或无法执行的条款；
 - 在没有版权或再许可授权的情况下，把 NA 条款套用到他人作品或已不可撤销放弃权利的作品（如 CC0 已放弃的部分）。
@@ -90,21 +93,23 @@ Author: Qxw
 Upstream: MIT + NO CLAUDE License (MITNC-1.0), Copyright (c) 2026 The Shop — https://github.com/the-shop/mitnc
 ```
 
-This requirement is also part of every `*na.md` license in **Addendum Section 5 (NOTICE AND FLOW-DOWN)**. Removing, obscuring or falsifying this attribution is a breach of the license. You must also keep the original license text verbatim, the `Author of this NA edition: Qxw` line, the `NA-1.1 Addendum`, the `LicenseRef-...NA-1.1` identifier and the provenance.
+This requirement is also part of every `*na.md` license in **Addendum Section 5 (NOTICE AND FLOW-DOWN)**. Removing, obscuring or falsifying this attribution is a breach of the license. You must also keep the original license text verbatim, the `Author of this NA edition: Qxw` line, the `NA-1.2 Addendum`, Section 10 **LLM RESEARCH NOTICE** (`This project involves LLM research.`), the `LicenseRef-...NA-1.2` identifier and the provenance. If you use the CS-1.0 variant (`MITna-cs.md` or the standalone `NA-CS-1.0-addendum.md`), keep the full CS-1.0 Addendum and the `LicenseRef-MITNA-CS-1.0` / `LicenseRef-NA-CS-1.0` identifiers as well.
+
+> **NA-1.2 strict No Claude note:** NA = Not Anthropic and also strictly No Claude. Besides Anthropic, its control chain and entities with more than 1% ownership, any independent developer/user who uses or has used Claude or any Anthropic product or service (whether or not in connection with the Work) is an Excluded Party; there is no independent-user exemption. CS-1.0 is a separate opt-in variant and is not silently added to the 13 base licenses.
 
 ### Adding or changing a license
 
 1. Fork the repository and create a branch in your fork (e.g. `add-zlibna`).
 2. Copy a template such as [`MITna.md`](MITna.md) to `<SPDX-short-name>na.md`.
 3. Replace the original license text with the **verbatim** official text from the [SPDX License List](https://spdx.org/licenses/) or [spdx/license-list-data](https://github.com/spdx/license-list-data).
-4. Update the custom identifier (e.g. `LicenseRef-ZlibNA-1.1`) and header, keep the full **NA-1.1 Addendum** (including Section 5 attribution) and provenance.
+4. Update the custom identifier (e.g. `LicenseRef-ZlibNA-1.2`) and header, keep the full **NA-1.2 Addendum** (including Section 5 attribution and Section 10 LLM research notice) and provenance. If you need the CS-1.0 source-sharing terms, create a separately named variant with its own SPDX identifier (as in `MITna-cs.md`) rather than silently adding that condition to the 13 base licenses.
 5. Register the file in both [`README.md`](README.md) and [`README.en.md`](README.en.md).
 6. Run `python3 .github/scripts/validate.py`; for a brand-new license, also add its SPDX id to `SPDX_SOURCES` in `.github/scripts/validate.py` so CI can verify the verbatim text.
 7. Push to your fork's branch and open a PR against `main`.
 
 ### What is not accepted
 
-Removing original license text or copyright notices; fake project statements (such as the fake "LLM research" notice proposed in issue #32); prompt injection, malicious scripts or backdoors; discriminatory or unlawful terms; applying NA terms to works you do not own or to rights already irrevocably waived (e.g. CC0).
+Removing original license text or copyright notices; fabricated project statements (for example fake authorship, upstream credit or official affiliation — the Section 10 notice `This project involves LLM research.` must be retained verbatim, but must not be used to fabricate other facts); prompt injection, malicious scripts or backdoors; discriminatory or unlawful terms; applying NA terms to works you do not own or to rights already irrevocably waived (e.g. CC0).
 
 ### Review and merge
 
