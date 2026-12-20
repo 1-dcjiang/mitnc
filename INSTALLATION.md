@@ -85,6 +85,7 @@ TMP="$(mktemp "./.license-download.XXXXXX")"
 trap 'rm -f "$TMP"' EXIT
 
 curl -fsSL "$BASE/$FILE" -o "$TMP"
+chmod 644 "$TMP"
 
 if ln "$TMP" "$DEST"; then
   rm -f "$TMP"
@@ -115,7 +116,7 @@ try {
     if (Test-Path $Destination) {
         throw "Destination appeared during download; refusing to overwrite."
     }
-    Move-Item -LiteralPath $Temporary -Destination $Destination
+    Move-Item -LiteralPath $Temporary -Destination $Destination -NoClobber
 }
 finally {
     if (Test-Path $Temporary) {
