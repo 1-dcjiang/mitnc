@@ -8,4 +8,7 @@
 - Updated README license statements, contributor guidance, agent notice, PR checklist and validation script.
 - Added an Ethnologue 200 (2026) ten-language selector and localized project introductions.
 - Added upstream issue/PR and fork comparison notes, including PR #59 and PR #58 (both unmerged proposals).
+- Reorganized README.md as the English default, preserved the Chinese overview at README.zh-CN.md, and retained README.en.md as a compatibility entry point.
+- Added separate installation, adoption-practices and legal-boundaries guides; aligned contribution and language-navigation links.
+- Added dated, representative branch-level comparisons to the upstream research notes.
 - No changes were made to the 13 NA license templates or the CS-1.0 legal text in this update.
