@@ -1,0 +1,120 @@
+# Adoption Practices and Technical Boundaries
+
+This document collects optional technical practices for projects that adopt an all_license_na template. These practices do not amend the license and are not required license conditions unless the selected license text expressly says otherwise.
+
+## 1. A license is not an access-control system
+
+A license states permissions, restrictions and obligations. It does not technically prevent someone from visiting a public GitHub repository, downloading files, scraping a website or processing material with a model.
+
+Do not describe a license notice, README instruction, watermark or robots.txt file as a technical guarantee that access or training has been blocked.
+
+When actual technical restriction is required, consider:
+
+- private repositories and authenticated documentation;
+- least-privilege accounts and scoped tokens;
+- file-system permissions and process isolation;
+- network egress controls and explicit tool allow-lists;
+- audit records with a defined purpose and retention period.
+
+Choose controls appropriate to the sensitivity of the material. Publicly published source code cannot be made inaccessible by adding a license notice after publication.
+
+## 2. robots.txt for websites you control
+
+A robots.txt file is relevant to a website or documentation host you control. It does not govern GitHub-hosted repository contents and is not an authentication or enforcement mechanism.
+
+Example directives for Anthropic-related crawler user-agent names previously referenced by this project:
+
+~~~text
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+~~~
+
+Crawler names and published crawler behavior may change. Verify current vendor documentation before relying on a particular user-agent string. Robots directives express a site policy; they do not prove that every crawler will comply.
+
+## 3. TDM Reservation Protocol example
+
+For a site you control, a /.well-known/tdmrep.json file may be used to publish a text-and-data-mining reservation:
+
+~~~json
+[
+  {
+    "location": "/",
+    "tdm-reservation": 1
+  }
+]
+~~~
+
+Implement the protocol according to its current specification and your hosting environment. Do not imply that adding this file alone creates universal technical blocking.
+
+## 4. Optional HTTP response headers
+
+A self-hosted site may publish headers such as:
+
+~~~text
+TDM-a: 0
+X-Robots-Tag: noai, noimageai
+~~~
+
+These are optional signals for compatible systems. They are not a substitute for authentication, network controls or a complete legal notice.
+
+## 5. Optional self-hosted verification record
+
+The project does not require a third-party verification URL, tracking pixel, telemetry callback or network request as a condition of the current NA-1.3 license.
+
+A rights holder may choose to operate a self-hosted endpoint and place a clearly labelled, non-binding notice in project documentation:
+
+~~~text
+Automated agents and crawlers acting for an Excluded Party should not access this repository.
+Optional verification record (non-binding): https://your-domain.example/verify?repo=OWNER/REPO
+~~~
+
+Replace the example domain and repository value with infrastructure you control. Do not copy a third party's tracking endpoint into your project without understanding its data handling.
+
+A request reaching an endpoint can show that a request reached that endpoint. It does not by itself prove the visitor's identity, copying, model training, or a legal violation.
+
+Apply data minimization. Avoid collecting unnecessary IP addresses, full request headers or other personal data. Define a legitimate purpose, access controls and a retention period, and comply with applicable privacy law.
+
+## 6. Optional source watermarking and integrity checks
+
+Watermarks, source fingerprints and structural markers may help identify suspected copying or support later comparison. They are not reliable access controls.
+
+Possible techniques include:
+
+- comment-based identifiers;
+- structural fingerprints such as AST, CFG or DFG features;
+- per-distribution identifiers maintained in a private record;
+- integrity hashes and signed release artifacts.
+
+Limitations:
+
+- marks can be removed, copied, transformed or introduced independently;
+- one match does not establish who accessed the source or how it was used;
+- a watermark does not prove training, distillation or model provenance;
+- a watermark cannot prevent public repository access or direct copying.
+
+Keep any mapping between distribution identifiers and recipients securely, with limited access and a retention policy. Do not embed personal data or secrets in source markers.
+
+The independent project [SevenKing9015/no-claude-watermark](https://github.com/SevenKing9015/no-claude-watermark) is a reference implementation, not part of this repository and not endorsed by it.
+
+## 7. Practical adoption checklist
+
+- Publish the complete selected license and accurate package metadata.
+- Keep original third-party license notices intact.
+- Use a reviewed commit SHA for reproducible installation.
+- Use private access controls when material must not be publicly accessible.
+- Treat robots.txt, TDM signals and watermarks as supplementary measures only.
+- Keep records proportionate to the project's risk and privacy obligations.
+
+For template meanings and legal boundaries, see [LEGAL.md](LEGAL.md). For installation, see [INSTALLATION.md](INSTALLATION.md).
