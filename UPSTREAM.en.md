@@ -6,6 +6,26 @@
 
 This document records a review of upstream issues, pull requests, forks and adjacent implementations. It is a research note, not legal advice, and does not imply endorsement by upstream or any referenced project.
 
+## Additional historical issue / PR disposition
+
+This section restores several upstream discussions covered by an earlier project README. The table records how the current repository treats those topics; it does not imply that upstream accepted this project's choices. In particular, early NA-1.2 statements must not be presented as the current NA-1.3 policy.
+
+| Upstream discussion | Topic | Treatment in the current project |
+|---|---|---|
+| [Issue #1](https://github.com/the-shop/mitnc/issues/1) | Concern that permissive MIT-style licensing can enable proprietary commercial reuse; call for copyleft | The repository root now uses standard GPL-3.0-only, while GPL-3.0NA is offered separately as a custom template. These are separate licensing tracks; this does not establish that GPL-3.0NA is fully compatible with standard GPL. |
+| [Issue #2](https://github.com/the-shop/mitnc/issues/2) | PolyForm Noncommercial suggested as prior art | PolyForm Noncommercial is listed among adjacent approaches. Noncommercial restrictions and NO ANTHROPIC restrictions have different objectives; whether they can be combined depends on the work and the complete terms, so automatic compatibility should not be assumed. |
+| [Issue #3](https://github.com/the-shop/mitnc/issues/3) | Questions about the practical effectiveness and deterrent effect of the exclusion | README, LEGAL and ADOPTION explicitly state that a license cannot technically block public access, downloads, crawling or training, and does not guarantee automatic enforcement. |
+| [Issue #8](https://github.com/the-shop/mitnc/issues/8) | Proposal to define excluded parties by an anti-open-data / anti-training “mindset” or a dynamic list | Current NA-1.3 uses defined entity, ownership, control, targeted-activity and Work-processing rules. It does not make an undefined subjective “mindset” or an unstructured list an automatic exclusion test. |
+| [Issue #10](https://github.com/the-shop/mitnc/issues/10) | Request for a GPLv3 base-license route | The project provides a [GPL-3.0NA](GPL-3.0na.md) template. It is a custom LicenseRef with NA-1.3 terms, not standard GPL-3.0. The repository root LICENSE separately uses GPL-3.0-only. |
+| [Issue #11](https://github.com/the-shop/mitnc/issues/11) | Request for GitHub to recognize MITNC-1.0 as a standard license | Current custom templates use LicenseRef-... identifiers to make clear that they are not standard SPDX / OSI licenses. This project does not promise that GitHub will classify a custom template as a standard license. |
+| [Issue #12](https://github.com/the-shop/mitnc/issues/12) | Suggestion to use MITNA / Not Anthropic and distinguish the company from its products | The project uses NA (Not Anthropic). Current NA-1.3 defines the Anthropic Group and related control relationships, and separately restricts knowingly processing the covered Work through Anthropic Products or Services. It is not a permanent identity ban on every Claude user. |
+| [Issue #14](https://github.com/the-shop/mitnc/issues/14) | Request for a CLAUDE.md instruction telling Claude not to read or process the repository | The repository retains [CLAUDE.md](CLAUDE.md) as a non-binding author notice. It is not a license or access-control mechanism and cannot replace LICENSE or technical permission controls. |
+| [Issue #22](https://github.com/the-shop/mitnc/issues/22) and [PR #5](https://github.com/the-shop/mitnc/pull/5) | Satirical proposal to reverse MITNC into MITOC, granting only Anthropic rights | This is a satirical reverse-license text and is not adopted as this project's licensing design. |
+| [Issue #28](https://github.com/the-shop/mitnc/issues/28) | all_license_na is mentioned in an upstream discussion about open forks and branches | The project continues to allow public forks and branch-based contributions, subject to the current contribution guide, attribution and flow-down terms in the selected template. |
+| [PR #9](https://github.com/the-shop/mitnc/pull/9) | Proposal to add the declauded badge to the README | The project presents it as an optional community badge, not a license condition or an endorsement by the badge project. |
+| [PR #31](https://github.com/the-shop/mitnc/pull/31) | This project's earlier NA proposal, closed without being merged upstream | Retained as project history. An unmerged pull request is not upstream adoption or endorsement. |
+| [PR #34](https://github.com/the-shop/mitnc/pull/34) | Later NA revision proposal, including the then-current NA-1.2 wording, LLM research notice and CS-1.0 proposal | The PR remains unmerged. It is a record of this project's historical proposal, not official upstream policy. The current repository's 13 base templates use NA-1.3 and the LLM PROCESSING NOTICE; legacy CS-1.0 materials remain separate. |
+
 ## Upstream issue review
 
 | Discussion | Key proposal or risk | Assessment |
