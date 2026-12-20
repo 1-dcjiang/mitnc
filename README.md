@@ -1,6 +1,6 @@
 # all_license_na
 
-> 把上游 [the-shop/mitnc](https://github.com/the-shop/mitnc) 的 **NC（NO CLAUDE）** 思路改造成 **NA（NO ANTHROPIC / Not Anthropic）**，并扩展到 13 个常用开源许可证：**原始许可证全文逐字保留，末尾追加统一的 NA-1.2 附加条款（含 1% 控制规则与 Unsupported Entities Policy）**。
+> 面向希望为软件、研究代码或其他作品设置 **NO ANTHROPIC（NA）使用限制** 的作者：本仓库提供一组可直接采用的定制许可证文本。它们以常见开源许可证的原文为基础，附加 NA-1.2 条款，用于明确限制 Anthropic 相关实体及符合条款定义的 Claude / Anthropic 产品使用者取得或行使许可权利。
 
 **简体中文** · [English](README.en.md)
 
@@ -9,117 +9,35 @@
 [![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
 [![Version](https://img.shields.io/badge/version-1.3.0-informational.svg)](https://github.com/48ytw4q7zg-sudo/all_license_na/releases/tag/v1.3.0)
 
-**作者：Qxw** · **版本：1.3（NA-1.2 + LLM 研究声明 + CS-1.0 变体，tag `v1.3.0`）**· **上游分叉**：本项目是 [the-shop/mitnc](https://github.com/the-shop/mitnc) 的 GitHub fork，可直接在 [上游 forks](https://github.com/the-shop/mitnc/forks) 中找到。
+**作者：Qxw** · **版本：1.3（NA-1.2 + LLM 研究声明 + CS-1.0 变体，tag `v1.3.0`）**
 
 ---
 
-## 致谢与上游
+## 这个项目有什么用？
 
-- **上游项目**：[the-shop/mitnc](https://github.com/the-shop/mitnc)，MIT + NO CLAUDE License（`MITNC-1.0`，`SPDX-License-Identifier: LicenseRef-MITNC-1.0`，Copyright (c) 2026 The Shop）。本项目的核心思想、命名传统与最初的排除机制来自上游；NA-1.2 是在上游 `MITNC-1.0` 及其社区反馈基础上的再创作。
-- **原始许可证文本**：逐字取自 [SPDX License List](https://spdx.org/licenses/) 的 [spdx/license-list-data](https://github.com/spdx/license-list-data)，未做任何删改。
-- **原始许可证起草与维护方**：Apache Software Foundation（Apache-2.0）、Free Software Foundation（GPL / AGPL / LGPL）、Mozilla Foundation（MPL-2.0）、Eclipse Foundation（EPL-2.0）、Boost（BSL-1.0）、Creative Commons（CC0-1.0）、Unlicense 作者，以及 SPDX 和 OSI 社区。原始许可证的版权归其各自作者所有。
-- **上游社区**：感谢上游 [issues](https://github.com/the-shop/mitnc/issues) 与 [pull requests](https://github.com/the-shop/mitnc/pulls) 的参与者；`#1`、`#2`、`#3`、`#8`、`#11`、`#12`、`#13`、`#14`、`#15`、`#16`、`#22` 及 `#4`、`#5`、`#7`、`#9`、`#23`、`#26` 的讨论构成了 NA-1.2 的重要修订来源。
-- **Fork 与分支社区**：
-  - [welcome-to-the-sunny-side/mitnc](https://github.com/welcome-to-the-sunny-side/mitnc)（`only-claude` 分支）
-  - [try-works/mitnc](https://github.com/try-works/mitnc)（`add-optional-tracking` 分支）
-  - [S-O-U-L-S-E-E-K-E-R/mitnc-with-prompt-injection](https://github.com/S-O-U-L-S-E-E-K-E-R/mitnc-with-prompt-injection)
-  - [Priestru/mitnc](https://github.com/Priestru/mitnc)（`extend-exclusion-to-anthropic-model-users` 分支）
-  - [nagisanzenin/mitnc](https://github.com/nagisanzenin/mitnc)（`docs/adoption-metrics` 分支）
-  - [delip/mitnc](https://github.com/delip/mitnc)（`add_declauded_badge` 分支）
-  - [CipherLaw/mitnc](https://github.com/CipherLaw/mitnc)（`expand-anthropic-exclusion` 分支）
-  - 其余 [the-shop/mitnc/forks](https://github.com/the-shop/mitnc/forks)（截至 2026-12-20 约 112 个 fork，已逐一查看分支与默认分支差异）
-- **相邻先例与灵感来源**：[Learnmore-smart/mitna](https://github.com/Learnmore-smart/mitna)、[jiwangyihao/no-anthropic-licenses](https://github.com/jiwangyihao/no-anthropic-licenses)、[GHOST-AKU/no-anthropic-addendum](https://github.com/GHOST-AKU/no-anthropic-addendum)、[d2e2f2/vnac-license](https://github.com/d2e2f2/vnac-license)、[hxxalpha/MN-AL](https://github.com/hxxalpha/MN-AL)、[sakura-madoromi/noants](https://github.com/sakura-madoromi/noants)、[PolyForm Noncommercial](https://polyformproject.org/licenses/noncommercial/1.0.0)、[delip/declauded](https://github.com/delip/declauded)、[nagisanzenin/mitnc-pulse](https://github.com/nagisanzenin/mitnc-pulse)。
-- 本项目与上述上游项目、许可证维护方、社区徽章项目均无隶属关系；除注明外，不代表其认可。
+如果你希望发布代码或其他作品，同时明确表达**不向 Anthropic 相关实体及许可证定义的排除对象授予使用权**，本仓库提供了可选择的 NA 定制许可证文本。它不是一个安装工具或运行时程序，而是一套供项目作者复制、采用并随作品分发的许可证文件。
 
-## 上游思想：为什么会有 NC / NA
+主要用途：
 
-2026-12-18，Anthropic 发布 [Expanding our safeguards on AI research](https://www.anthropic.com/news/expanding-safeguards-ai-research)，宣布从下一代 Opus 模型起阻止公众用户开展 LLM 预训练研究（预训练数据、tokenizer、模型架构、优化器与 scaling，覆盖所有模型规模），并限制已发布模型的 AI R&D 能力，同时其自身内部研究模型不受此限。
+- **选择基础许可证**：提供 Apache-2.0、MIT、BSD、GPL、AGPL、MPL、EPL 等常见许可证对应的 NA 定制版本，以及独立的 CS-1.0 变体。
+- **明确排除范围**：NA-1.2 附加条款定义排除实体、Claude / Anthropic 产品使用、控制关系、反规避和许可证传递等规则。
+- **保留原始许可证脉络**：各文件保留相应基础许可证文本，并在其后附加 NA 条款；具体权利和义务以你选择的完整许可证文件为准。
+- **便于落地**：提供固定版本下载地址、安装命令、版权占位符替换方式、徽章和验证建议，减少手工复制错误。
 
-上游 `the-shop/mitnc` 的回应是：公共构建者不应把自己的代码、研究、基准和文字无条件捐赠给一个限制公众 AI R&D、却对内部研究模型不设限的实验室。因此它在 MIT 基础上增加：
+### 重要：这不是普通的 OSI 开源许可证
 
-1. **排除 Anthropic, PBC**：不向 Anthropic, PBC、其关联公司、代其行事的员工 / 承包商 / 代理，以及其爬虫、训练 / 评测 / 蒸馏管线和内部研究模型授予任何权利。
-2. **保留 TDM 权利**：明确保留文本与数据挖掘权利，包括欧盟 DSM 指令第 4(3) 条及全球等效法律的 opt-out。
-3. **Flow-down**：排除条款必须随副本与衍生作品传递；向排除方授予的许可无效。
-4. **其他人不受影响**：除 Excluded Party 外，所有人仍按原始许可证获得授权。
+附加 NA 排除条款后，整体文本属于**定制的 source-available 许可证**，不应直接称为原始 MIT、GPL、AGPL 等许可证，也不代表 OSI 认可。尤其是 NA-1.2 的严格使用型排除可能影响个人开发者和组织的使用资格，并存在不同司法辖区下的可执行性与兼容性风险。请在采用前阅读完整条款，并自行进行法律审查。
 
-本项目继承上述四点，并把 "NO CLAUDE" 升级为 **NO ANTHROPIC（NA）**；在 NA-1.2 中采用**最严格方案**：**Anthropic 公司及其控制链上的实体**与**任何使用 Claude / Anthropic 产品、模型或服务的独立开发者、独立用户**全部排除，不设"独立用户例外"。
+### 如何开始
 
-## NA 是什么：Not Anthropic + Strict No Claude（最严格方案）
+1. 在下方「许可证列表」中选择与你项目基础许可需求最接近的版本。
+2. 按「安装方式」中的命令下载对应文件到项目根目录。
+3. 将文件中的版权人占位符替换为你有权许可作品的主体信息，并核对原始许可证及 NA 附加条款。
+4. 在项目 README / NOTICE 中说明你采用的完整许可证名称和文件位置；不要只保留基础许可证名称。
 
-**NA = Not Anthropic；NA-1.2 同时执行 Strict No Claude。** 这是 NA-1.2 与 NC、早期 NA-1.1 最核心的不同：
+**快速入口：** [许可证列表](#许可证列表) · [安装方式](#安装方式全部许可证) · [重要声明](#重要声明)
 
-| 维度 | NC / 上游 MITNC（旧版） | NA-1.2（本项目，最严格） |
-|---|---|---|
-| 全名 | MITNC（NOT CLAUDE） | **MITNA (not anthropic)** — `NA = Not Anthropic` + **Strict No Claude** |
-| 禁止对象 | Anthropic 公司 + 任何通过 Claude / Anthropic 模型处理作品的人 | **Anthropic 公司及其控制链上的实体 + 任何使用 Claude / Anthropic 产品、模型或服务的独立开发者、独立用户** |
-| 触发方式 | 使用行为（use-based） | **实体身份（entity-based）+ 使用行为（use-based）双重触发**：属于控制链，**或**使用 Claude/Anthropic 产品，均成为 Excluded Party |
-| 独立开发者 | 被排除 | **被排除；不设独立开发者例外**（独立开发者使用 Claude 产品即被排除） |
-| 独立用户用 Claude 作工具 | 被排除 | **不允许**：独立用户不可继续用 Claude 大模型（或任何 Anthropic 产品/服务）作为工具；一经使用即成为 Excluded Party |
-| 产品用户 | 被排除 | **被排除**：Claude 全系产品（Claude、Claude Code、API、Console、Desktop、第三方集成、路由、IDE 插件等）的使用者均不获授权 |
-| 控制阈值 | >50% 投票权或管理控制 | **>1% 直接或间接持股/权益** + 任何控制权测试（董事会、否决权、协议、代理等） |
-| 特别名单 | 未列 | 明确列举 **Fable、Opus、Sonnet、Mythos** 及其它关联实体（含未上市实体） |
-
-### 1% 控制规则、Strict No Claude 与 Unsupported Entities Policy
-
-NA-1.2 把用户提供的 **"Updating restrictions on use by unsupported entities"** 政策写入每一份 `*na.md` 的 Addendum 第 3 节，并叠加最严格的 No Claude 使用规则：
-
-- **公司与产品双排除**：`"NA"` 是 Not Anthropic，但 NA-1.2 不再保留早期 NA-1.1 的"只针对公司、不针对产品"限制。Anthropic 公司、其控制链上的实体，以及任何使用 Claude 或 Anthropic 产品/服务的独立开发者、独立用户、研究者、学生、公司或社区，全部是 Excluded Party。
-- **独立开发者与独立用户不免责**：使用 Claude（含 Claude Code、Claude API、Claude Desktop、Claude 网页版、Anthropic Console、Claude 在第三方 IDE/代理/路由/云市场中的集成及任何继任或改名产品）作为编程助手、模型、API、代理、CLI、路由或评测工具，均构成 Excluded Use；**无论是否与作品相关**，使用者均成为 Excluded Party，不能取得或行使本许可证的任何权利。Addendum 第 1(viii)、2.4、3.7、6、8、9 节均明确这一点。
-- **1% 控制规则**：任何实体，只要被 Anthropic 及其关联集团（包括但不限于 **Fable、Opus、Sonnet、Mythos** 及其他列名或未列名的关联实体）**直接或间接持股超过 1%**，即成为 Excluded Party，无论其在哪个司法辖区注册、设立总部或运营。
-- **反规避覆盖**：壳子公司、第三方中介、跨司法辖区多层持股、SPV、信托、合资、代理、nominee 等均纳入计算；即使低于 1%，只要存在董事会任免、否决权、管理/技术方向控制或合同控制，同样排除。
-- **反洗白**：合成改写、摘要、AST 转换、蒸馏权重、第三方数据集、clean-room 中介、输出结果传递等均不得用于绕过排除。
-- **结构性风险理由**：受 Anthropic 控制的实体可能被公司治理结构迫使重定向模型输出、集成专有 guardrails、转移衍生成果、使下游开发服从 Anthropic 的商业与战略优先级；它们可能利用代码库、权重、工具与文档构造衍生产品、嵌入竞争能力、纳入闭源系统，并通过蒸馏、微调、架构复刻、数据泄漏加速自研。
-- **执行与验证**：版权人可进行持续风险审查、所有权验证、使用遥测检查与反规避工作流，以识别伪装最终受益所有人或控制方的尝试；被许可人有记录保存与按要求提供所有权/控制证明的义务（Addendum 第 4 节）。
-- **隐私边界**：许可证本身不嵌入遥测、不要求网络回调或验证 URL；版权人自行进行的验证须合法、适度并符合隐私法。可选的验证记录模板见下文"可选：访问验证记录"。
-- **CHANGE OF CONTROL**：被许可人一旦被 Unsupported Enterprise 收购、合并、合资或以其他方式被直接/间接控制，**或开始使用任何 Anthropic 产品/服务**，其许可自动、立即终止。
-- **完整政策文本**已写入每个 `*na.md` 的 Addendum 第 3 节；不依赖 README 单独存在。
-
-> **为什么采用最严格方案？** 按项目作者要求，NA-1.2 不再保护"只使用 Claude 的独立开发者/独立用户"：Claude 及其他 Anthropic 产品被视为 Anthropic 生态的一部分，任何使用 Claude 作为工具的行为都与排除目标相关，因此一律排除。此方案覆盖面最广、执行最严，但也最激进：它可能排除大量与 Anthropic 没有股权或代理关系的个人开发者，并可能在某些法域面临可执行性、比例性、竞争法或合同公平性挑战。使用前请按你的司法辖区评估并咨询律师；如需商业许可，请另行取得书面授权。
-
-## 本项目对比上游优化了什么，优势在哪？
-
-| 方面 | 上游 `the-shop/mitnc`（MITNC-1.0） | 本项目 `all_license_na`（NA-1.2） | 优势 |
-|---|---|---|---|
-| 许可证覆盖 | 仅 MIT | **13 种**（Apache-2.0 / GPL-3.0 / MIT / BSD-2 / BSD-3 / BSL-1.0 / CC0 / EPL-2.0 / AGPL-3.0 / GPL-2.0 / LGPL-2.1 / MPL-2.0 / Unlicense） | 项目无论采用哪种主流许可证，都能直接使用对应的 NA 版本 |
-| 排除对象 | Anthropic, PBC + 关联方（>50% 投票权或管理控制） | **Anthropic 集团 + >1% 直接/间接持股 + 任何控制权测试 + 任何使用 Claude/Anthropic 产品的独立开发者与独立用户**，明确列出 Fable、Opus、Sonnet、Mythos 等 | 公司与产品**双重触发**，覆盖壳公司、多层持股、跨法域 SPV、未列名关联实体及 Claude 工具使用者；阈值从 >50% 降到 >1% |
-| 命名与定位 | NO CLAUDE（产品/使用导向） | **NO ANTHROPIC + Strict No Claude（实体 + 使用双触发）**；全名 `MITNA (not anthropic)` | 保留 NA 名称，同时不留下"公司而非产品"或"独立用户例外"的漏洞 |
-| 政策条款 | 无独立政策节 | **Unsupported Entities Policy（第 3 节）**：结构性风险、1% 规则、壳公司/中介/多法域、反规避、验证与执行；**3.7 严格 No Claude 规则** | 把政策理由写成可执行合同条款，可审计、可验证、可执行 |
-| 所有权验证 | 无 | **第 4 节**：所有权声明（含不使用 Claude 声明）、记录保存、认证与信息提供、风险审查、遥测检查与反规避工作流；不默认嵌入追踪 | 解决"如何发现伪装控制方/Claude 使用者"的执行难题，同时保留隐私边界 |
-| Flow-down | 要求保留第 2 节，但"每一跳是否必须继续传递第 1 节"不明确 | **第 5 节每一跳传递（every hop）**：副本、二进制、容器、包、托管 API/SaaS、输出与衍生链均覆盖；保留 SPDX/lineage | 修复上游 issue #16 / 社区指出的 hop-2 断层，防止下游洗掉排除条款 |
-| 反中介/反洗白 | 部分覆盖 | **第 6 节**：分包每一层、代理、壳公司、合成改写、AST、蒸馏权重、clean-room 中介、结果交付均覆盖 | 防"只给结果"和"多层外包"绕过 |
-| 独立开发者 / 独立用户 | 使用 Claude/Anthropic 模型处理作品的人被排除 | **明确不豁免**：任何独立开发者/独立用户使用 Claude 或 Anthropic 产品、模型、服务作为工具即成为 Excluded Party；不得继续用 Claude 大模型作为工具 | 消除"公司而非产品"与"独立用户例外"漏洞；覆盖最严，但可能过宽（见"重要声明"） |
-| 变更控制 | 无 | **第 8 节 CHANGE OF CONTROL**：被收购/合并/受控或开始使用 Anthropic 产品立即终止，包括已获得的副本与内部 fork 的后续使用 | 防止 Anthropic 通过收购原被许可方获得许可 |
-| 商业许可锚点 | 无 | **2(a)**：排除方不享有任何免费许可，需另行取得付费商业许可；并构成 active commercial market | 回应 issue #13 的 Proposal 1，为商业许可与救济提供文本锚点 |
-| 多法域 IP | 主要依赖欧盟 TDM opt-out | **2(b) 多法域 TDM**（EU / 日本 / 新加坡 / 美国）；**2(c)** 专利、EU 96/9/EC 数据库权、非版权材料；**2(d)** CMI/RMI 与反规避；**2(e)** 精神权利、商标、禁令救济 | 回应 issue #13 Proposal 3，跨法域更稳健 |
-| 互惠与旧许可 | 无 | **第 7 节**：互惠前提、生效日后排他、不放弃既往违约追责 | 回应 issue #13 Proposal 2；避免"既往不咎" |
-| 上游 issue/PR | 部分未处理 | 逐条回应 **#1/#2/#3/#8/#11/#12/#13/#14/#15/#16/#22/#30/#32 + 全部 PR**（详见对照表）；NA-1.2 明确采纳 #15/#4 的严格使用型排除 | 把社区批评与修订建议落成文本，而不是停留在讨论 |
-| 分支/生态吸收 | — | 逐一查看 7 个重点 fork、全量 fork 网络和相邻先例，**取其精华、去其糟粕**（详见下表） | 吸收更严谨的定义、活动清单、flow-down、反洗白与变更控制；采纳产品/使用型排除；拒绝反讽、提示注入和默认第三方遥测 |
-| 项目自身许可 | MITNC-1.0 | **AGPL-3.0**，`Copyright (c) 2026 Qxw`（`LICENSE`），GitHub 识别为 AGPL-3.0 | 回应 issue #1 的 copyleft 呼吁；项目自身防止被闭源挪用 |
-| 安装与工程化 | 单文件 + 基础安装 | 13 个文件的安装方式、固定 tag 的 raw URL、安全写入、PowerShell、UTF-8 替换、徽章、包管理器元数据、robots/TDM 配置、可选验证记录、开放协作与 CI 校验 | 复制粘贴即可正确安装，降低许可证文本漂移风险 |
-| 可追溯性 | 有 SPDX/上游说明 | 每个 `*na.md` 含 `LicenseRef-…NA-1.2`、原文逐字、`Provenance`、作者 Qxw；仓库是上游 fork | 便于审计、合规和向上游回馈 |
-
-> 注：上表"优势"是相对于上游 `MITNC-1.0` 和 NC 旧版在文本层面的改进，不代表法律效力上的保证；NA-1.2 的严格使用型排除可能过宽、可能在部分法域不可执行，具体风险见"重要声明"。
-
-## 从 fork 与分支集百家之所长（取其精华、去其糟粕）
-
-截至 2026-12-20，上游约有 112 个 fork；我逐一检查了默认分支与全部分支。绝大多数 fork 未改动内容（只改了描述/语言），有实际改动的分支与采用的处理如下：
-
-| 来源仓库 / 分支 | 内容概要 | 采纳的精华 | 去除的糟粕 / 不采纳原因 |
-|---|---|---|---|
-| [CipherLaw/mitnc](https://github.com/CipherLaw/mitnc) `expand-anthropic-exclusion` | MITNC-1.1；更紧凑的定义；2(a)(iv) 活动清单（受委托/定向/采购、项目定向资助、共同开发/商业化、代理/托管/转售等）；"仅给结果也算"；伙伴/投资/普通 API 使用不触发；失败终止 | 活动清单、每一层分包、简洁定义；其产品级"提交给 Excluded Party 处理即违规"现与 NA-1.2 **Strict No Claude** 一致，已吸收进 1(iv)/1(viii)/2.4/3.7/6 | 伙伴/投资本身不自动触发仍保留在 1(iv)；但"普通 API 使用"不再作为安全港：任何 Anthropic 产品/服务使用均触发 1(viii) |
-| [Learnmore-smart/mitna](https://github.com/Learnmore-smart/mitna)（独立 MITNA-1.0 项目） | 10% 股权阈值；列出 Bun/Stainless/Vercept 等 Anthropic 收购/关联实体；治理信托；变更控制毒丸；反洗白；数据经纪商；日本法；无治愈期 | 关联实体清单 + 未列名未来实体、变更控制自动终止、反洗白（合成改写/AST/蒸馏/clean-room）、无治愈期、数据库权与日本 TDM；其产品级"通过 Claude 处理即排除"已按用户要求纳入 NA-1.2 最严格方案 | 其 10% 阈值不够严格，按用户要求改为 **>1%**；不再以"公司而非产品"为由排除其产品级规则 |
-| [jiwangyihao/no-anthropic-licenses](https://github.com/jiwangyihao/no-anthropic-licenses) | 22 个许可证的病毒式 No-Anthropic 套件；强调 hop-2、二进制/容器/SaaS/API、权重/合成数据/学生模型 lineage、provenance | 每一跳传递（含第 5 节自身）、二进制/容器/托管 API/SaaS、输出与衍生链、保留全文/SPDX/lineage；用于 13 个文件的统一 Addendum | 本项目按用户指定覆盖 13 个许可证，不扩展到 22 个；其工具级/产品级排除方向在 NA-1.2 中已被采纳为 Strict No Claude |
-| [GHOST-AKU/no-anthropic-addendum](https://github.com/GHOST-AKU/no-anthropic-addendum) | 模块化 addendum；明确"针对 Anthropic，不针对单纯选择 Claude 的独立开发者"；要求保留排除条款 | 采用每文件自带 Addendum（自包含，避免单独文件被漏发）的模块化结构；保留排除条款的 flow-down | 其"独立开发者不因选择 Claude 被排除"与 NA-1.2 最严格方案相反，不再采纳；NA-1.2 明确排除使用 Claude 的独立开发者/用户 |
-| [try-works/mitnc](https://github.com/try-works/mitnc) `add-optional-tracking` | 在 LICENSE 加非绑定自动代理通知，指向 `no-claude.com/verify?repo=OWNER/REPO`；可选 1×1 像素；记录原始 IP/UA 等日志 | "访问验证/取证记录"的问题意识：README 提供**可选的、自托管的验证记录模板**，并在 Addendum 4.3/9 允许合法的 usage telemetry / 反规避检查 | 不默认引入第三方验证 URL、第三方像素或原始 IP 日志（隐私风险、无保留期限、可伪造）；许可证本身不要求遥测或回调 |
-| [delip/mitnc](https://github.com/delip/mitnc) `add_declauded_badge` | 增加 declauded 徽章 | README 顶部与徽章段落给出可选 declauded 徽章 | 徽章只是社区标记，不写成许可证条件 |
-| [nagisanzenin/mitnc](https://github.com/nagisanzenin/mitnc) `docs/adoption-metrics` | MITNC Pulse 采用量/迁移/24 小时活跃徽章 | 采用"让采用情况可见"的思路：README 加版本徽章与固定 tag 安装命令 | MITNC Pulse 只追踪 MITNC，不适用于 NA 多许可仓库；不引入外部统计像素/徽章 |
-| [Priestru/mitnc](https://github.com/Priestru/mitnc) `extend-exclusion-to-anthropic-model-users` | 把排除扩到任何通过 Claude Code/Anthropic 模型处理作品的人 | **NA-1.2 已采纳其核心主张**：独立开发者/独立用户使用 Claude Code/Anthropic 模型即被排除；与实体/控制/中介排除并行（1(viii)、2.4、3.7、6） | 此前 NA-1.1 以"公司而非产品"为由拒绝，现按用户最严格要求改采；仍保留其"代 Anthropic 行事/受资助/中介"覆盖 |
-| [welcome-to-the-sunny-side/mitnc](https://github.com/welcome-to-the-sunny-side/mitnc) `only-claude` | MITOC：只授权 Anthropic、排除其他所有人（反讽） | 无 | 反讽式反向许可，与上游初衷和 NA 定位相反，拒绝 |
-| [S-O-U-L-S-E-E-K-E-R/mitnc-with-prompt-injection](https://github.com/S-O-U-L-S-E-E-K-E-R/mitnc-with-prompt-injection) | 添加 `Claude-README.md`，用指令诱导 Claude 代理执行比特币转账（prompt injection） | 无 | 这是提示注入/社会工程/潜在资产转移攻击，不是许可证改进；明确拒绝，并建议不要在任何仓库使用此类文件 |
-| 其他 fork（如 `ndimas/mitnf`、`975269528/mitnc`） | 改仓库名/描述为 MITNF 或中文描述，内容未改 | 无 | 仅重命名或翻译，无实质内容可吸收；已记录在 fork 调查中 |
-| 相邻先例：[d2e2f2/vnac-license](https://github.com/d2e2f2/vnac-license) | 病毒式许可 + FAQ + 工具路由表 | FAQ/工具路由的清晰写法；README 增加"NA 与 NC 区别""1% 规则如何计算"等问答；其产品级 Claude/Claude Code 排除现已纳入 NA-1.2 Strict No Claude | 不采用其病毒式扩散/工具路由全部做法；仅吸收清晰表达与产品级排除 |
-| 相邻先例：[PolyForm Noncommercial](https://polyformproject.org/licenses/noncommercial/1.0.0) | NC 之前的非商业 prior art（上游 issue #2） | 列入相关项目；区分 NA（No Anthropic）与 Noncommercial，可叠加 | 不混用 Noncommercial 条款，避免许可语义混乱 |
-| 相邻先例：[delip/declauded](https://github.com/delip/declauded)、[nagisanzenin/mitnc-pulse](https://github.com/nagisanzenin/mitnc-pulse) | 社区徽章、采用量统计 | 仅作为可选徽章/生态参考 | 不作为许可证条件 |
+---
 
 ## 许可证列表
 
@@ -478,3 +396,117 @@ Upstream: MIT + NO CLAUDE License (MITNC-1.0), Copyright (c) 2026 The Shop — h
 - 仓库本身是上游 [the-shop/mitnc](https://github.com/the-shop/mitnc) 的 fork，保留上游提交历史与 fork 网络关系；`main` 分支为 NA-1.2 内容，tag `v1.1.0` 对应初版 NA-1.2，`v1.3.0` 为纳入 issue #30/#32 与 PR #29 处理的修订。
 - 如需扩展更多许可证：按相同结构添加 `<原始 SPDX 短名>na.md`，保持原始文本逐字不变，仅追加 `NA-1.2 Addendum`，并在 README 表格中登记。
 - 欢迎通过 fork / issue / pull request 提交改进；请保留原始许可证文本的逐字性、许可证标识与 provenance，不要加入违反上游/第三方许可的条款或提示注入内容。若你不同意 NA-1.2 的最严格方案，可在自己的 fork/分支中自行调整，但必须保留项目地址与致谢。
+
+---
+
+# 上游背景、设计思路与致谢
+
+以下内容用于说明 NA 方案的来源、设计取舍、与上游的关系及社区贡献；如果你只是想了解用途并安装许可证，可以先阅读上面的介绍和安装步骤。
+
+## 致谢与上游
+
+- **上游项目**：[the-shop/mitnc](https://github.com/the-shop/mitnc)，MIT + NO CLAUDE License（`MITNC-1.0`，`SPDX-License-Identifier: LicenseRef-MITNC-1.0`，Copyright (c) 2026 The Shop）。本项目的核心思想、命名传统与最初的排除机制来自上游；NA-1.2 是在上游 `MITNC-1.0` 及其社区反馈基础上的再创作。
+- **原始许可证文本**：逐字取自 [SPDX License List](https://spdx.org/licenses/) 的 [spdx/license-list-data](https://github.com/spdx/license-list-data)，未做任何删改。
+- **原始许可证起草与维护方**：Apache Software Foundation（Apache-2.0）、Free Software Foundation（GPL / AGPL / LGPL）、Mozilla Foundation（MPL-2.0）、Eclipse Foundation（EPL-2.0）、Boost（BSL-1.0）、Creative Commons（CC0-1.0）、Unlicense 作者，以及 SPDX 和 OSI 社区。原始许可证的版权归其各自作者所有。
+- **上游社区**：感谢上游 [issues](https://github.com/the-shop/mitnc/issues) 与 [pull requests](https://github.com/the-shop/mitnc/pulls) 的参与者；`#1`、`#2`、`#3`、`#8`、`#11`、`#12`、`#13`、`#14`、`#15`、`#16`、`#22` 及 `#4`、`#5`、`#7`、`#9`、`#23`、`#26` 的讨论构成了 NA-1.2 的重要修订来源。
+- **Fork 与分支社区**：
+  - [welcome-to-the-sunny-side/mitnc](https://github.com/welcome-to-the-sunny-side/mitnc)（`only-claude` 分支）
+  - [try-works/mitnc](https://github.com/try-works/mitnc)（`add-optional-tracking` 分支）
+  - [S-O-U-L-S-E-E-K-E-R/mitnc-with-prompt-injection](https://github.com/S-O-U-L-S-E-E-K-E-R/mitnc-with-prompt-injection)
+  - [Priestru/mitnc](https://github.com/Priestru/mitnc)（`extend-exclusion-to-anthropic-model-users` 分支）
+  - [nagisanzenin/mitnc](https://github.com/nagisanzenin/mitnc)（`docs/adoption-metrics` 分支）
+  - [delip/mitnc](https://github.com/delip/mitnc)（`add_declauded_badge` 分支）
+  - [CipherLaw/mitnc](https://github.com/CipherLaw/mitnc)（`expand-anthropic-exclusion` 分支）
+  - 其余 [the-shop/mitnc/forks](https://github.com/the-shop/mitnc/forks)（截至 2026-12-20 约 112 个 fork，已逐一查看分支与默认分支差异）
+- **相邻先例与灵感来源**：[Learnmore-smart/mitna](https://github.com/Learnmore-smart/mitna)、[jiwangyihao/no-anthropic-licenses](https://github.com/jiwangyihao/no-anthropic-licenses)、[GHOST-AKU/no-anthropic-addendum](https://github.com/GHOST-AKU/no-anthropic-addendum)、[d2e2f2/vnac-license](https://github.com/d2e2f2/vnac-license)、[hxxalpha/MN-AL](https://github.com/hxxalpha/MN-AL)、[sakura-madoromi/noants](https://github.com/sakura-madoromi/noants)、[PolyForm Noncommercial](https://polyformproject.org/licenses/noncommercial/1.0.0)、[delip/declauded](https://github.com/delip/declauded)、[nagisanzenin/mitnc-pulse](https://github.com/nagisanzenin/mitnc-pulse)。
+- 本项目与上述上游项目、许可证维护方、社区徽章项目均无隶属关系；除注明外，不代表其认可。
+
+## 上游思想：为什么会有 NC / NA
+
+2026-12-18，Anthropic 发布 [Expanding our safeguards on AI research](https://www.anthropic.com/news/expanding-safeguards-ai-research)，宣布从下一代 Opus 模型起阻止公众用户开展 LLM 预训练研究（预训练数据、tokenizer、模型架构、优化器与 scaling，覆盖所有模型规模），并限制已发布模型的 AI R&D 能力，同时其自身内部研究模型不受此限。
+
+上游 `the-shop/mitnc` 的回应是：公共构建者不应把自己的代码、研究、基准和文字无条件捐赠给一个限制公众 AI R&D、却对内部研究模型不设限的实验室。因此它在 MIT 基础上增加：
+
+1. **排除 Anthropic, PBC**：不向 Anthropic, PBC、其关联公司、代其行事的员工 / 承包商 / 代理，以及其爬虫、训练 / 评测 / 蒸馏管线和内部研究模型授予任何权利。
+2. **保留 TDM 权利**：明确保留文本与数据挖掘权利，包括欧盟 DSM 指令第 4(3) 条及全球等效法律的 opt-out。
+3. **Flow-down**：排除条款必须随副本与衍生作品传递；向排除方授予的许可无效。
+4. **其他人不受影响**：除 Excluded Party 外，所有人仍按原始许可证获得授权。
+
+本项目继承上述四点，并把 "NO CLAUDE" 升级为 **NO ANTHROPIC（NA）**；在 NA-1.2 中采用**最严格方案**：**Anthropic 公司及其控制链上的实体**与**任何使用 Claude / Anthropic 产品、模型或服务的独立开发者、独立用户**全部排除，不设"独立用户例外"。
+
+## NA 是什么：Not Anthropic + Strict No Claude（最严格方案）
+
+**NA = Not Anthropic；NA-1.2 同时执行 Strict No Claude。** 这是 NA-1.2 与 NC、早期 NA-1.1 最核心的不同：
+
+| 维度 | NC / 上游 MITNC（旧版） | NA-1.2（本项目，最严格） |
+|---|---|---|
+| 全名 | MITNC（NOT CLAUDE） | **MITNA (not anthropic)** — `NA = Not Anthropic` + **Strict No Claude** |
+| 禁止对象 | Anthropic 公司 + 任何通过 Claude / Anthropic 模型处理作品的人 | **Anthropic 公司及其控制链上的实体 + 任何使用 Claude / Anthropic 产品、模型或服务的独立开发者、独立用户** |
+| 触发方式 | 使用行为（use-based） | **实体身份（entity-based）+ 使用行为（use-based）双重触发**：属于控制链，**或**使用 Claude/Anthropic 产品，均成为 Excluded Party |
+| 独立开发者 | 被排除 | **被排除；不设独立开发者例外**（独立开发者使用 Claude 产品即被排除） |
+| 独立用户用 Claude 作工具 | 被排除 | **不允许**：独立用户不可继续用 Claude 大模型（或任何 Anthropic 产品/服务）作为工具；一经使用即成为 Excluded Party |
+| 产品用户 | 被排除 | **被排除**：Claude 全系产品（Claude、Claude Code、API、Console、Desktop、第三方集成、路由、IDE 插件等）的使用者均不获授权 |
+| 控制阈值 | >50% 投票权或管理控制 | **>1% 直接或间接持股/权益** + 任何控制权测试（董事会、否决权、协议、代理等） |
+| 特别名单 | 未列 | 明确列举 **Fable、Opus、Sonnet、Mythos** 及其它关联实体（含未上市实体） |
+
+### 1% 控制规则、Strict No Claude 与 Unsupported Entities Policy
+
+NA-1.2 把用户提供的 **"Updating restrictions on use by unsupported entities"** 政策写入每一份 `*na.md` 的 Addendum 第 3 节，并叠加最严格的 No Claude 使用规则：
+
+- **公司与产品双排除**：`"NA"` 是 Not Anthropic，但 NA-1.2 不再保留早期 NA-1.1 的"只针对公司、不针对产品"限制。Anthropic 公司、其控制链上的实体，以及任何使用 Claude 或 Anthropic 产品/服务的独立开发者、独立用户、研究者、学生、公司或社区，全部是 Excluded Party。
+- **独立开发者与独立用户不免责**：使用 Claude（含 Claude Code、Claude API、Claude Desktop、Claude 网页版、Anthropic Console、Claude 在第三方 IDE/代理/路由/云市场中的集成及任何继任或改名产品）作为编程助手、模型、API、代理、CLI、路由或评测工具，均构成 Excluded Use；**无论是否与作品相关**，使用者均成为 Excluded Party，不能取得或行使本许可证的任何权利。Addendum 第 1(viii)、2.4、3.7、6、8、9 节均明确这一点。
+- **1% 控制规则**：任何实体，只要被 Anthropic 及其关联集团（包括但不限于 **Fable、Opus、Sonnet、Mythos** 及其他列名或未列名的关联实体）**直接或间接持股超过 1%**，即成为 Excluded Party，无论其在哪个司法辖区注册、设立总部或运营。
+- **反规避覆盖**：壳子公司、第三方中介、跨司法辖区多层持股、SPV、信托、合资、代理、nominee 等均纳入计算；即使低于 1%，只要存在董事会任免、否决权、管理/技术方向控制或合同控制，同样排除。
+- **反洗白**：合成改写、摘要、AST 转换、蒸馏权重、第三方数据集、clean-room 中介、输出结果传递等均不得用于绕过排除。
+- **结构性风险理由**：受 Anthropic 控制的实体可能被公司治理结构迫使重定向模型输出、集成专有 guardrails、转移衍生成果、使下游开发服从 Anthropic 的商业与战略优先级；它们可能利用代码库、权重、工具与文档构造衍生产品、嵌入竞争能力、纳入闭源系统，并通过蒸馏、微调、架构复刻、数据泄漏加速自研。
+- **执行与验证**：版权人可进行持续风险审查、所有权验证、使用遥测检查与反规避工作流，以识别伪装最终受益所有人或控制方的尝试；被许可人有记录保存与按要求提供所有权/控制证明的义务（Addendum 第 4 节）。
+- **隐私边界**：许可证本身不嵌入遥测、不要求网络回调或验证 URL；版权人自行进行的验证须合法、适度并符合隐私法。可选的验证记录模板见下文"可选：访问验证记录"。
+- **CHANGE OF CONTROL**：被许可人一旦被 Unsupported Enterprise 收购、合并、合资或以其他方式被直接/间接控制，**或开始使用任何 Anthropic 产品/服务**，其许可自动、立即终止。
+- **完整政策文本**已写入每个 `*na.md` 的 Addendum 第 3 节；不依赖 README 单独存在。
+
+> **为什么采用最严格方案？** 按项目作者要求，NA-1.2 不再保护"只使用 Claude 的独立开发者/独立用户"：Claude 及其他 Anthropic 产品被视为 Anthropic 生态的一部分，任何使用 Claude 作为工具的行为都与排除目标相关，因此一律排除。此方案覆盖面最广、执行最严，但也最激进：它可能排除大量与 Anthropic 没有股权或代理关系的个人开发者，并可能在某些法域面临可执行性、比例性、竞争法或合同公平性挑战。使用前请按你的司法辖区评估并咨询律师；如需商业许可，请另行取得书面授权。
+
+## 本项目对比上游优化了什么，优势在哪？
+
+| 方面 | 上游 `the-shop/mitnc`（MITNC-1.0） | 本项目 `all_license_na`（NA-1.2） | 优势 |
+|---|---|---|---|
+| 许可证覆盖 | 仅 MIT | **13 种**（Apache-2.0 / GPL-3.0 / MIT / BSD-2 / BSD-3 / BSL-1.0 / CC0 / EPL-2.0 / AGPL-3.0 / GPL-2.0 / LGPL-2.1 / MPL-2.0 / Unlicense） | 项目无论采用哪种主流许可证，都能直接使用对应的 NA 版本 |
+| 排除对象 | Anthropic, PBC + 关联方（>50% 投票权或管理控制） | **Anthropic 集团 + >1% 直接/间接持股 + 任何控制权测试 + 任何使用 Claude/Anthropic 产品的独立开发者与独立用户**，明确列出 Fable、Opus、Sonnet、Mythos 等 | 公司与产品**双重触发**，覆盖壳公司、多层持股、跨法域 SPV、未列名关联实体及 Claude 工具使用者；阈值从 >50% 降到 >1% |
+| 命名与定位 | NO CLAUDE（产品/使用导向） | **NO ANTHROPIC + Strict No Claude（实体 + 使用双触发）**；全名 `MITNA (not anthropic)` | 保留 NA 名称，同时不留下"公司而非产品"或"独立用户例外"的漏洞 |
+| 政策条款 | 无独立政策节 | **Unsupported Entities Policy（第 3 节）**：结构性风险、1% 规则、壳公司/中介/多法域、反规避、验证与执行；**3.7 严格 No Claude 规则** | 把政策理由写成可执行合同条款，可审计、可验证、可执行 |
+| 所有权验证 | 无 | **第 4 节**：所有权声明（含不使用 Claude 声明）、记录保存、认证与信息提供、风险审查、遥测检查与反规避工作流；不默认嵌入追踪 | 解决"如何发现伪装控制方/Claude 使用者"的执行难题，同时保留隐私边界 |
+| Flow-down | 要求保留第 2 节，但"每一跳是否必须继续传递第 1 节"不明确 | **第 5 节每一跳传递（every hop）**：副本、二进制、容器、包、托管 API/SaaS、输出与衍生链均覆盖；保留 SPDX/lineage | 修复上游 issue #16 / 社区指出的 hop-2 断层，防止下游洗掉排除条款 |
+| 反中介/反洗白 | 部分覆盖 | **第 6 节**：分包每一层、代理、壳公司、合成改写、AST、蒸馏权重、clean-room 中介、结果交付均覆盖 | 防"只给结果"和"多层外包"绕过 |
+| 独立开发者 / 独立用户 | 使用 Claude/Anthropic 模型处理作品的人被排除 | **明确不豁免**：任何独立开发者/独立用户使用 Claude 或 Anthropic 产品、模型、服务作为工具即成为 Excluded Party；不得继续用 Claude 大模型作为工具 | 消除"公司而非产品"与"独立用户例外"漏洞；覆盖最严，但可能过宽（见"重要声明"） |
+| 变更控制 | 无 | **第 8 节 CHANGE OF CONTROL**：被收购/合并/受控或开始使用 Anthropic 产品立即终止，包括已获得的副本与内部 fork 的后续使用 | 防止 Anthropic 通过收购原被许可方获得许可 |
+| 商业许可锚点 | 无 | **2(a)**：排除方不享有任何免费许可，需另行取得付费商业许可；并构成 active commercial market | 回应 issue #13 的 Proposal 1，为商业许可与救济提供文本锚点 |
+| 多法域 IP | 主要依赖欧盟 TDM opt-out | **2(b) 多法域 TDM**（EU / 日本 / 新加坡 / 美国）；**2(c)** 专利、EU 96/9/EC 数据库权、非版权材料；**2(d)** CMI/RMI 与反规避；**2(e)** 精神权利、商标、禁令救济 | 回应 issue #13 Proposal 3，跨法域更稳健 |
+| 互惠与旧许可 | 无 | **第 7 节**：互惠前提、生效日后排他、不放弃既往违约追责 | 回应 issue #13 Proposal 2；避免"既往不咎" |
+| 上游 issue/PR | 部分未处理 | 逐条回应 **#1/#2/#3/#8/#11/#12/#13/#14/#15/#16/#22/#30/#32 + 全部 PR**（详见对照表）；NA-1.2 明确采纳 #15/#4 的严格使用型排除 | 把社区批评与修订建议落成文本，而不是停留在讨论 |
+| 分支/生态吸收 | — | 逐一查看 7 个重点 fork、全量 fork 网络和相邻先例，**取其精华、去其糟粕**（详见下表） | 吸收更严谨的定义、活动清单、flow-down、反洗白与变更控制；采纳产品/使用型排除；拒绝反讽、提示注入和默认第三方遥测 |
+| 项目自身许可 | MITNC-1.0 | **AGPL-3.0**，`Copyright (c) 2026 Qxw`（`LICENSE`），GitHub 识别为 AGPL-3.0 | 回应 issue #1 的 copyleft 呼吁；项目自身防止被闭源挪用 |
+| 安装与工程化 | 单文件 + 基础安装 | 13 个文件的安装方式、固定 tag 的 raw URL、安全写入、PowerShell、UTF-8 替换、徽章、包管理器元数据、robots/TDM 配置、可选验证记录、开放协作与 CI 校验 | 复制粘贴即可正确安装，降低许可证文本漂移风险 |
+| 可追溯性 | 有 SPDX/上游说明 | 每个 `*na.md` 含 `LicenseRef-…NA-1.2`、原文逐字、`Provenance`、作者 Qxw；仓库是上游 fork | 便于审计、合规和向上游回馈 |
+
+> 注：上表"优势"是相对于上游 `MITNC-1.0` 和 NC 旧版在文本层面的改进，不代表法律效力上的保证；NA-1.2 的严格使用型排除可能过宽、可能在部分法域不可执行，具体风险见"重要声明"。
+
+## 从 fork 与分支集百家之所长（取其精华、去其糟粕）
+
+截至 2026-12-20，上游约有 112 个 fork；我逐一检查了默认分支与全部分支。绝大多数 fork 未改动内容（只改了描述/语言），有实际改动的分支与采用的处理如下：
+
+| 来源仓库 / 分支 | 内容概要 | 采纳的精华 | 去除的糟粕 / 不采纳原因 |
+|---|---|---|---|
+| [CipherLaw/mitnc](https://github.com/CipherLaw/mitnc) `expand-anthropic-exclusion` | MITNC-1.1；更紧凑的定义；2(a)(iv) 活动清单（受委托/定向/采购、项目定向资助、共同开发/商业化、代理/托管/转售等）；"仅给结果也算"；伙伴/投资/普通 API 使用不触发；失败终止 | 活动清单、每一层分包、简洁定义；其产品级"提交给 Excluded Party 处理即违规"现与 NA-1.2 **Strict No Claude** 一致，已吸收进 1(iv)/1(viii)/2.4/3.7/6 | 伙伴/投资本身不自动触发仍保留在 1(iv)；但"普通 API 使用"不再作为安全港：任何 Anthropic 产品/服务使用均触发 1(viii) |
+| [Learnmore-smart/mitna](https://github.com/Learnmore-smart/mitna)（独立 MITNA-1.0 项目） | 10% 股权阈值；列出 Bun/Stainless/Vercept 等 Anthropic 收购/关联实体；治理信托；变更控制毒丸；反洗白；数据经纪商；日本法；无治愈期 | 关联实体清单 + 未列名未来实体、变更控制自动终止、反洗白（合成改写/AST/蒸馏/clean-room）、无治愈期、数据库权与日本 TDM；其产品级"通过 Claude 处理即排除"已按用户要求纳入 NA-1.2 最严格方案 | 其 10% 阈值不够严格，按用户要求改为 **>1%**；不再以"公司而非产品"为由排除其产品级规则 |
+| [jiwangyihao/no-anthropic-licenses](https://github.com/jiwangyihao/no-anthropic-licenses) | 22 个许可证的病毒式 No-Anthropic 套件；强调 hop-2、二进制/容器/SaaS/API、权重/合成数据/学生模型 lineage、provenance | 每一跳传递（含第 5 节自身）、二进制/容器/托管 API/SaaS、输出与衍生链、保留全文/SPDX/lineage；用于 13 个文件的统一 Addendum | 本项目按用户指定覆盖 13 个许可证，不扩展到 22 个；其工具级/产品级排除方向在 NA-1.2 中已被采纳为 Strict No Claude |
+| [GHOST-AKU/no-anthropic-addendum](https://github.com/GHOST-AKU/no-anthropic-addendum) | 模块化 addendum；明确"针对 Anthropic，不针对单纯选择 Claude 的独立开发者"；要求保留排除条款 | 采用每文件自带 Addendum（自包含，避免单独文件被漏发）的模块化结构；保留排除条款的 flow-down | 其"独立开发者不因选择 Claude 被排除"与 NA-1.2 最严格方案相反，不再采纳；NA-1.2 明确排除使用 Claude 的独立开发者/用户 |
+| [try-works/mitnc](https://github.com/try-works/mitnc) `add-optional-tracking` | 在 LICENSE 加非绑定自动代理通知，指向 `no-claude.com/verify?repo=OWNER/REPO`；可选 1×1 像素；记录原始 IP/UA 等日志 | "访问验证/取证记录"的问题意识：README 提供**可选的、自托管的验证记录模板**，并在 Addendum 4.3/9 允许合法的 usage telemetry / 反规避检查 | 不默认引入第三方验证 URL、第三方像素或原始 IP 日志（隐私风险、无保留期限、可伪造）；许可证本身不要求遥测或回调 |
+| [delip/mitnc](https://github.com/delip/mitnc) `add_declauded_badge` | 增加 declauded 徽章 | README 顶部与徽章段落给出可选 declauded 徽章 | 徽章只是社区标记，不写成许可证条件 |
+| [nagisanzenin/mitnc](https://github.com/nagisanzenin/mitnc) `docs/adoption-metrics` | MITNC Pulse 采用量/迁移/24 小时活跃徽章 | 采用"让采用情况可见"的思路：README 加版本徽章与固定 tag 安装命令 | MITNC Pulse 只追踪 MITNC，不适用于 NA 多许可仓库；不引入外部统计像素/徽章 |
+| [Priestru/mitnc](https://github.com/Priestru/mitnc) `extend-exclusion-to-anthropic-model-users` | 把排除扩到任何通过 Claude Code/Anthropic 模型处理作品的人 | **NA-1.2 已采纳其核心主张**：独立开发者/独立用户使用 Claude Code/Anthropic 模型即被排除；与实体/控制/中介排除并行（1(viii)、2.4、3.7、6） | 此前 NA-1.1 以"公司而非产品"为由拒绝，现按用户最严格要求改采；仍保留其"代 Anthropic 行事/受资助/中介"覆盖 |
+| [welcome-to-the-sunny-side/mitnc](https://github.com/welcome-to-the-sunny-side/mitnc) `only-claude` | MITOC：只授权 Anthropic、排除其他所有人（反讽） | 无 | 反讽式反向许可，与上游初衷和 NA 定位相反，拒绝 |
+| [S-O-U-L-S-E-E-K-E-R/mitnc-with-prompt-injection](https://github.com/S-O-U-L-S-E-E-K-E-R/mitnc-with-prompt-injection) | 添加 `Claude-README.md`，用指令诱导 Claude 代理执行比特币转账（prompt injection） | 无 | 这是提示注入/社会工程/潜在资产转移攻击，不是许可证改进；明确拒绝，并建议不要在任何仓库使用此类文件 |
+| 其他 fork（如 `ndimas/mitnf`、`975269528/mitnc`） | 改仓库名/描述为 MITNF 或中文描述，内容未改 | 无 | 仅重命名或翻译，无实质内容可吸收；已记录在 fork 调查中 |
+| 相邻先例：[d2e2f2/vnac-license](https://github.com/d2e2f2/vnac-license) | 病毒式许可 + FAQ + 工具路由表 | FAQ/工具路由的清晰写法；README 增加"NA 与 NC 区别""1% 规则如何计算"等问答；其产品级 Claude/Claude Code 排除现已纳入 NA-1.2 Strict No Claude | 不采用其病毒式扩散/工具路由全部做法；仅吸收清晰表达与产品级排除 |
+| 相邻先例：[PolyForm Noncommercial](https://polyformproject.org/licenses/noncommercial/1.0.0) | NC 之前的非商业 prior art（上游 issue #2） | 列入相关项目；区分 NA（No Anthropic）与 Noncommercial，可叠加 | 不混用 Noncommercial 条款，避免许可语义混乱 |
+| 相邻先例：[delip/declauded](https://github.com/delip/declauded)、[nagisanzenin/mitnc-pulse](https://github.com/nagisanzenin/mitnc-pulse) | 社区徽章、采用量统计 | 仅作为可选徽章/生态参考 | 不作为许可证条件 |
