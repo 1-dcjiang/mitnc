@@ -1,4 +1,4 @@
-**🌐 Language / 语言:** [English](README.en.md) · [简体中文](README.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [Bahasa Indonesia](README.id.md) · [اردو](README.ur.md)
+**🌐 Language / 语言:** [English](README.md) · [简体中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [Bahasa Indonesia](README.id.md) · [اردو](README.ur.md)
 
 > Language order follows Ethnologue 200 (2026), by total speakers (native + second-language). Source: https://www.ethnologue.com/insights/ethnologue200/.
 
@@ -21,6 +21,6 @@ Berkas LICENSE di repositori ini menggunakan lisensi standar GPL-3.0-only. Templ
 
 **Versi proyek: 1.3.1** · Templat NA: NA-1.3 · Varian CS: CS-1.0
 
-Dokumentasi terperinci: [README bahasa Inggris](README.en.md) · [简体中文](README.md) · [Tinjauan upstream](UPSTREAM.md) · [LICENSE GPL-3.0-only](LICENSE) · [Templat GPL-3.0NA](GPL-3.0na.md)
+Dokumentasi terperinci: [README bahasa Inggris](README.md) · [简体中文](README.zh-CN.md) · [Tinjauan upstream](UPSTREAM.md) · [LICENSE GPL-3.0-only](LICENSE) · [Templat GPL-3.0NA](GPL-3.0na.md)
 
 **Pemberitahuan hukum:** Ketentuan NA bukan lisensi open-source yang disetujui OSI. Keberlakuan dan kompatibilitasnya dapat berbeda menurut yurisdiksi. Ini bukan nasihat hukum; baca seluruh teks dan mintalah peninjauan dari penasihat hukum yang kompeten sebelum mengadopsinya.
