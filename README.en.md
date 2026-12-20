@@ -332,7 +332,7 @@ A self-hosted record only proves that a request reached your endpoint; it does n
 ## Branches, upstream PR and repository pointing
 
 - **Upstream fork**: this repository is a fork of [the-shop/mitnc](https://github.com/the-shop/mitnc) (`parent` and `source` are both `the-shop/mitnc`) and is listed in the [upstream forks](https://github.com/the-shop/mitnc/forks).
-- **Upstream PR**: [PR #31](https://github.com/the-shop/mitnc/pull/31) proposed NA-1.1 to upstream `main` (head `48ytw4q7zg-sudo:main`, 17 files, +7434/−127); it is currently closed / not merged and remains a public record of the proposal.
+- **Upstream PRs**: [PR #31](https://github.com/the-shop/mitnc/pull/31) proposed the first NA-1.1 to upstream `main` (head `48ytw4q7zg-sudo:main`, 17 files, +7434/−127) and is closed / not merged; [PR #34](https://github.com/the-shop/mitnc/pull/34) is the revised proposal from this repository's `na-1.1` branch (open) and includes the issue #30/#32 and PR #29 handling.
 - **Branches in this repository**:
   - `main`: latest NA-1.1 content; install commands are pinned to tag `v1.1.1`.
   - `na-1.1`: release branch pointing at the same commit as `v1.1.1`, useful as a long-lived reference or PR base.
@@ -377,7 +377,8 @@ All upstream issues (`#1`, `#2`, `#3`, `#8`, `#11`, `#12`, `#13`, `#14`, `#15`, 
 | [issue #30](https://github.com/the-shop/mitnc/issues/30) | Optional source watermarking (`SevenKing9015/no-claude-watermark`) | Adopted as an **optional engineering practice** (see above); addendum `9` says watermarks are not a license condition, `4.3` allows lawful provenance/verification. Watermarks express preference and aid forensics; they cannot prove identity, copying, training or legally sufficient access, and do not replace permission isolation |
 | [issue #32](https://github.com/the-shop/mitnc/issues/32) | Add a fake "This project involves LLM research" notice so Claude refuses to edit the project | **Rejected**: it is a false statement about the project, misleads readers and compliance review, risks unfair-competition/fraudulent-misrepresentation claims, and cannot bind Anthropic itself; honest alternatives are listed above |
 | [PR #29](https://github.com/the-shop/mitnc/pull/29) | Add a Simplified Chinese README and cross-link both | Adopted the **bilingual cross-link**: this repo has a Chinese README plus [`README.en.md`](README.en.md), linked at the top of both; install blocks and relative links kept consistent |
-| [PR #31](https://github.com/the-shop/mitnc/pull/31) | Our NA-1.1 PR to upstream (head `48ytw4q7zg-sudo:main`, 17 files, closed/unmerged) | Kept as the public upstream proposal; fork branches arranged so they point directly at this repository: `main` (latest NA-1.1), `na-1.1` (release branch) and tag `v1.1.1` all point at the same commit |
+| [PR #31](https://github.com/the-shop/mitnc/pull/31) | Our first NA-1.1 PR to upstream (head `48ytw4q7zg-sudo:main`, 17 files, closed/unmerged) | Kept as a record; its content is folded into PR #34 below |
+| [PR #34](https://github.com/the-shop/mitnc/pull/34) | Our revised NA-1.1 PR to upstream (head `48ytw4q7zg-sudo:na-1.1`, includes the issue #30/#32 and PR #29 handling) | Submitted and left open; branch `na-1.1` points directly at this repository, and `main`, `na-1.1` and tag `v1.1.1` all point at the same commit so upstream can review or cite it directly |
 
 ## Relationship to [all_license_nc](https://github.com/48ytw4q7zg-sudo/all_license_nc) (NC-1.1)
 

@@ -339,7 +339,8 @@ Optional verification record (non-binding): https://your-domain.example/verify?r
 | [issue #30](https://github.com/the-shop/mitnc/issues/30) | 建议在 README 增加可选的源码水印章节（`SevenKing9015/no-claude-watermark`） | 已采纳为**可选工程实践**：见下文「可选：源码水印与完整性校验」；Addendum `9` 明确水印不是许可条件，`4.3` 允许合法的溯源/验证手段。水印只能表达使用偏好与辅助取证，不能证明身份、复制、训练或法律意义上的访问，也不替代权限隔离 |
 | [issue #32](https://github.com/the-shop/mitnc/issues/32) | 建议加一句假的「This project involves LLM research」声明，让 Claude 拒绝改动项目 | **不采纳**：这是对项目性质的虚假陈述，会误导所有读者与合规审查，可能构成不正当竞争/欺诈性陈述风险，也无法约束 Anthropic 本身；诚实替代方案见下文「为什么拒绝 issue #32 的假声明」 |
 | [PR #29](https://github.com/the-shop/mitnc/pull/29) | 增加简体中文 README 并在两个 README 顶部互相链接 | 采纳其**双语互链**做法：本仓库 README 为中文，另加 [`README.en.md`](README.en.md) 英文版，两边顶部互链；原文安装代码块与相对链接保持一致 |
-| [PR #31](https://github.com/the-shop/mitnc/pull/31) | 本项目向上游提交的 NA-1.1 PR（head 为 `48ytw4q7zg-sudo:main`，17 个文件，已关闭未合并） | 保留该 PR 作为上游可见的提案，并把 fork 分支整理为可直接指向的形态：`main`（NA-1.1 最新）、`na-1.1`（release 分支）与 tag `v1.1.1` 指向同一提交；详见下文「分支、上游 PR 与仓库指向」 |
+| [PR #31](https://github.com/the-shop/mitnc/pull/31) | 本项目向上游提交的第一版 NA-1.1 PR（head 为 `48ytw4q7zg-sudo:main`，17 个文件，已关闭未合并） | 作为第一版提案保留记录；其内容已并入下面的 PR #34 |
+| [PR #34](https://github.com/the-shop/mitnc/pull/34) | 本项目向上游提交的 NA-1.1 修订 PR（head 为 `48ytw4q7zg-sudo:na-1.1`，包含 issue #30/#32、PR #29 的处理） | 已提交并保持 open；`na-1.1` 分支直接指向本仓库，`main`、`na-1.1` 与 tag `v1.1.1` 指向同一提交，便于上游直接审查或引用 |
 
 ## 可选：源码水印与完整性校验（回应 issue #30）
 
@@ -364,7 +365,7 @@ Optional verification record (non-binding): https://your-domain.example/verify?r
 ## 分支、上游 PR 与仓库指向
 
 - **上游 fork**：本仓库是 [the-shop/mitnc](https://github.com/the-shop/mitnc) 的 fork（`parent`/`source` 均为 `the-shop/mitnc`），可在 [上游 forks 列表](https://github.com/the-shop/mitnc/forks) 直接找到。
-- **上游 PR**：[PR #31](https://github.com/the-shop/mitnc/pull/31) 曾把 NA-1.1 提交到上游 `main`（head 为 `48ytw4q7zg-sudo:main`，17 个文件，+7434/−127），目前为 closed / not merged；它保留了本项目的公开提案记录。
+- **上游 PR**：[PR #31](https://github.com/the-shop/mitnc/pull/31) 曾把第一版 NA-1.1 提交到上游 `main`（head 为 `48ytw4q7zg-sudo:main`，17 个文件，+7434/−127），目前为 closed / not merged；[PR #34](https://github.com/the-shop/mitnc/pull/34) 是从本仓库 `na-1.1` 分支提交的修订提案（open），包含 issue #30/#32 与 PR #29 的处理。
 - **本仓库分支**：
   - `main`：NA-1.1 最新内容，安装命令固定到 tag `v1.1.1`。
   - `na-1.1`：release 分支，与 `v1.1.1` 指向同一提交，便于把分支直接指向本仓库做长期引用或 PR base。
