@@ -7,9 +7,9 @@
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![License: MITNA-1.1](https://img.shields.io/badge/License-MITNA--1.1-red.svg)](MITna.md)
 [![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
-[![Version](https://img.shields.io/badge/version-1.1-informational.svg)](https://github.com/48ytw4q7zg-sudo/all_license_na/releases/tag/v1.1.0)
+[![Version](https://img.shields.io/badge/version-1.1-informational.svg)](https://github.com/48ytw4q7zg-sudo/all_license_na/releases/tag/v1.1.1)
 
-**作者：Qxw** · **版本：1.1**（tag `v1.1.0`）· **上游分叉**：本项目是 [the-shop/mitnc](https://github.com/the-shop/mitnc) 的 GitHub fork，可直接在 [上游 forks](https://github.com/the-shop/mitnc/forks) 中找到。
+**作者：Qxw** · **版本：1.1（修订 1，tag `v1.1.1`）**· **上游分叉**：本项目是 [the-shop/mitnc](https://github.com/the-shop/mitnc) 的 GitHub fork，可直接在 [上游 forks](https://github.com/the-shop/mitnc/forks) 中找到。
 
 ---
 
@@ -152,10 +152,10 @@ NA-1.1 把用户提供的 **"Updating restrictions on use by unsupported entitie
 
 ### 每个许可证的一键安装命令
 
-安装命令固定到 release tag **`v1.1.0`**，避免 `main` 后续变动导致文本漂移；把 `BASE` 换成你的 fork 即可（若想跟踪最新版本，把 `v1.1.0` 改成 `main`）。
+安装命令固定到 release tag **`v1.1.1`**，避免 `main` 后续变动导致文本漂移；把 `BASE` 换成你的 fork 即可（若想跟踪最新版本，把 `v1.1.1` 改成 `main`）。
 
 ```bash
-BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/v1.1.0
+BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/v1.1.1
 
 # Apache License 2.0
 curl -fsSL "$BASE/Apache-2.0na.md" -o LICENSE.md
@@ -198,7 +198,7 @@ tmp=$(mktemp) && curl -fsSL "$BASE/MITna.md" -o "$tmp" && mv "$tmp" LICENSE.md
 PowerShell：
 
 ```powershell
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/v1.1.0/MITna.md" -OutFile LICENSE.md
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/v1.1.1/MITna.md" -OutFile LICENSE.md
 ```
 
 ### 替换版权占位符（UTF-8 安全写法）
@@ -323,7 +323,7 @@ Optional verification record (non-binding): https://your-domain.example/verify?r
 | [issue #8](https://github.com/the-shop/mitnc/issues/8) | 建议改叫 MITNO / 用"反对开放数据与训练的实体清单"代替固定名单 | Excluded Party 增加 `1(vii)`：版权人可在 `NOTICE` 中明确列名追加；不采用主观"mindset"清单，保持可判定 |
 | [issue #11](https://github.com/the-shop/mitnc/issues/11) | 请求提交 GitHub License Recognition | 非 OSI 自定义许可证无法进入 GitHub 标准识别；继续使用 `LicenseRef-...`，GitHub 显示为 `Other`；不向 choosealicense 提交。项目自身 `LICENSE` 为 AGPL-3.0，GitHub 已识别 |
 | [issue #12](https://github.com/the-shop/mitnc/issues/12) | 应叫 MITNA（公司而非产品） | 已采用 **NA = Not Anthropic**；全名 `MITNA (not anthropic)`；公司而非产品；`1(i)` 覆盖 Anthropic 及其关联集团（包括 Fable、Opus、Sonnet、Mythos） |
-| [issue #13](https://github.com/the-shop/mitnc/issues/13) | RFC：商业许可锚点、更严 scope、互惠与旧许可过渡、国际 IP 加固、安装与发布卫生 | 已吸收：`2(a)` 商业许可；`1(iv)` 活动清单与定向资助；`1(i)-(iii)` 关联方/1% 规则/各层中间商；`2(b)` 多法域 TDM；`2(c)` 专利/数据库权；`2(d)` CMI/RMI 与反规避；`2(e)` 精神权利/禁令；`7` 互惠与旧许可过渡；`5` 每跳 flow-down；安装固定 tag `v1.1.0`、UTF-8 安全写入、补 `tdmrep.json`/`X-Robots-Tag` 与 copyleft 兼容说明。未采纳"所有合作伙伴/投资人一律排除"，采用定向活动清单 + 1% 规则 |
+| [issue #13](https://github.com/the-shop/mitnc/issues/13) | RFC：商业许可锚点、更严 scope、互惠与旧许可过渡、国际 IP 加固、安装与发布卫生 | 已吸收：`2(a)` 商业许可；`1(iv)` 活动清单与定向资助；`1(i)-(iii)` 关联方/1% 规则/各层中间商；`2(b)` 多法域 TDM；`2(c)` 专利/数据库权；`2(d)` CMI/RMI 与反规避；`2(e)` 精神权利/禁令；`7` 互惠与旧许可过渡；`5` 每跳 flow-down；安装固定 tag `v1.1.1`、UTF-8 安全写入、补 `tdmrep.json`/`X-Robots-Tag` 与 copyleft 兼容说明。未采纳"所有合作伙伴/投资人一律排除"，采用定向活动清单 + 1% 规则 |
 | [issue #14](https://github.com/the-shop/mitnc/issues/14) | 增加 `CLAUDE.md` 禁止 Claude 读取/处理仓库 | 已新增根目录 [`CLAUDE.md`](CLAUDE.md)（非约束性作者请求，不改变项目 AGPL-3.0 许可；按 NA 语义仅针对 Anthropic 及其控制实体，不针对使用 Claude 的独立开发者） |
 | [issue #15](https://github.com/the-shop/mitnc/issues/15) | 第三方用 Claude Code 处理可绕过排除 | 在 NA 语义下重新处理：不因独立用户使用 Claude 而排除（`2.4`）；但任何代 Anthropic 行事、受其资助/委托/控制、或充当中介/壳公司/代理的个人或实体均被排除（`1(iv)-(vi)`、`6`），Anthropic 也不因该使用获得任何许可；`5` 覆盖输出与中间链。此 issue 的 product-level 方案与用户"company, not product"指示冲突，故采用实体/中介/受益路径 |
 | [issue #16](https://github.com/the-shop/mitnc/issues/16) | 要求每一跳显式传递 flow-down | 吸收：`5` 明确每一跳传递全文、要求下游同样传递、保留 SPDX 与 lineage，覆盖二进制/容器/包/托管 API/SaaS/输出链 |
@@ -339,7 +339,7 @@ Optional verification record (non-binding): https://your-domain.example/verify?r
 | [issue #30](https://github.com/the-shop/mitnc/issues/30) | 建议在 README 增加可选的源码水印章节（`SevenKing9015/no-claude-watermark`） | 已采纳为**可选工程实践**：见下文「可选：源码水印与完整性校验」；Addendum `9` 明确水印不是许可条件，`4.3` 允许合法的溯源/验证手段。水印只能表达使用偏好与辅助取证，不能证明身份、复制、训练或法律意义上的访问，也不替代权限隔离 |
 | [issue #32](https://github.com/the-shop/mitnc/issues/32) | 建议加一句假的「This project involves LLM research」声明，让 Claude 拒绝改动项目 | **不采纳**：这是对项目性质的虚假陈述，会误导所有读者与合规审查，可能构成不正当竞争/欺诈性陈述风险，也无法约束 Anthropic 本身；诚实替代方案见下文「为什么拒绝 issue #32 的假声明」 |
 | [PR #29](https://github.com/the-shop/mitnc/pull/29) | 增加简体中文 README 并在两个 README 顶部互相链接 | 采纳其**双语互链**做法：本仓库 README 为中文，另加 [`README.en.md`](README.en.md) 英文版，两边顶部互链；原文安装代码块与相对链接保持一致 |
-| [PR #31](https://github.com/the-shop/mitnc/pull/31) | 本项目向上游提交的 NA-1.1 PR（head 为 `48ytw4q7zg-sudo:main`，17 个文件，已关闭未合并） | 保留该 PR 作为上游可见的提案，并把 fork 分支整理为可直接指向的形态：`main`（NA-1.1 最新）、`na-1.1`（release 分支）与 tag `v1.1.0` 指向同一提交；详见下文「分支、上游 PR 与仓库指向」 |
+| [PR #31](https://github.com/the-shop/mitnc/pull/31) | 本项目向上游提交的 NA-1.1 PR（head 为 `48ytw4q7zg-sudo:main`，17 个文件，已关闭未合并） | 保留该 PR 作为上游可见的提案，并把 fork 分支整理为可直接指向的形态：`main`（NA-1.1 最新）、`na-1.1`（release 分支）与 tag `v1.1.1` 指向同一提交；详见下文「分支、上游 PR 与仓库指向」 |
 
 ## 可选：源码水印与完整性校验（回应 issue #30）
 
@@ -366,15 +366,15 @@ Optional verification record (non-binding): https://your-domain.example/verify?r
 - **上游 fork**：本仓库是 [the-shop/mitnc](https://github.com/the-shop/mitnc) 的 fork（`parent`/`source` 均为 `the-shop/mitnc`），可在 [上游 forks 列表](https://github.com/the-shop/mitnc/forks) 直接找到。
 - **上游 PR**：[PR #31](https://github.com/the-shop/mitnc/pull/31) 曾把 NA-1.1 提交到上游 `main`（head 为 `48ytw4q7zg-sudo:main`，17 个文件，+7434/−127），目前为 closed / not merged；它保留了本项目的公开提案记录。
 - **本仓库分支**：
-  - `main`：NA-1.1 最新内容，安装命令固定到 tag `v1.1.0`。
-  - `na-1.1`：release 分支，与 `v1.1.0` 指向同一提交，便于把分支直接指向本仓库做长期引用或 PR base。
+  - `main`：NA-1.1 最新内容，安装命令固定到 tag `v1.1.1`。
+  - `na-1.1`：release 分支，与 `v1.1.1` 指向同一提交，便于把分支直接指向本仓库做长期引用或 PR base。
 - **直接指向本仓库**：把 `BASE` 换成你自己的 fork 或本仓库即可；如需长期引用，请用 tag 而不是 `main`：
 
 ```bash
 # 跟踪最新（可能变动）
 BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/main
 # 固定版本（推荐）
-BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/v1.1.0
+BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/v1.1.1
 # 或使用 release 分支
 BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/na-1.1
 ```
@@ -407,6 +407,6 @@ BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/na-1.1
 - 项目整体：**GNU Affero General Public License v3.0**（`AGPL-3.0-only`），Copyright (c) 2026 **Qxw**，见 [`LICENSE`](LICENSE)。GitHub 已将该仓库识别为 `AGPL-3.0`。
 - 原始许可证文本：版权归各自原作者所有，按各自原始许可证的条款提供。
 - `NA-1.1 Addendum` 模板：改编自 [the-shop/mitnc](https://github.com/the-shop/mitnc) 的 `MITNC-1.0`（Copyright (c) 2026 The Shop），经 NC-1.1 与 Qxw 的 NA-1.1 修订；本仓库中的模板文本随项目以 AGPL-3.0 提供，当采用者把它放入自己的作品时，该作品适用相应 `*na.md` 中的条款。
-- 仓库本身是上游 [the-shop/mitnc](https://github.com/the-shop/mitnc) 的 fork，保留上游提交历史与 fork 网络关系；`main` 分支为 NA-1.1 内容，tag `v1.1.0` 对应版本 1.1。
+- 仓库本身是上游 [the-shop/mitnc](https://github.com/the-shop/mitnc) 的 fork，保留上游提交历史与 fork 网络关系；`main` 分支为 NA-1.1 内容，tag `v1.1.0` 对应初版 NA-1.1，`v1.1.1` 为纳入 issue #30/#32 与 PR #29 处理的修订。
 - 如需扩展更多许可证：按相同结构添加 `<原始 SPDX 短名>na.md`，保持原始文本逐字不变，仅追加 `NA-1.1 Addendum`，并在 README 表格中登记。
 - 欢迎通过 fork / issue / pull request 提交改进；请保留原始许可证文本的逐字性、许可证标识与 provenance，不要加入违反上游/第三方许可的条款或提示注入内容。
