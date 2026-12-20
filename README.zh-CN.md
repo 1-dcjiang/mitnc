@@ -19,7 +19,7 @@
 
 ## 1. 项目是什么？
 
-all_license_na 将 [the-shop/mitnc](https://github.com/the-shop/mitnc) 提出的 NO CLAUDE / NO ANTHROPIC 许可思路扩展为一套多模板集合。当前 13 个基础模板分别复现对应的原始许可证文本，并附加统一的 NA-1.3 条款。原始许可证授权与新增限制彼此区分，便于采用者分别审查基础许可证、定制条款、自定义标识和来源信息。
+all_license_na 将 [the-shop/mitnc](https://github.com/the-shop/mitnc) 提出的 NO CLAUDE / NO ANTHROPIC 许可思路扩展为一套多模板集合。当前 13 个基础模板分别逐字复现对应的原始许可证文本，并附加统一的 NA-1.3 条款。原始许可证授权与新增限制彼此区分，便于采用者分别审查基础许可证、定制条款、自定义标识和来源信息。
 
 当前 13 个模板覆盖：
 
@@ -35,6 +35,10 @@ NA-1.3 并不是一条永久排除所有“曾经使用过 Claude 的人”的�
 
 附加条款中的定义同样重要。“明知地（Knowingly）”包括实际知情，或在收到明确、具体的路由/处理通知后仍故意继续提交、指示、授权或促成该行为；如果第三方服务商进行了真正未披露的路由，而相关人员既不知情、也没有合理理由知道，且未指示或授权该路由，则不会仅因该隐藏路由自动触发违约。条款还区分普通合作伙伴、供应商或客户关系与明确界定的定向活动。
 
+1% 规则与实际控制测试是两个独立判断。超过 1% 的直接或间接受益所有权、股权、表决权、利润或经济权益，可能触发基于所有权的排除定义；即使持股比例未达到该阈值，也可能因实际控制关系而独立触发排除。条款还涉及对 Anthropic 或控制 Anthropic 的实体拥有超过 1% 受益所有权的人，以及拥有董事任免权、否决权等治理权的人。若某人仅作为多元化集合投资工具的托管人、基金管理人或被动持有人，且不拥有受益所有权或治理权，不会仅因该行政/托管角色被排除。
+
+Anthropic 产品或服务的定义包括 Claude、Claude Code、Claude API、Anthropic Console、Claude Desktop 及其后续、改名或重新品牌的服务。Opus、Sonnet、Haiku、Mythos 或 Fable 等名称，只有在其指代 Anthropic 的模型、产品、服务或系统时才纳入；这些名称本身并不能单独证明存在一个关联法人实体。仓库所有者、维护者、上传者、雇主、贡献者或账户持有人，不会自动成为仓库中每一项材料的权利人。仅仅声称拥有作品，并不能因此向被排除方授予许可；单独授权必须来自实际权利人，或有书面授权证明的代表。
+
 NA-1.3 还涉及：
 
 - **所有权与控制：** 超过 1% 的直接或间接受益所有权、股权、表决权、利润或经济权益，与实际控制关系分别处理。即使持股比例未达到相应阈值，也可能因董事任免权、否决权、管理协议或其他同等治理权形成实际控制。
@@ -42,7 +46,7 @@ NA-1.3 还涉及：
 - **反规避与反洗白：** 不得明知地利用条款定义的壳公司、中介、路由或转移安排规避附加条款。
 - **验证与隐私：** 条款规定相关声明、合理记录和权利人审查机制。许可证本身不要求第三方追踪像素、遥测回调或验证 URL。
 - **分发与逐级传递：** 必须按照所选模板的要求传递通知、对应 LicenseRef 标识和来源信息。
-- **既有许可与技术边界：** 文本涉及既有许可、终止、补救、可分割性和自动化代理，但不声称能够从技术上阻止访问、爬取或训练。
+- **既有许可与技术边界：** 文本涉及既有许可、生效日期、不得追溯撤销此前已授予且不可撤销的权利，以及终止、补救、可分割性和自动化代理；但不声称能够从技术上阻止访问、爬取或训练。
 
 具体定义、阈值、排除项和义务以所选许可证文件为准。本介绍不能替代许可证正文。
 
@@ -90,6 +94,7 @@ all_license_na 保留了上游针对 Anthropic 保留权利的总体目标，但
 | [nagisanzenin/mitnc — docs/adoption-metrics](https://github.com/nagisanzenin/mitnc/tree/docs/adoption-metrics) | 在 README 增加采用量统计材料 | 采用量需要披露扫描覆盖、时间戳和误报局限，不能作为执法证据 |
 | [Priestru/mitnc — extend-exclusion-to-anthropic-model-users](https://github.com/Priestru/mitnc/tree/extend-exclusion-to-anthropic-model-users) | 只修改 LICENSE；增加通过 Claude / Anthropic 产品处理作品时触发的使用型排除，并将其界定为针对该次使用，而非永久针对个人 | 与针对作品本身的处理限制具有直接比较价值；该分支没有同步修改 README |
 | [welcome-to-the-sunny-side/mitnc — only-claude](https://github.com/welcome-to-the-sunny-side/mitnc/tree/only-claude) | 在讽刺性的 MITOC-1.0 文本中反转授权对象 | 不属于面向希望排除 Anthropic 的权利人的通用替代方案 |
+| [S-O-U-L-S-E-E-K-E-R/mitnc-with-prompt-injection](https://github.com/S-O-U-L-S-E-E-K-E-R/mitnc-with-prompt-injection) | 添加与许可证无关的 Claude-README.md 文件，其中包含试图诱导 Agent 发起金融交易的提示注入指令 | 不是许可证创新；作为不安全的指令注入案例处理，不予采用 |
 
 审查日期、修改文件、上游 Issue / PR 研究和相邻项目说明见 [UPSTREAM.en.md](UPSTREAM.en.md)。这些比较不代表相关项目认可本项目，也不构成法律有效性验证。
 
@@ -134,7 +139,7 @@ all_license_na 保留了上游针对 Anthropic 保留权利的总体目标，但
 
 文件名由原始许可证 SPDX 短标识加 na 和 .md 构成。MIT、Apache-2.0、GPL-3.0、GPL-2.0、LGPL-2.1、BSL-1.0、CC0-1.0、EPL-2.0、AGPL-3.0 和 MPL-2.0 直接与 na 拼接。以完整单词结尾的名称则在 na 前加连字符，例如 BSD-2-Clause-na.md、BSD-3-Clause-na.md 和 Unlicense-na.md。所有自定义 SPDX 标识均以 LicenseRef- 开头。
 
-### 独立的历史 CS-1.0 材料
+### 独立的历史 CS-1.0（Claude 触发的源码共享）材料
 
 [MITna-cs.md](MITna-cs.md) 与 [NA-CS-1.0-addendum.md](NA-CS-1.0-addendum.md) 是基于 **NA-1.2 + CS-1.0** 的独立历史材料，不属于当前 13 个 NA-1.3 基础模板。该附录仅为 NA-1.2 基础文本编写，不得追加到当前 NA-1.3 模板。旧版文件保留 LLM RESEARCH NOTICE；采用者使用旧版文本前必须核实其中的事实陈述是否真实。
 
