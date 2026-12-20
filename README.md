@@ -205,7 +205,7 @@ For the detailed discussion of upstream issues, pull requests, representative fo
 
 ## 7. Licensing boundaries and important notices
 
-### Repository GPL-3.0-only and the GPL-3.0NA template are separate tracks
+### Repository GPL-3.0-only and the GPL-3.0NA template are two separate licensing tracks
 
 - **Repository license:** the root [LICENSE](LICENSE) is the unmodified GNU GPL-3.0-only text. It governs material in this repository to the extent the relevant rights are held by the repository's rights holders.
 - **GPL-3.0NA template:** [GPL-3.0na.md](GPL-3.0na.md) reproduces GPLv3 and adds NA-1.3 under the custom identifier LicenseRef-GPL-3.0NA-1.3. It is a separate custom source-available option for a rights holder to choose for other work they own or are authorized to license.
