@@ -47,7 +47,7 @@ Upstream: MIT + NO CLAUDE License (MITNC-1.0), Copyright (c) 2026 The Shop — h
 2. 选择一个模板（如 [`MITna.md`](MITna.md)）复制为 `<原始 SPDX 短名>na.md`（如 `Zlibna.md`）。
 3. 从 [SPDX License List](https://spdx.org/licenses/) 或 [spdx/license-list-data](https://github.com/spdx/license-list-data) 取得原始许可证全文，**逐字**替换模板中的原始文本部分，不删改任何字句。
 4. 更新自定义标识（如 `LicenseRef-ZlibNA-1.3`）与文件头，保留完整的 **NA-1.3 Addendum**（含第 5 节署名要求与第 10 节 LLM 处理限制通知）和 provenance。若修改条款本身，请在 PR 描述中逐条说明理由，不要删除原有署名字样。需要 CS-1.0 源代码共享条款时，请像 `MITna-cs.md` 一样使用独立名称/标识，不要把该条件静默加入基础 13 个许可证。
-5. 在 [`README.md`](README.md) 与 [`README.en.md`](README.en.md) 的许可证表和安装命令中登记新文件。
+5. 在 [`README.md`](README.md) 与 [`README.zh-CN.md`](README.zh-CN.md) 的许可证表和安装命令中登记新文件。
 6. 运行校验脚本：
 
    ```bash
@@ -107,7 +107,7 @@ This requirement is also part of every `*na.md` license in **Addendum Section 5 
 2. Copy a template such as [`MITna.md`](MITna.md) to `<SPDX-short-name>na.md`.
 3. Replace the original license text with the **verbatim** official text from the [SPDX License List](https://spdx.org/licenses/) or [spdx/license-list-data](https://github.com/spdx/license-list-data).
 4. Update the custom identifier (e.g. `LicenseRef-ZlibNA-1.3`) and header, keep the full **NA-1.3 Addendum** (including Section 5 attribution and Section 10 LLM processing notice) and provenance. If you need the CS-1.0 source-sharing terms, create a separately named variant with its own SPDX identifier (as in `MITna-cs.md`) rather than silently adding that condition to the 13 base licenses.
-5. Register the file in both [`README.md`](README.md) and [`README.en.md`](README.en.md).
+5. Register the file in both [`README.md`](README.md) and [`README.zh-CN.md`](README.zh-CN.md).
 6. Run `python3 .github/scripts/validate.py`; for a brand-new license, also add its SPDX id to `SPDX_SOURCES` in `.github/scripts/validate.py` so CI can verify the verbatim text.
 7. Push to your fork's branch and open a PR against `main`.
 
