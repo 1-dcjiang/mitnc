@@ -205,7 +205,7 @@ Upstream: MIT + NO CLAUDE License (MITNC-1.0), Copyright (c) 2026 The Shop — h
 
 ## 7. 授权边界与重要声明
 
-### 仓库 GPL-3.0-only 与 GPL-3.0NA 模板属于两条独立授权轨道
+### 仓库 GPL-3.0-only 与 GPL-3.0NA 模板属于两个独立授权轨道
 
 - **仓库自身的许可证：** 根目录 [LICENSE](LICENSE) 是未经修改的 GNU GPL-3.0-only 文本。在相关权利由仓库权利人持有的范围内，它适用于本仓库相应材料。
 - **GPL-3.0NA 模板：** [GPL-3.0na.md](GPL-3.0na.md) 复现 GPLv3 并附加 NA-1.3 条款，使用自定义标识 LicenseRef-GPL-3.0NA-1.3。它是供权利人对其拥有或获授权许可的其他作品单独选择的定制源码可见许可证。
