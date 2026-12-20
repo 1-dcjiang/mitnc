@@ -1,4 +1,4 @@
-**🌐 Language / 语言:** [English](README.en.md) · [简体中文](README.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [Bahasa Indonesia](README.id.md) · [اردو](README.ur.md)
+**🌐 Language / 语言:** [English](README.md) · [简体中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [Bahasa Indonesia](README.id.md) · [اردو](README.ur.md)
 
 > Language order follows Ethnologue 200 (2026), by total speakers (native + second-language). Source: https://www.ethnologue.com/insights/ethnologue200/.
 
@@ -21,6 +21,6 @@
 
 **إصدار المشروع: 1.3.1** · قوالب NA: NA-1.3 · صيغة CS: CS-1.0
 
-التوثيق التفصيلي: [README بالإنجليزية](README.en.md) · [简体中文](README.md) · [مراجعة المشروع الأصلي](UPSTREAM.md) · [ترخيص GPL-3.0-only](LICENSE) · [قالب GPL-3.0NA](GPL-3.0na.md)
+التوثيق التفصيلي: [README بالإنجليزية](README.zh-CN.md) · [简体中文](README.zh-CN.md) · [مراجعة المشروع الأصلي](UPSTREAM.md) · [ترخيص GPL-3.0-only](LICENSE) · [قالب GPL-3.0NA](GPL-3.0na.md)
 
 **تنبيه قانوني:** شروط NA ليست تراخيص مفتوحة المصدر معتمدة من OSI. وقد تختلف قابليتها للإنفاذ وتوافقها بحسب الولاية القضائية. هذا ليس استشارة قانونية؛ اقرأ النص الكامل واطلب مراجعة محامٍ مؤهل قبل اعتماده.
