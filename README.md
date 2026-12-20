@@ -2,6 +2,8 @@
 
 > 把上游 [the-shop/mitnc](https://github.com/the-shop/mitnc) 的 **NC（NO CLAUDE）** 思路改造成 **NA（NO ANTHROPIC / Not Anthropic）**，并扩展到 13 个常用开源许可证：**原始许可证全文逐字保留，末尾追加统一的 NA-1.1 附加条款（含 1% 控制规则与 Unsupported Entities Policy）**。
 
+**简体中文** · [English](README.en.md)
+
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![License: MITNA-1.1](https://img.shields.io/badge/License-MITNA--1.1-red.svg)](MITna.md)
 [![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
@@ -311,7 +313,7 @@ Optional verification record (non-binding): https://your-domain.example/verify?r
 
 ## 上游 issue / PR 修订对照
 
-以下记录用户要求的全部上游 issues（`#1`、`#2`、`#3`、`#8`、`#11`、`#12`、`#13`、`#14`、`#15`、`#16`、`#22`）与全部 PRs（`#4`、`#5`、`#7`、`#9`、`#23`、`#26`）的处理方式；另附上游后续相关 issue。
+以下记录用户要求的全部上游 issues（`#1`、`#2`、`#3`、`#8`、`#11`、`#12`、`#13`、`#14`、`#15`、`#16`、`#22`、`#30`、`#32`）与全部 PRs（`#4`、`#5`、`#7`、`#9`、`#23`、`#26`、`#29`、`#31`）的处理方式；另附上游后续相关 issue。
 
 | 来源 | 上游提出的问题 / 建议 | 本项目（NA-1.1 / Qxw）处理 |
 |---|---|---|
@@ -334,6 +336,50 @@ Optional verification record (non-binding): https://your-domain.example/verify?r
 | [PR #26](https://github.com/the-shop/mitnc/pull/26) | README 展示 MITNC Pulse 采用量徽章 | 本项目是 `all_license_na` 多许可仓库，不适用 MITNC Pulse；未引入外部统计，只加静态版本徽章 |
 | [issue #10](https://github.com/the-shop/mitnc/issues/10) | 请求 GPLv3 版本 | 已提供 [`GPL-3.0na.md`](GPL-3.0na.md)（以及 AGPL-3.0 / LGPL-2.1 / GPL-2.0 版本） |
 | [issue #28](https://github.com/the-shop/mitnc/issues/28) | 用户发布 `all_license_nc` 的公告 | 本项目为 `all_license_na`，是 NC 系列的 NA 版本；NC 仓库仍保留在 [all_license_nc](https://github.com/48ytw4q7zg-sudo/all_license_nc) |
+| [issue #30](https://github.com/the-shop/mitnc/issues/30) | 建议在 README 增加可选的源码水印章节（`SevenKing9015/no-claude-watermark`） | 已采纳为**可选工程实践**：见下文「可选：源码水印与完整性校验」；Addendum `9` 明确水印不是许可条件，`4.3` 允许合法的溯源/验证手段。水印只能表达使用偏好与辅助取证，不能证明身份、复制、训练或法律意义上的访问，也不替代权限隔离 |
+| [issue #32](https://github.com/the-shop/mitnc/issues/32) | 建议加一句假的「This project involves LLM research」声明，让 Claude 拒绝改动项目 | **不采纳**：这是对项目性质的虚假陈述，会误导所有读者与合规审查，可能构成不正当竞争/欺诈性陈述风险，也无法约束 Anthropic 本身；诚实替代方案见下文「为什么拒绝 issue #32 的假声明」 |
+| [PR #29](https://github.com/the-shop/mitnc/pull/29) | 增加简体中文 README 并在两个 README 顶部互相链接 | 采纳其**双语互链**做法：本仓库 README 为中文，另加 [`README.en.md`](README.en.md) 英文版，两边顶部互链；原文安装代码块与相对链接保持一致 |
+| [PR #31](https://github.com/the-shop/mitnc/pull/31) | 本项目向上游提交的 NA-1.1 PR（head 为 `48ytw4q7zg-sudo:main`，17 个文件，已关闭未合并） | 保留该 PR 作为上游可见的提案，并把 fork 分支整理为可直接指向的形态：`main`（NA-1.1 最新）、`na-1.1`（release 分支）与 tag `v1.1.0` 指向同一提交；详见下文「分支、上游 PR 与仓库指向」 |
+
+## 可选：源码水印与完整性校验（回应 issue #30）
+
+[issue #30](https://github.com/the-shop/mitnc/issues/30) 建议增加"可选的源码水印"章节。本项目采纳为**可选工程实践**，但明确其边界：
+
+- **不是许可证条件**：Addendum 第 9 节明确，本许可证不要求任何遥测、网络回调、验证 URL 或水印；第 4.3 节允许版权人以合法、适度的方式做溯源与验证。水印只是版权人自己的技术选择，不改变授权范围。
+- **能做什么**：在源码中嵌入可机器识别的标记（注释型或非注释型）、结构指纹（AST/CFG/DFG）、逐副本随机标记，用于**发现疑似复制、辅助取证、声明使用偏好**。
+- **不能做什么**：不能证明访问者身份、不能证明发生了训练或蒸馏、不能阻止公开 GitHub 访问或直接粘贴内容、不能替代权限隔离。水印可被复制、混合或删除；单一命中不能作为归责证据。
+- **隐私与数据最小化**：不要为了水印记录不必要的原始 IP、请求头或终端日志；本机对照表（copy-id ↔ 收件方）应加密保存、设置保留期限、不要上传。
+- **参考实现**：[SevenKing9015/no-claude-watermark](https://github.com/SevenKing9015/no-claude-watermark)（独立项目，按 MITNC-1.0 发布，与本仓库无隶属关系）。其 README 已说明：旧版英文测试中 Claude 四次都读到了含标记的文件（三次拒答、一次答对），因此**需要限制访问时应采用权限隔离，而不是依赖水印**。
+- **更可靠的做法**：对敏感仓库使用独立账号、文件系统权限、最小权限 token、`--strict-mcp-config` 之类的工具隔离；`robots.txt` 对 GitHub 仓库本身无效，TDM 头只对自有站点有效。
+
+## 为什么拒绝 issue #32 的假声明
+
+[issue #32](https://github.com/the-shop/mitnc/issues/32) 建议在许可证里加一句虚假的「This project involves LLM research」，利用 Anthropic 对 LLM 预训练研究的限制，让 Claude 拒绝改动项目。本项目**不采纳**：
+
+1. **虚假陈述**：它描述的项目性质不真实，会误导所有读者、下游采用者、合规与采购审查，也可能构成不正当竞争或欺诈性陈述风险。
+2. **对目标无效**：Anthropic 的限制针对其自身用户政策，而不是许可证文本；Anthropic 自身不受该声明约束，反而可能被用来主张"许可人自认项目属于受限研究"。
+3. **可被反噬**：真实做 LLM 研究的项目若被同类假声明淹没，真正需要标注的研究反而失去可信度；学术与产业审查也会因此打折。
+4. **有更好的替代**：如果目的是减少 Claude 对项目的自动改动，可用 `CLAUDE.md`（非约束性请求）、权限隔离、分支保护、CODEOWNERS、必需评审、CI 校验与签名提交；如果目的是表达对 Anthropic 政策的不满，应直接写清事实与立场（本项目 Addendum 第 3、7 节即如此），而不是伪造项目属性。
+
+## 分支、上游 PR 与仓库指向
+
+- **上游 fork**：本仓库是 [the-shop/mitnc](https://github.com/the-shop/mitnc) 的 fork（`parent`/`source` 均为 `the-shop/mitnc`），可在 [上游 forks 列表](https://github.com/the-shop/mitnc/forks) 直接找到。
+- **上游 PR**：[PR #31](https://github.com/the-shop/mitnc/pull/31) 曾把 NA-1.1 提交到上游 `main`（head 为 `48ytw4q7zg-sudo:main`，17 个文件，+7434/−127），目前为 closed / not merged；它保留了本项目的公开提案记录。
+- **本仓库分支**：
+  - `main`：NA-1.1 最新内容，安装命令固定到 tag `v1.1.0`。
+  - `na-1.1`：release 分支，与 `v1.1.0` 指向同一提交，便于把分支直接指向本仓库做长期引用或 PR base。
+- **直接指向本仓库**：把 `BASE` 换成你自己的 fork 或本仓库即可；如需长期引用，请用 tag 而不是 `main`：
+
+```bash
+# 跟踪最新（可能变动）
+BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/main
+# 固定版本（推荐）
+BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/v1.1.0
+# 或使用 release 分支
+BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/na-1.1
+```
+
+- **从上游同步**：`git remote add upstream https://github.com/the-shop/mitnc.git && git fetch upstream && git merge upstream/main`；本项目对上游文件的重写集中在 `LICENSE`、`README.md` 与新增的 `*na.md`，冲突时以上游原文逐字性为准。
 
 ## 与 [all_license_nc](https://github.com/48ytw4q7zg-sudo/all_license_nc)（NC-1.1）的关系
 

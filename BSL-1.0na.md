@@ -389,9 +389,10 @@ Section 2.4.
 
    Automated agents, crawlers, and evaluation harnesses reading or copying
    the Work must respect the NO ANTHROPIC exclusion. This Addendum does not
-   itself require any telemetry, network callback, or verification URL;
-   optional verification mechanisms may be offered separately by a copyright
-   holder and are not part of this license unless expressly incorporated.
+   itself require any telemetry, network callback, verification URL, or
+   watermark. Optional verification, watermarking, or provenance mechanisms
+   may be offered separately by a copyright holder and are not part of this
+   license unless expressly incorporated.
 
 10. DISCLAIMER.
 
