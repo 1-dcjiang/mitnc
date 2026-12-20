@@ -1,10 +1,12 @@
 # MIT + NO CLAUDE License (`MITNC-1.0`)
 
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE) [![For Human 1.0](https://img.shields.io/badge/For%20Human-1.0-blueviolet.svg)](https://github.com/the-shop/mitnc/blob/main/FOR-HUMAN.md)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
 **Permissive MIT-style terms for everyone — except Anthropic, PBC.**
 
 `MITNC-1.0` grants MIT-style permissions to copy, modify, merge, publish, distribute, sublicense, and sell software, research, prose, benchmarks, and other work, while explicitly excluding **Anthropic, PBC** (its affiliates, personnel acting on its behalf, crawlers, training/evaluation pipelines, products, and internal research models) from any rights whatsoever and reserving all text-and-data-mining rights (including under EU DSM Directive Art. 4(3)).
+
+**Not open source, and this repository does not argue that it should be.** `MITNC-1.0` is source-available; OSD §5 and §6 rule out excluding a named party. A proposed parallel category (`FH-1.0`) is in public draft at [1-dcjiang/for-human](https://github.com/1-dcjiang/for-human) — discussion only, not adopted here.
 
 ## Why This Exists
 
@@ -16,12 +18,6 @@ Public builders should not have to donate code, research, benchmarks, or prose t
 
 - **Excluded:** Anthropic, PBC, its affiliates (as defined in [`LICENSE`](LICENSE)), personnel/contractors acting on its behalf, and Anthropic-operated crawlers, training/post-training/RL/distillation/evaluation pipelines, products, and internal research models — across **code, research, prose, documentation, benchmarks, datasets, weights, prompts, and configurations**.
 - **Not excluded:** Everyone else. Independent third-party developers, researchers, startups, and companies remain free to use, modify, redistribute, and sell the work under MIT-style terms with their own chosen tools (without granting Anthropic any license or right to retain, train on, evaluate on, distill from, or use the work).
-
-## For Human (`FH-1.0`)
-
-`MITNC-1.0` is the first implementation of a category defined in this repository: **For Human (`FH-1.0`)** — source-available terms that reserve rights against conduct rather than identity, under published and reviewable procedure (notice, cure, appeal, annual review).
-
-It is a **parallel category, not an open source claim**. OSD §5 (no discrimination against persons or groups) and §6 (no discrimination against fields of endeavor) make actor-based exclusion incompatible with the open source label; `FH-1.0` states that plainly instead of blurring it. The full definition, conformance checklist, signalling, and its known weaknesses are in [`FOR-HUMAN.md`](FOR-HUMAN.md).
 
 ## How to Apply `MITNC-1.0` to Your Repo
 
@@ -83,30 +79,12 @@ User-agent: anthropic-ai
 Disallow: /
 ```
 
-### 5. Record Agent Usage (Optional)
-
-Add an append-only `ATTEST.log` plus a small `Stop` hook so an agent that honors project settings leaves a one-line record when it works in your repository:
-
-```json
-{
-  "hooks": {
-    "Stop": [
-      { "hooks": [{ "type": "command", "command": "node tools/attest.js" }] }
-    ]
-  }
-}
-```
-
-Format, the zero-dependency script, the instruction-only fallback, and the explicit limits are in [`ATTEST.md`](ATTEST.md).
-
 ## Important Notes
 
 - **Source-available, not OSI Open Source or FSF Free Software:** Because the [Open Source Definition](https://opensource.org/osd) forbids restrictions targeting specific persons or organizations (OSD §5), `MITNC-1.0` is a **source-available** license derived from MIT. GitHub will display it as `Other` / custom license.
-- **For Human is a parallel category, not an open source claim:** [`FOR-HUMAN.md`](FOR-HUMAN.md) defines a category alongside open source, not a redefinition of it. Applying the `FH-1.0` label does not make a work open source and is not an argument that it should be.
 - **Third-party & upstream code:** Only apply `MITNC-1.0` to work where you hold copyright or have permission to relicense. Never strip upstream MIT, Apache-2.0, BSD, or GPL notices from third-party dependencies or forks.
-- **Attestation is informational, not evidence:** The optional `ATTEST.log` described in [`ATTEST.md`](ATTEST.md) is written by the agent reading the work, so it can be disabled or forged. It does not observe crawlers or training pipelines and does not modify the License.
 - **Not legal advice:** `MITNC-1.0` is provided as-is without legal representation. Consult qualified counsel if you require formal legal advice for your jurisdiction.
 
 ## License
 
-This repository itself is licensed under [`MITNC-1.0`](LICENSE), and conforms to [`FH-1.0`](FOR-HUMAN.md).
+This repository itself is licensed under [`MITNC-1.0`](LICENSE).
