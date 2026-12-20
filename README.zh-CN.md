@@ -1,4 +1,4 @@
-**语言 / Language：** [English](README.md) · **简体中文** · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [Bahasa Indonesia](README.id.md) · [اردو](README.ur.md)
+**语言 / Language：** [English](README.md) · [简体中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [Bahasa Indonesia](README.id.md) · [اردو](README.ur.md)
 
 # all_license_na
 
@@ -10,6 +10,8 @@
 [![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
 
 **项目版本：** 1.3.1 · **当前基础模板：** NA-1.3 · **历史可选变体：** NA-1.2 + CS-1.0 · **作者：** Qxw · [变更记录](CHANGELOG.md)
+
+**仓库：** https://github.com/48ytw4q7zg-sudo/all_license_na · **上游：** https://github.com/the-shop/mitnc
 
 > 本仓库提供许可证文本和采用文档，不是运行时工具或技术访问控制系统。NA 模板属于定制的 source-available 许可文本，不是 OSI 认可的标准开源许可证。采用前请阅读完整模板及[法律边界说明](LEGAL.md)。
 
@@ -108,7 +110,7 @@ all_license_na 将上游 [the-shop/mitnc](https://github.com/the-shop/mitnc) 的
 - 提交 PR 前运行验证脚本。
 - main 是维护中的基准分支，直接修改需要经过作者审核。
 
-本仓库自身采用标准 **GPL-3.0-only**。自定义 GPL-3.0NA 模板是供其他作品单独选择的授权选项，不会作为额外条件叠加到仓库同一副本上。详情见 [LEGAL.md](LEGAL.md)。
+本仓库自身采用标准 **GPL-3.0-only**，而自定义 GPL-3.0NA 是供其他作品单独选择的 LicenseRef 授权。二者是**两个独立授权轨道**，不会作为累计条件叠加到仓库同一副本上。详情见 [LEGAL.md](LEGAL.md)。
 
 ---
 
