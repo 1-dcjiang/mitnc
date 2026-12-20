@@ -24,7 +24,7 @@ The expanded review of upstream discussions, PRs #59/#58, forks and adjacent pro
 - **Upstream project**: [the-shop/mitnc](https://github.com/the-shop/mitnc), MIT + NO CLAUDE License (`MITNC-1.0`, `SPDX-License-Identifier: LicenseRef-MITNC-1.0`, Copyright (c) 2026 The Shop). The core idea, the naming tradition and the first exclusion mechanism come from upstream; NA-1.3 is the current derivative work built on `MITNC-1.0` and its community feedback; the earlier NA-1.2 text survives only in the legacy CS-1.0 variant.
 - **Original license texts**: reproduced verbatim from the [SPDX License List](https://spdx.org/licenses/) via [spdx/license-list-data](https://github.com/spdx/license-list-data), with no edits.
 - **Original license stewards**: Apache Software Foundation (Apache-2.0), Free Software Foundation (GPL / AGPL / LGPL), Mozilla Foundation (MPL-2.0), Eclipse Foundation (EPL-2.0), Boost (BSL-1.0), Creative Commons (CC0-1.0), the Unlicense authors, plus SPDX and OSI communities. Copyright in the original texts remains with their respective authors.
-- **Upstream community**: thanks to everyone in the upstream [issues](https://github.com/the-shop/mitnc/issues) and [pull requests](https://github.com/the-shop/mitnc/pulls). `#1`, `#2`, `#3`, `#8`, `#11`, `#12`, `#13`, `#14`, `#15`, `#16`, `#22`, `#30`, `#32` and PRs `#4`, `#5`, `#7`, `#9`, `#23`, `#26`, `#29`, `#31` shaped NA-1.2.
+- **Upstream community**: thanks to everyone in the upstream [issues](https://github.com/the-shop/mitnc/issues) and [pull requests](https://github.com/the-shop/mitnc/pulls). `#1`, `#2`, `#3`, `#8`, `#11`, `#12`, `#13`, `#14`, `#15`, `#16`, `#22`, `#30`, `#32` and PRs `#4`, `#5`, `#7`, `#9`, `#23`, `#26`, `#29`, `#31` shaped the NA license family and the current NA-1.3 text.
 - **Forks and branches**:
   - [welcome-to-the-sunny-side/mitnc](https://github.com/welcome-to-the-sunny-side/mitnc) (`only-claude`)
   - [try-works/mitnc](https://github.com/try-works/mitnc) (`add-optional-tracking`)
@@ -116,7 +116,7 @@ See [UPSTREAM.en.md](UPSTREAM.en.md) for the selected fork comparison and issue/
    - MIT / BSD-2-Clause / BSD-3-Clause: replace `<year>`, `<owner>` or `<copyright holders>`.
    - Apache-2.0: replace `[yyyy]` and `[name of copyright owner]` in the APPENDIX.
    - Others (GPL / AGPL / LGPL / EPL / MPL / BSL / CC0 / Unlicense): the text has no placeholder; add `Copyright (c) <year> <copyright holder>` at the top or in source headers.
-3. **Keep the full original text, the full NA-1.2 addendum, the SPDX identifier and the provenance.** Do not delete or rewrite them.
+3. **Keep the full original text, the full NA-1.3 addendum, the SPDX identifier and the provenance.** Do not delete or rewrite them.
 4. Declare the custom identifier in package metadata and the README (see below). Optionally add a badge.
 
 ### One-line install for each license
@@ -272,7 +272,7 @@ X-Robots-Tag: noai, noimageai
 
 ### Optional: access verification record (self-hosted, not a license condition)
 
-Inspired by [try-works/mitnc](https://github.com/try-works/mitnc) `add-optional-tracking`, NA-1.2 embeds no third-party verification URL, pixel or telemetry by default. A copyright holder may self-host a verification endpoint to spot suspicious access; **the notice is optional and non-binding, is not a license condition, and does not change NA-1.2**. Replace `OWNER/REPO` and log requests on your own server:
+Inspired by [try-works/mitnc](https://github.com/try-works/mitnc) `add-optional-tracking`, NA-1.3 embeds no third-party verification URL, pixel or telemetry by default. A copyright holder may self-host a verification endpoint to spot suspicious access; **the notice is optional and non-binding, is not a license condition, and does not change NA-1.3**. Replace `OWNER/REPO` and log requests on your own server:
 
 ```text
 # May live in README / NOTICE (not the license body):
@@ -321,7 +321,7 @@ This notice describes the license restriction. It does not require adopters to c
 - **Upstream fork**: this repository is a fork of [the-shop/mitnc](https://github.com/the-shop/mitnc) (`parent` and `source` are both `the-shop/mitnc`) and is listed in the [upstream forks](https://github.com/the-shop/mitnc/forks).
 - **Upstream PRs**: [PR #31](https://github.com/the-shop/mitnc/pull/31) proposed the first NA-1.2 to upstream `main` (head `48ytw4q7zg-sudo:main`, 17 files, +7434/−127) and is closed / not merged; [PR #34](https://github.com/the-shop/mitnc/pull/34) is the revised proposal from this repository's `na-1.1` branch (open) and includes the issue #30/#32 and PR #29 handling.
 - **Branches in this repository**:
-  - `main`: latest NA-1.2 content; install commands are pinned to tag `v1.3.0`.
+  - `main`: latest NA-1.3 content; installation examples use the current main branch. Pin an exact commit SHA for reproducible use; v1.3.0 is a historical release tag.
   - `na-1.1`: release branch pointing at the same commit as `v1.3.0`, useful as a long-lived reference or PR base.
 - **Pointing at this repository**: replace `BASE` with your own fork or this repository; pin a tag for long-lived references:
 

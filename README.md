@@ -273,7 +273,7 @@ X-Robots-Tag: noai, noimageai
 
 ### 可选：访问验证记录（自托管，非许可证条件）
 
-受 [try-works/mitnc](https://github.com/try-works/mitnc) `add-optional-tracking` 分支启发，NA-1.3 不默认嵌入任何第三方验证 URL、像素或遥测，但版权人可以自建验证记录端点，用于发现可疑访问；**该通知是可选的、非绑定的，不是许可证条件，也不改变 NA-1.2 条款**。如要使用，请把 `OWNER/REPO` 换成你的仓库，并在自己的服务器上记录请求：
+受 [try-works/mitnc](https://github.com/try-works/mitnc) `add-optional-tracking` 分支启发，NA-1.3 不默认嵌入任何第三方验证 URL、像素或遥测，但版权人可以自建验证记录端点，用于发现可疑访问；**该通知是可选的、非绑定的，不是许可证条件，也不改变 NA-1.3 条款**。如要使用，请把 `OWNER/REPO` 换成你的仓库，并在自己的服务器上记录请求：
 
 ```text
 # 可放在 README / NOTICE（非许可证正文）：
