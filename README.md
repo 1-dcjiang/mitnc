@@ -81,7 +81,7 @@ Disallow: /
 
 ## Important Notes
 
-- **Source-available, not OSI Open Source or FSF Free Software:** OSD §5 forbids a license from discriminating against any person or group, and this license excludes a named party, so it cannot satisfy that criterion. It is therefore a **source-available** license derived from MIT. GitHub will display it as `Other` / custom license.
+- **Source-available, not OSI Open Source or FSF Free Software:** Because the [Open Source Definition](https://opensource.org/osd) forbids restrictions targeting specific persons or organizations (OSD §5), `MITNC-1.0` is a **source-available** license derived from MIT. GitHub will display it as `Other` / custom license.
 - **Third-party & upstream code:** Only apply `MITNC-1.0` to work where you hold copyright or have permission to relicense. Never strip upstream MIT, Apache-2.0, BSD, or GPL notices from third-party dependencies or forks.
 - **Not legal advice:** `MITNC-1.0` is provided as-is without legal representation. Consult qualified counsel if you require formal legal advice for your jurisdiction.
 
