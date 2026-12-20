@@ -12,7 +12,7 @@
 - [Issue #13](https://github.com/the-shop/mitnc/issues/13)：商业许可、间接控制、互惠、过渡、国际 IP 和安装卫生。吸收结构化定义、定向活动和 flow-down，不宜把所有投资者/伙伴一概排除。
 - [Issue #50](https://github.com/the-shop/mitnc/issues/50)：真正权利人仍可依法处分其拥有的权利；要求独立书面授权比依赖用户自我声明更可靠。
 - [Issue #52](https://github.com/the-shop/mitnc/issues/52)：任何持股即排除可能波及指数基金、员工股权和间接持有人；阈值与实际控制标准更易审查，但 1% 规则仍有核验和比例性风险。
-- [Issue #32](https://github.com/the-shop/mitnc/issues/32)：若项目事实上并非 LLM 研究，不应要求作者作出“This project involves LLM research”这一不真实声明。提示文字不是访问控制；未来版本宜使用准确描述许可政策的 notice。
+- [Issue #32](https://github.com/the-shop/mitnc/issues/32)：当前 13 个 NA-1.3 基础模板使用真实的 LLM PROCESSING NOTICE，不要求作者声称项目从事 LLM 研究；旧版 NA-1.2 + CS-1.0 变体仍保留旧研究声明，若该事实不真实就不应采用。提示文字不是访问控制。
 - [Issue #30](https://github.com/the-shop/mitnc/issues/30)：水印、结构指纹和 hooks 可辅助溯源，但不能保证阻止读取、抓取或训练。
 - [Issue #53](https://github.com/the-shop/mitnc/issues/53)：许可证不能技术上阻止下载或训练，应保留版权链、版本、日志、通知和证据，不承诺自动执法。
 
@@ -22,7 +22,7 @@
 
 可吸收的结构：将 Excluded Party（法律主体）与 Excluded System（模型/服务/爬虫/代理）分开；定义 Covered Derivative，避免把仅访问、引用或独立创作都夸大为衍生作品；明确每跳传递、下游权利、专利/数据库权、RMI、TDM、终止与补救；区分 Anthropic 定向资助与普通合作；安装器采用临时文件、失败清理、默认不覆盖、显式 FORCE 备份。
 
-不直接复制：PR #59 仍是未合并提案，其狭窄附带处理许可与 NA-1.2 的无独立用户豁免政策不同。结构性改进与政策选择必须分开审查。
+不直接复制：PR #59 仍是未合并提案；其狭窄附带处理许可与当前 NA-1.3 的作品范围限制不同：NA-1.3 不允许独立用户把本作品交给 Claude 处理，但不会因无关 Claude 使用永久排除个人。结构性改进与政策选择必须分开审查。
 
 ### [PR #58：MITNC-1.0-STRICT](https://github.com/the-shop/mitnc/pull/58)（未合并）
 
@@ -50,9 +50,9 @@
 
 ## 本项目优势与差距
 
-**优势：** 覆盖 13 个许可证家族；区分原始许可证正文与 NA 附加条款并保留 provenance；NA-1.2 的实体/控制链和 Claude 使用排除更严格；CS-1.0 独立命名并选择加入；有中英文主文档、验证脚本、贡献规范和上游问题映射；根目录 GPL-3.0-only 与可选 GPL-3.0NA 模板分轨，避免把自定义 LicenseRef 冒充标准 GPL。
+**优势：** 覆盖 13 个许可证家族；区分原始许可证正文与 NA 附加条款并保留 provenance；NA-1.3 的实体/控制链、受益所有权和作品范围 Claude 处理排除更清晰；CS-1.0 独立命名并选择加入；有中英文主文档、验证脚本、贡献规范和上游问题映射；根目录 GPL-3.0-only 与可选 GPL-3.0NA 模板分轨，避免把自定义 LicenseRef 冒充标准 GPL。
 
-**差距：** 旧版 NA-1.2 对任何曾使用 Claude 的独立用户作身份排除，范围极宽；当前 NA-1.3 已把排除限定为明知地处理本作品，仍需审查受益所有权、定向活动和跨法域可执行性。“This project involves LLM research”对部分采用者可能不真实，未来修订应改为准确描述许可政策的通知。GPL-3.0NA 不应描述为与标准 GPL 无冲突的累计许可。许可证不能技术上阻止抓取或训练；法律条款、仓库权限、部署访问控制和证据保存应分层设计。
+**差距：** 旧版 NA-1.2 对任何曾使用 Claude 的独立用户作身份排除，范围极宽；当前 NA-1.3 已把排除限定为明知地处理本作品，仍需审查受益所有权、定向活动和跨法域可执行性。旧版 CS-1.0 的“This project involves LLM research”对部分采用者可能不真实；当前 13 个 NA-1.3 基础模板已改用准确的 LLM PROCESSING NOTICE。GPL-3.0NA 不应描述为与标准 GPL 无冲突的累计许可。许可证不能技术上阻止抓取或训练；法律条款、仓库权限、部署访问控制和证据保存应分层设计。
 
 ## 当前版本和授权状态
 

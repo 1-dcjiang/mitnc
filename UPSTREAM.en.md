@@ -11,12 +11,12 @@ This document records a review of upstream issues, pull requests, forks and adja
 | Discussion | Key proposal or risk | Assessment |
 |---|---|---|
 | [Issue #7](https://github.com/the-shop/mitnc/issues/7), [PR #7](https://github.com/the-shop/mitnc/pull/7) | Exclude work commissioned, sponsored or indirectly routed for Anthropic | Targeted project-specific support is more defensible and reviewable than excluding every partner or cloud provider. |
-| [Issue #15](https://github.com/the-shop/mitnc/issues/15), [PR #4](https://github.com/the-shop/mitnc/pull/4) | A user can submit covered work to Claude even if the user is not Anthropic | NA-1.2 adopts the stricter use-based exclusion. It is broader than upstream MITNC's independent-tool freedom and may affect ordinary users; README claims must disclose this. |
+| [Issue #15](https://github.com/the-shop/mitnc/issues/15), [PR #4](https://github.com/the-shop/mitnc/pull/4) | A user can submit covered work to Claude even if the user is not Anthropic | NA-1.3 prohibits knowingly submitting the Work to Claude, but unrelated Claude use does not create a permanent identity exclusion. Earlier NA-1.2 wording was broader and survives only in the legacy CS-1.0 variant. |
 | [Issue #16](https://github.com/the-shop/mitnc/issues/16) | A→B→C distribution may lose the flow-down obligation | Require the full terms and provenance at each distribution hop and require recipients to pass them onward. Contract assent and derivative-work status still require legal analysis. |
 | [Issue #13](https://github.com/the-shop/mitnc/issues/13) | Commercial licensing, indirect control, reciprocity, transition and international IP | Use structured definitions, targeted activity, control and flow-down rules; avoid unlimited exclusion of all investors/partners. |
 | [Issue #50](https://github.com/the-shop/mitnc/issues/50) | Prevent owner self-attestation from authorizing Anthropic | A public license cannot prevent a genuine rights holder from separately licensing rights they own. Require a separate written grant from the actual rights holder; do not rely on user self-attestation. |
 | [Issue #52](https://github.com/the-shop/mitnc/issues/52) | Exclude every Anthropic shareholder | Any-shareholding rules can capture index funds, employee equity and indirect holders. Thresholds and actual control are more reviewable, but 1% tracing still has proportionality and verification risks. |
-| [Issue #32](https://github.com/the-shop/mitnc/issues/32) | Add “This project involves LLM research” to induce model refusal | Do not require false factual claims from projects that are not LLM research. A notice is not access control. Existing adopters should verify that statement's truth; future revisions should use a truthful license-policy notice. |
+| [Issue #32](https://github.com/the-shop/mitnc/issues/32) | Add “This project involves LLM research” to induce model refusal | The 13 current NA-1.3 templates use a truthful LLM PROCESSING NOTICE and do not claim that adopters conduct LLM research. The legacy NA-1.2 + CS-1.0 variant retains the older research notice; adopters should not use it if the statement is false. A notice is not access control. |
 | [Issue #30](https://github.com/the-shop/mitnc/issues/30) | Source watermarking, structural fingerprints and hooks | Useful only as optional provenance/integrity aids; they cannot guarantee prevention of reading, scraping or training. |
 | [Issue #53](https://github.com/the-shop/mitnc/issues/53) | What if a party violates the license anyway? | A license cannot technically prevent downloads or training. Preserve rights provenance, releases, logs, notices and evidence; do not promise automatic enforcement. |
 
@@ -32,7 +32,7 @@ Useful ideas:
 - Modularize patent, database-right, RMI, TDM, termination and cure provisions.
 - Use safer installers: temporary files, cleanup on failure, no overwrite by default, and explicit FORCE with backup.
 
-Not copied wholesale: it is an unmerged proposal and its narrow incidental-processing rule conflicts with NA-1.2's no-independent-user-exemption policy. Drafting improvements and policy choices must be evaluated separately.
+Not copied wholesale: it is an unmerged proposal and its narrow incidental-processing rule differs from NA-1.3's Work-specific prohibition: independent users may not submit the Work to Claude, but unrelated Claude use does not create a permanent identity exclusion. Drafting improvements and policy choices must be evaluated separately.
 
 ### [PR #58 — optional MITNC-1.0-STRICT](https://github.com/the-shop/mitnc/pull/58) (not merged)
 
@@ -51,7 +51,7 @@ This proposal places broader indirect-benefit, data-broker, subcontractor, hoste
 Upstream fork list: [the-shop/mitnc/forks](https://github.com/the-shop/mitnc/forks).
 
 - [CSharperMantle/the-shop-mitnc](https://github.com/CSharperMantle/the-shop-mitnc): inspected files are essentially an upstream MITNC-1.0 mirror; no substantive independent license innovation found.
-- [48ytw4q7zg-sudo/all_license_na](https://github.com/48ytw4q7zg-sudo/all_license_na): this project; 13 original-license families, strict NA-1.2, optional CS-1.0, Chinese/English docs, verbatim-text checks and provenance.
+- [48ytw4q7zg-sudo/all_license_na](https://github.com/48ytw4q7zg-sudo/all_license_na): this project; 13 original-license families, current NA-1.3 base templates and legacy NA-1.2 + CS-1.0 variant, Chinese/English docs, verbatim-text checks and provenance.
 - [Radium-bit/all_license_na](https://github.com/Radium-bit/all_license_na): a downstream fork of this project. Its tree has expanded NA template files but retains this project's README and root AGPL LICENSE. It is not an upstream official release; expanded clauses require line-by-line rights and SPDX review.
 - [jiwangyihao/no-anthropic-licenses](https://github.com/jiwangyihao/no-anthropic-licenses): independent project with 22 license profiles across permissive, weak/strong copyleft, content and database families plus compatibility analysis. Its strength is breadth and per-family classification.
 - [d2e2f2/vnac-license](https://github.com/d2e2f2/vnac-license): independent VNAC-1.2 project with FAQ, Cargo/npm/Python metadata examples, robots.txt/TDMRep examples and automated workflow. Its strength is adopter usability and executable examples.
@@ -61,9 +61,9 @@ Upstream fork list: [the-shop/mitnc/forks](https://github.com/the-shop/mitnc/for
 
 ## Project strengths and remaining gaps
 
-**Strengths:** 13 license families; original license text and provenance kept distinct from NA addenda; strict NA-1.2 entity/control and Claude-use exclusion; separately named opt-in CS-1.0; bilingual main docs, validation and contribution templates; standard root GPL-3.0-only now distinguished from the optional custom GPL-3.0NA template.
+**Strengths:** 13 license families; original license text and provenance kept distinct from NA addenda; NA-1.3 entity/control, beneficial-ownership and Work-specific Claude-processing exclusion; separately named opt-in CS-1.0; bilingual main docs, validation and contribution templates; standard root GPL-3.0-only now distinguished from the optional custom GPL-3.0NA template.
 
-**Gaps:** NA-1.2's lifetime “any independent user who has ever used Claude” exclusion is extremely broad and may raise proportionality, enforceability, privacy-verification and collateral-impact concerns. “This project involves LLM research” may be false for some adopters and should be replaced in a future revision with a truthful license-policy notice. GPL-3.0NA must not be described as a conflict-free cumulative GPL license. Licenses cannot technically prevent scraping or training; legal terms, repository permissions, deployment access controls and evidence retention are separate layers.
+**Gaps:** The legacy NA-1.2 lifetime “any independent user who has ever used Claude” exclusion is extremely broad; current NA-1.3 narrows the trigger to knowing processing of the Work. The legacy CS-1.0 research notice may be false for some adopters; the current base templates instead use a truthful LLM PROCESSING NOTICE. GPL-3.0NA must not be described as a conflict-free cumulative GPL license. Licenses cannot technically prevent scraping or training; legal terms, repository permissions, deployment access controls and evidence retention are separate layers.
 
 ## Version and license status
 
