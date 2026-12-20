@@ -21,7 +21,11 @@ The current 13 base templates use NA-1.3. The addendum defines, among other matt
 - a work-specific restriction on knowingly submitting the Work or Protected Material to Claude / Anthropic products;
 - notices, provenance and flow-down obligations.
 
-The Work-specific distinction matters: a person who knowingly submits the covered Work to a Claude / Anthropic product is restricted with respect to that Work. Unrelated use of Claude does not, by itself, create a permanent identity-based exclusion. There is no independent-user exception for processing the covered Work.
+The Work-specific distinction matters: a person who knowingly submits the covered Work to a Claude / Anthropic product is restricted with respect to that Work. Unrelated use of Claude does not, by itself, create a permanent identity-based exclusion. There is no independent-user exception for processing the covered Work. “Knowingly” includes actual knowledge or deliberate continuation after clear and specific notice; genuinely undisclosed third-party routing that the person neither knew nor reasonably could have known about, and did not direct or authorize, is treated separately in Section 2.5 of the license.
+
+The 1% threshold for beneficial ownership, equity or economic interests is distinct from the actual-control test. The license also defines governance rights and targeted activities. Ordinary partner, vendor or customer status alone does not automatically trigger exclusion. Merely hosting or publishing the Work in a public repository, package registry or website does not, by itself, amount to knowing pass-through or imply a license to an Excluded Party.
+
+The public license makes no grant to an Excluded Party, whether royalty-free or commercial. A repository owner, maintainer, uploader, contributor, employer or account holder is not automatically the Rights Holder for every item in the repository. A self-attestation, user request or payment does not itself authorize access or processing by an Excluded Party. Any separate permission must come from the actual Rights Holder or a representative with documented authority, under a specific written agreement that identifies the Work, rights and authorized party.
 
 This summary is not a substitute for the definitions, conditions, exceptions, remedies and severability language in the selected license file.
 
@@ -41,6 +45,8 @@ The availability of both files in this repository does not mean that every recip
 MITna-cs.md and NA-CS-1.0-addendum.md are legacy NA-1.2 + CS-1.0 materials. They are separate from the current 13 NA-1.3 base templates.
 
 Do not append NA-CS-1.0-addendum.md to a current NA-1.3 template. The legacy material retains an older LLM RESEARCH NOTICE. An adopter must verify that any factual statement in a notice is true before using the legacy text.
+
+CS-1.0 is a separately opted-in source-sharing obligation. It is triggered only when a licensee knowingly uses Claude or another Anthropic Product or Service to produce a result that incorporates or adapts protected parts of the Work. Before production use, internal deployment or distribution of that result, the licensee must publish the resulting Covered Change and its Preferred Form for Modification under the same CS-1.0 variant, with the required notices and attribution, free of charge and in a form that permits further modification. Temporary drafts may remain private while publication is prepared, but internal company use is not an exception. If the required material cannot lawfully be published, the licensee must not use Claude for that processing. The obligation does not extend to general advice, independently authored material, unrelated repository content or results that do not incorporate or adapt protected parts of the Work. Publication does not authorize Anthropic or override the underlying NA-1.2 exclusions. See the complete [MITna-cs.md](MITna-cs.md) and [NA-CS-1.0-addendum.md](NA-CS-1.0-addendum.md) texts.
 
 The current 13 NA-1.3 base templates use an LLM PROCESSING NOTICE:
 
