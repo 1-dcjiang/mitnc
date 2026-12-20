@@ -23,9 +23,10 @@ all_license_na adapts the NO CLAUDE / NO ANTHROPIC licensing idea introduced by 
 
 The 13 current templates cover:
 
-- **Permissive and public-domain-oriented licenses:** MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, BSL-1.0, CC0-1.0 and Unlicense.
+- **Permissive licenses:** MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause and BSL-1.0.
+- **Public-domain dedication / waiver instruments:** CC0-1.0 and Unlicense.
 - **Strong copyleft:** GPL-2.0, GPL-3.0 and AGPL-3.0.
-- **Weak / file-level copyleft:** LGPL-2.1, MPL-2.0 and EPL-2.0.
+- **Weak copyleft:** LGPL-2.1, MPL-2.0 and EPL-2.0 (with file-level copyleft mechanisms in MPL and EPL).
 
 ### The key NA-1.3 distinction: a restriction tied to the Work
 
