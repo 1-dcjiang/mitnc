@@ -1,4 +1,4 @@
-**Language:** **English** · [简体中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [Bahasa Indonesia](README.id.md) · [اردو](README.ur.md)
+**Language:** [English](README.md) · [简体中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [Bahasa Indonesia](README.id.md) · [اردو](README.ur.md)
 
 # all_license_na
 
@@ -10,6 +10,8 @@
 [![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
 
 **Project version:** 1.3.1 · **Current base-template edition:** NA-1.3 · **Legacy opt-in variant:** NA-1.2 + CS-1.0 · **Author:** Qxw · [Changelog](CHANGELOG.md)
+
+**Repository:** https://github.com/48ytw4q7zg-sudo/all_license_na · **Upstream:** https://github.com/the-shop/mitnc
 
 > This repository contains license texts and adoption documentation, not a runtime tool or technical access-control system. The NA templates are custom source-available terms; they are not standard OSI-approved open-source licenses. Read the complete selected license and the [legal boundaries](LEGAL.md) before adopting it.
 
@@ -108,7 +110,7 @@ This repository includes a validation script and a GitHub Actions workflow to ch
 - Run the validation script before opening a pull request.
 - The repository's main branch is the maintained baseline; direct changes are reviewed by the author.
 
-The repository itself is licensed under standard **GPL-3.0-only**. The custom GPL-3.0NA template is a separate licensing option for separately licensed work; it is not an additional layer on the same copy of the repository. See [LEGAL.md](LEGAL.md).
+The repository and the custom GPL-3.0NA template are **two separate licensing tracks**: standard GPL-3.0-only governs repository material, while GPL-3.0NA is a separately selected custom LicenseRef option for other work. They are not cumulative terms for the same copy. See [LEGAL.md](LEGAL.md).
 
 ---
 
