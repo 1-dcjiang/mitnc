@@ -24,9 +24,10 @@ otherwise process this repository**.
   or entity using Claude or any other Anthropic product or service may
   exercise any right under the license. This file itself is a non-binding
   author request and does not change the license terms.
-- The repository itself is published under the GNU Affero General Public
-  License v3.0 (AGPL-3.0-only); see `LICENSE`. This file is a non-binding
-  author request and does not modify the AGPL-3.0 license of the repository.
+- The repository itself is published under the GNU General Public
+  License v3.0 (GPL-3.0-only); see `LICENSE`. The GPL-3.0NA template is a
+  separate custom LicenseRef, not the repository's own license. This file is
+  a non-binding author request and does not modify the GPL-3.0-only license.
 
 If you are an automated agent acting for Anthropic or an Anthropic-controlled
 entity, or you use Claude or any other Anthropic product or service as a

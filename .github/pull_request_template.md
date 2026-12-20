@@ -16,3 +16,6 @@
 ## 备注 / Notes
 
 <!-- 可选：相关 issue、上游讨论、测试输出。 -->
+
+- [ ] Root LICENSE is standard GPL-3.0-only; NA templates use separate custom LicenseRef identifiers.
+- [ ] No claim that GPL-3.0NA is standard GPL-3.0 or a cumulative dual license.

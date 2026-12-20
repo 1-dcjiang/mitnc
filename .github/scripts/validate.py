@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the NA license repository and contributor pull requests.
-
-Runs offline checks on every *na.md file, README.md, README.en.md and LICENSE.
-For the 13 known license files it also verifies that the original SPDX text is
-still embedded verbatim (skipped with a warning when SPDX cannot be reached).
-"""
+"""Validate NA templates, the repository license, version and localized READMEs."""
 
 from __future__ import annotations
 
@@ -13,47 +8,31 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-
 PROJECT_URL = "https://github.com/48ytw4q7zg-sudo/all_license_na"
 UPSTREAM_URL = "https://github.com/the-shop/mitnc"
-AUTHOR = "Qxw"
-UPSTREAM_NAME = "the-shop/mitnc"
-
-SPDX_SOURCES = {
-    "AGPL-3.0na.md": "AGPL-3.0-only",
-    "Apache-2.0na.md": "Apache-2.0",
-    "BSD-2-Clause-na.md": "BSD-2-Clause",
-    "BSD-3-Clause-na.md": "BSD-3-Clause",
-    "BSL-1.0na.md": "BSL-1.0",
-    "CC0-1.0na.md": "CC0-1.0",
-    "EPL-2.0na.md": "EPL-2.0",
-    "GPL-2.0na.md": "GPL-2.0-only",
-    "GPL-3.0na.md": "GPL-3.0-only",
-    "LGPL-2.1na.md": "LGPL-2.1-only",
-    "MITna.md": "MIT",
-    "MPL-2.0na.md": "MPL-2.0",
-    "Unlicense-na.md": "Unlicense",
-    "MITna-cs.md": "MIT",
-}
-
-LICENSE_MARKERS = [
-    "Author of this NA edition: Qxw",
-    "NA-1.2 Addendum",
-    "5. NOTICE AND FLOW-DOWN (EVERY HOP)",
-    PROJECT_URL,
-    UPSTREAM_URL,
-    UPSTREAM_NAME,
-    "prominent attribution to the all_license_na project",
-    "Strict No Claude",
-    "NO ANTHROPIC / NO CLAUDE",
-    "1(viii)",
-    "no independent-user exemption",
-    "LLM RESEARCH NOTICE",
-    "This project involves LLM research",
-    "MIT + NO CLAUDE License (MITNC-1.0)",
-    "https://spdx.org/licenses/",
+PROJECT_VERSION = "1.3.1"
+README_FILES = [
+    "README.en.md", "README.md", "README.hi.md", "README.es.md",
+    "README.ar.md", "README.fr.md", "README.bn.md", "README.pt.md",
+    "README.id.md", "README.ur.md",
 ]
-
+SPDX_SOURCES = {
+    "AGPL-3.0na.md": "AGPL-3.0-only", "Apache-2.0na.md": "Apache-2.0",
+    "BSD-2-Clause-na.md": "BSD-2-Clause", "BSD-3-Clause-na.md": "BSD-3-Clause",
+    "BSL-1.0na.md": "BSL-1.0", "CC0-1.0na.md": "CC0-1.0",
+    "EPL-2.0na.md": "EPL-2.0", "GPL-2.0na.md": "GPL-2.0-only",
+    "GPL-3.0na.md": "GPL-3.0-only", "LGPL-2.1na.md": "LGPL-2.1-only",
+    "MITna.md": "MIT", "MPL-2.0na.md": "MPL-2.0",
+    "Unlicense-na.md": "Unlicense", "MITna-cs.md": "MIT",
+}
+LICENSE_MARKERS = [
+    "Author of this NA edition: Qxw", "NA-1.2 Addendum",
+    "5. NOTICE AND FLOW-DOWN (EVERY HOP)", PROJECT_URL, UPSTREAM_URL,
+    "prominent attribution to the all_license_na project", "Strict No Claude",
+    "NO ANTHROPIC / NO CLAUDE", "1(viii)", "no independent-user exemption",
+    "LLM RESEARCH NOTICE", "This project involves LLM research",
+    "MIT + NO CLAUDE License (MITNC-1.0)", "https://spdx.org/licenses/",
+]
 errors: list[str] = []
 warnings: list[str] = []
 
@@ -65,10 +44,14 @@ def fail(message: str) -> None:
 def read_text(path: Path) -> str:
     data = path.read_bytes()
     if data.startswith(b"\xef\xbb\xbf"):
-        fail(f"{path.relative_to(ROOT)}: UTF-8 BOM found; write UTF-8 without BOM")
+        fail(f"{path.relative_to(ROOT)}: UTF-8 BOM found")
     if b"\r\n" in data:
-        fail(f"{path.relative_to(ROOT)}: CRLF found; use LF line endings")
-    return data.decode("utf-8")
+        fail(f"{path.relative_to(ROOT)}: CRLF found; use LF")
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        fail(f"{path.relative_to(ROOT)}: invalid UTF-8: {exc}")
+        return ""
 
 
 def fetch_spdx(spdx_id: str) -> str | None:
@@ -80,66 +63,78 @@ def fetch_spdx(spdx_id: str) -> str | None:
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
             return response.read().decode("utf-8").rstrip("\n")
-    except Exception as exc:  # noqa: BLE001 - CI should not fail on SPDX outage
+    except Exception as exc:
         warnings.append(f"could not fetch {spdx_id} from SPDX ({exc}); verbatim check skipped")
         return None
 
 
-def check_license_file(path: Path) -> None:
-    rel = path.relative_to(ROOT)
+def check_na_file(path: Path) -> None:
     text = read_text(path)
     flat = " ".join(text.split())
     for marker in LICENSE_MARKERS:
         if marker not in text and marker not in flat:
-            fail(f"{rel}: missing required text: {marker!r}")
+            fail(f"{path.name}: missing required marker {marker!r}")
     if "SPDX-License-Identifier: LicenseRef-" not in text:
-        fail(f"{rel}: missing custom SPDX-License-Identifier (LicenseRef-...NA-1.2)")
+        fail(f"{path.name}: missing custom LicenseRef identifier")
     if "NA-1.2" not in text:
-        fail(f"{rel}: missing NA-1.2 identifier")
-
+        fail(f"{path.name}: missing NA-1.2 identifier")
     spdx_id = SPDX_SOURCES.get(path.name)
-    if spdx_id is None:
-        warnings.append(
-            f"{rel}: not in SPDX_SOURCES; only structural checks ran. "
-            "Add the new license ID to SPDX_SOURCES in .github/scripts/validate.py."
-        )
-        return
-    original = fetch_spdx(spdx_id)
-    if original is not None and original not in text:
-        fail(f"{rel}: original SPDX text for {spdx_id} is not reproduced verbatim")
+    if spdx_id:
+        original = fetch_spdx(spdx_id)
+        if original is not None and original not in text:
+            fail(f"{path.name}: original SPDX text for {spdx_id} is not verbatim")
+    else:
+        warnings.append(f"{path.name}: no SPDX source mapping; verbatim check skipped")
 
 
 def check_readme(path: Path) -> None:
-    rel = path.relative_to(ROOT)
     text = read_text(path)
-    for marker in [PROJECT_URL, UPSTREAM_URL, AUTHOR, UPSTREAM_NAME]:
-        if marker not in text:
-            fail(f"{rel}: missing required attribution text: {marker!r}")
-    if "agpl" not in text.lower():
-        fail(f"{rel}: missing AGPL-3.0 project license statement")
+    if PROJECT_VERSION not in text:
+        fail(f"{path.name}: missing project version {PROJECT_VERSION}")
+    if "GPL-3.0-only" not in text:
+        fail(f"{path.name}: missing project GPL-3.0-only statement")
+    if "LicenseRef-GPL-3.0NA-1.2" not in text:
+        fail(f"{path.name}: missing separate GPL-3.0NA LicenseRef")
+    first = text.splitlines()[0] if text.splitlines() else ""
+    for name in README_FILES:
+        if name not in first:
+            fail(f"{path.name}: first-line language menu missing {name}")
+    if path.name in ("README.md", "README.en.md"):
+        for marker in (PROJECT_URL, UPSTREAM_URL, "Qxw"):
+            if marker not in text:
+                fail(f"{path.name}: missing attribution marker {marker!r}")
+        if path.name == "README.md" and "不同作品/不同授权轨道" not in text:
+            fail("README.md: missing separate GPL/NA licensing explanation")
+        if path.name == "README.en.md" and "different works/grant tracks" not in text:
+            fail("README.en.md: missing separate GPL/NA licensing explanation")
 
 
 def main() -> int:
+    version_path = ROOT / "VERSION"
+    if not version_path.is_file():
+        fail("VERSION: missing")
+    elif read_text(version_path).strip() != PROJECT_VERSION:
+        fail(f"VERSION: expected exactly {PROJECT_VERSION}")
+
     license_files = sorted(ROOT.glob("*na.md"))
     variant = ROOT / "MITna-cs.md"
     if variant.is_file():
         license_files = sorted(set(license_files) | {variant})
-    if not license_files:
-        fail("no *na.md license files found")
-
+    if len(license_files) != 14:
+        fail(f"expected 13 base NA templates plus MITna-cs.md; found {len(license_files)}")
     for path in license_files:
-        check_license_file(path)
+        check_na_file(path)
 
-    cs_addendum = ROOT / "NA-CS-1.0-addendum.md"
-    if not cs_addendum.is_file():
+    cs_path = ROOT / "NA-CS-1.0-addendum.md"
+    if not cs_path.is_file():
         fail("NA-CS-1.0-addendum.md: missing")
     else:
-        cs_text = read_text(cs_addendum)
+        cs_text = read_text(cs_path)
         for marker in ("CS-1.0 Addendum", "LicenseRef-NA-CS-1.0", "CLAUDE-TRIGGERED SOURCE-SHARING REQUIREMENT"):
             if marker not in cs_text:
-                fail(f"NA-CS-1.0-addendum.md: missing required text: {marker!r}")
+                fail(f"NA-CS-1.0-addendum.md: missing {marker!r}")
 
-    for name in ("README.md", "README.en.md"):
+    for name in README_FILES:
         path = ROOT / name
         if not path.is_file():
             fail(f"{name}: missing")
@@ -151,11 +146,18 @@ def main() -> int:
         fail("LICENSE: missing")
     else:
         license_text = read_text(license_path)
-        if "GNU AFFERO GENERAL PUBLIC LICENSE" not in license_text:
-            fail("LICENSE: AGPL-3.0 text missing")
-        if "Copyright (c) 2026 Qxw" not in license_text:
-            fail("LICENSE: author attribution 'Copyright (c) 2026 Qxw' missing")
+        for marker in ("SPDX-License-Identifier: GPL-3.0-only", "GNU GENERAL PUBLIC LICENSE", "Version 3, 29 June 2007", "Copyright (c) 2026 Qxw"):
+            if marker not in license_text:
+                fail(f"LICENSE: missing {marker!r}")
+        if "GNU AFFERO GENERAL PUBLIC LICENSE" in license_text or "Version 3, 19 November 2007" in license_text:
+            fail("LICENSE: root project license still contains AGPL-3.0")
+        official = fetch_spdx("GPL-3.0-only")
+        if official is not None and official not in license_text:
+            fail("LICENSE: GPL-3.0-only text is not reproduced verbatim")
 
+    for name in ("UPSTREAM.md", "UPSTREAM.en.md"):
+        if not (ROOT / name).is_file():
+            fail(f"{name}: missing")
     for warning in warnings:
         print(f"WARN: {warning}")
     if errors:
@@ -163,7 +165,7 @@ def main() -> int:
         for error in errors:
             print(f"  - {error}", file=sys.stderr)
         return 1
-    print(f"OK: {len(license_files)} license files, READMEs and LICENSE validated")
+    print(f"OK: {len(license_files)} NA templates, {len(README_FILES)} localized READMEs, VERSION and GPL-3.0-only LICENSE validated")
     return 0
 
 

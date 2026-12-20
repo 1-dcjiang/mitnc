@@ -1,15 +1,19 @@
+**🌐 Language / 语言:** [English](README.en.md) · [简体中文](README.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [Bahasa Indonesia](README.id.md) · [اردو](README.ur.md)
+
+> 语言顺序依据 Ethnologue 200（2026 版）总使用人数（母语者 + 第二语言使用者）：英语、普通话、印地语、西班牙语、标准阿拉伯语、法语、孟加拉语、葡萄牙语、印度尼西亚语、乌尔都语。来源：[Ethnologue 200](https://www.ethnologue.com/insights/ethnologue200/)。
+
 # all_license_na
 
 > 面向希望为软件、研究代码或其他作品设置 **NO ANTHROPIC（NA）使用限制** 的作者：本仓库提供一组可直接采用的定制许可证文本。它们以常见开源许可证的原文为基础，附加 NA-1.2 条款，用于明确限制 Anthropic 相关实体及符合条款定义的 Claude / Anthropic 产品使用者取得或行使许可权利。
 
 **简体中文** · [English](README.en.md)
 
-[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
+[![License: GPL-3.0-only](https://img.shields.io/badge/License-GPL--3.0--only-blue.svg)](LICENSE)
 [![License: MITNA-1.2](https://img.shields.io/badge/License-MITNA--1.2-red.svg)](MITna.md)
 [![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
-[![Version](https://img.shields.io/badge/version-1.3.0-informational.svg)](https://github.com/48ytw4q7zg-sudo/all_license_na/releases/tag/v1.3.0)
+[![Version](https://img.shields.io/badge/version-1.3.1-informational.svg)](VERSION)
 
-**作者：Qxw** · **版本：1.3（NA-1.2 + LLM 研究声明 + CS-1.0 变体，tag `v1.3.0`）**
+**作者：Qxw** · **项目版本：1.3.1** · **NA 模板：NA-1.2** · **可选变体：CS-1.0** · [变更记录](CHANGELOG.md)
 
 ---
 
@@ -43,6 +47,15 @@
 本项目并不意味着在所有场景下都优于上游。若你只需要**一份简单的 MIT 风格许可**，希望允许独立开发者使用 Claude 等工具，同时只排除 Anthropic 相关主体，那么请直接使用上游 [MITNC](https://github.com/the-shop/mitnc)。若你需要更严格的排除规则、多种基础许可证或可选的源码共享变体，再选择本项目。
 
 > **重要边界：** 本项目的 NA 附加条款会改变基础许可证的适用范围。采用后形成的是定制的 source-available 许可证，不应将其直接标注为原始 MIT、GPL、AGPL 等标准许可证，也不代表 OSI 认可。更严格不等于法律上必然可执行；请阅读完整文本，并在重要项目中进行专业法律审查。本仓库自身的根目录 `LICENSE` 与下方各个 `*na.md` 模板的许可用途不同，请勿混为一谈。
+
+## 本仓库的 GPL-3.0 与 GPL-3.0NA：两个独立授权选项
+
+- **仓库本身**：根目录 LICENSE 是未经修改的 GNU GPL v3.0，SPDX 标识为 GPL-3.0-only。
+- **NA 模板**：GPL-3.0na.md 保留 GPLv3 原文并附加 NA-1.2 条款，使用自定义标识 LicenseRef-GPL-3.0NA-1.2。它是独立的 source-available 定制许可证，不是标准 GPL-3.0。
+- **两者同时提供，但不叠加到同一作品**：本项目同时提供 GPL-3.0-only 和 GPL-3.0NA 两种选项；前者适用于本仓库由 Qxw 拥有权利的项目内容，后者供权利人另行选择并授权其自己拥有或有权许可的其他作品。它们是不同作品/不同授权轨道，不是同一副本必须同时遵守的累计条款。
+- **兼容性边界**：GPLv3 第 7 条和第 10 条对附加条件与进一步限制有明确边界。NA 排除条款可能与标准 GPL 的许可范围冲突，因此 GPL-3.0NA 必须使用 LicenseRef 标识，不能称为“与 GPL-3.0 完全兼容、只是针对特定对象更严格”的标准 GPL 变体。
+
+> 项目版本固定为 1.3.1（三段点号格式）；NA 模板仍为 NA-1.2，CS 变体仍为 CS-1.0。本次只替换根目录 AGPL-3.0 项目许可证为标准 GPL-3.0，不升级 NA 或 CS 模板版本。
 
 ---
 
@@ -107,10 +120,10 @@
 
 ### 每个许可证的一键安装命令
 
-安装命令固定到 release tag **`v1.3.0`**，避免 `main` 后续变动导致文本漂移；把 `BASE` 换成你的 fork 即可（若想跟踪最新版本，把 `v1.3.0` 改成 `main`）。
+安装命令使用当前 `main` 分支；如需可复现归档，请把 `main` 替换为你审阅过的完整 commit SHA。
 
 ```bash
-BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/v1.3.0
+BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/main
 
 # Apache License 2.0
 curl -fsSL "$BASE/Apache-2.0na.md" -o LICENSE.md
@@ -155,7 +168,7 @@ tmp=$(mktemp) && curl -fsSL "$BASE/MITna.md" -o "$tmp" && mv "$tmp" LICENSE.md
 PowerShell：
 
 ```powershell
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/v1.3.0/MITna.md" -OutFile LICENSE.md
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/main/MITna.md" -OutFile LICENSE.md
 ```
 
 ### 替换版权占位符（UTF-8 安全写法）
@@ -270,18 +283,20 @@ Optional verification record (non-binding): https://your-domain.example/verify?r
 
 ## 上游 issue / PR 修订对照
 
-以下记录用户要求的全部上游 issues（`#1`、`#2`、`#3`、`#8`、`#11`、`#12`、`#13`、`#14`、`#15`、`#16`、`#22`、`#30`、`#32`）与全部 PRs（`#4`、`#5`、`#7`、`#9`、`#23`、`#26`、`#29`、`#31`）的处理方式；另附上游后续相关 issue。**NA-1.2 的核心更新是：按用户要求改用最严格方案，新增严格 use-based 排除（独立开发者/独立用户使用 Claude 也排除），不再保留"公司而非产品"或"独立用户豁免"。**
+本次进一步审查上游讨论、PR #59 / #58 以及 fork 和相邻项目的创新点，另见 [UPSTREAM.md](UPSTREAM.md)。
+
+以下记录已审阅的上游 issues（`#1`、`#2`、`#3`、`#8`、`#11`、`#12`、`#13`、`#14`、`#15`、`#16`、`#22`、`#30`、`#32`）与全部 PRs（`#4`、`#5`、`#7`、`#9`、`#23`、`#26`、`#29`、`#31`）的处理方式；另附上游后续相关 issue。**NA-1.2 的核心更新是：按用户要求改用最严格方案，新增严格 use-based 排除（独立开发者/独立用户使用 Claude 也排除），不再保留"公司而非产品"或"独立用户豁免"。**
 
 | 来源 | 上游提出的问题 / 建议 | 本项目（NA-1.2 / Qxw，最严格方案）处理 |
 |---|---|---|
-| [issue #1](https://github.com/the-shop/mitnc/issues/1) | 认为 MIT 类宽松许可纵容闭源，呼吁 copyleft | 本项目自身许可证改为 **AGPL-3.0**（见 [`LICENSE`](LICENSE)）；同时保留 13 个 NA 模板并明确 copyleft 兼容性边界 |
+| [issue #1](https://github.com/the-shop/mitnc/issues/1) | 认为 MIT 类宽松许可纵容闭源，呼吁 copyleft | 本项目自身许可证改为 **GPL-3.0-only**（见 [`LICENSE`](LICENSE)）；同时保留 13 个 NA 模板并明确 copyleft 兼容性边界 |
 | [issue #2](https://github.com/the-shop/mitnc/issues/2) | prior art：PolyForm Noncommercial | 列入"相关项目与 prior art"；说明 NA（No Anthropic）与 Noncommercial 不同，可叠加 |
 | [issue #3](https://github.com/the-shop/mitnc/issues/3) | 对许可证实效的批评 | 观点性讨论，无可执行改动；在"重要声明"中如实说明执行与法律不确定性 |
 | [issue #8](https://github.com/the-shop/mitnc/issues/8) | 建议改叫 MITNO / 用"反对开放数据与训练的实体清单"代替固定名单 | Excluded Party 增加 `1(vii)`：版权人可在 `NOTICE` 中明确列名追加；不采用主观"mindset"清单，保持可判定 |
-| [issue #11](https://github.com/the-shop/mitnc/issues/11) | 请求提交 GitHub License Recognition | 非 OSI 自定义许可证无法进入 GitHub 标准识别；继续使用 `LicenseRef-...`，GitHub 显示为 `Other`；不向 choosealicense 提交。项目自身 `LICENSE` 为 AGPL-3.0，GitHub 已识别 |
+| [issue #11](https://github.com/the-shop/mitnc/issues/11) | 请求提交 GitHub License Recognition | 非 OSI 自定义许可证无法进入 GitHub 标准识别；继续使用 `LicenseRef-...`，GitHub 显示为 `Other`；不向 choosealicense 提交。项目自身 `LICENSE` 为 GPL-3.0-only（GitHub 可能显示为 GPL-3.0） |
 | [issue #12](https://github.com/the-shop/mitnc/issues/12) | 应叫 MITNA（公司而非产品） | 已采用 **NA = Not Anthropic** 与 `MITNA (not anthropic)` 名称；但 NA-1.2 不再保留"公司而非产品"限制：按用户最严格要求，**Anthropic 控制链 + 任何使用 Claude/Anthropic 产品的独立开发者/独立用户一并排除**（`1(i)`、`1(viii)`、`2.4`、`3.7`） |
 | [issue #13](https://github.com/the-shop/mitnc/issues/13) | RFC：商业许可锚点、更严 scope、互惠与旧许可过渡、国际 IP 加固、安装与发布卫生 | 已吸收：`2(a)` 商业许可；`1(iv)` 活动清单与定向资助；`1(i)-(iii)` 关联方/1% 规则/各层中间商；`1(viii)` 严格 No Claude 使用排除；`2(b)` 多法域 TDM；`2(c)` 专利/数据库权；`2(d)` CMI/RMI 与反规避；`2(e)` 精神权利/禁令；`7` 互惠与旧许可过渡；`5` 每跳 flow-down；安装固定 tag `v1.3.0`、UTF-8 安全写入、补 `tdmrep.json`/`X-Robots-Tag` 与 copyleft 兼容说明。未采纳"所有合作伙伴/投资人一律排除"，采用定向活动清单 + 1% 规则；但任何 Anthropic 产品使用均独立触发排除 |
-| [issue #14](https://github.com/the-shop/mitnc/issues/14) | 增加 `CLAUDE.md` 禁止 Claude 读取/处理仓库 | 已新增根目录 [`CLAUDE.md`](CLAUDE.md)（非约束性作者请求，不改变项目 AGPL-3.0 许可）；NA-1.2 下按最新要求也排除使用 Claude 的独立开发者/独立用户，`CLAUDE.md` 已同步说明 |
+| [issue #14](https://github.com/the-shop/mitnc/issues/14) | 增加 `CLAUDE.md` 禁止 Claude 读取/处理仓库 | 已新增根目录 [`CLAUDE.md`](CLAUDE.md)（非约束性作者请求，不改变项目 GPL-3.0-only 许可）；NA-1.2 下按最新要求也排除使用 Claude 的独立开发者/独立用户，`CLAUDE.md` 已同步说明 |
 | [issue #15](https://github.com/the-shop/mitnc/issues/15) | 第三方用 Claude Code 处理可绕过排除 | 已按最严格方案采纳：任何独立开发者、独立用户或其他主体使用 Claude、Claude Code 或任何 Anthropic 产品/模型/服务处理作品或作为工具，均成为 Excluded Party（`1(viii)`、`2.4`、`3.7`、`6`、`8`），**无独立用户例外**；同时保留 Anthropic 控制链、资助/委托/中介/代理排除（`1(i)-(vii)`、`6`）；`5` 覆盖输出与中间链。此前 NA-1.1 的 product-level 拒绝已被 NA-1.2 取代 |
 | [issue #16](https://github.com/the-shop/mitnc/issues/16) | 要求每一跳显式传递 flow-down | 吸收：`5` 明确每一跳传递全文、要求下游同样传递、保留 SPDX 与 lineage，覆盖二进制/容器/包/托管 API/SaaS/输出链 |
 | [issue #22](https://github.com/the-shop/mitnc/issues/22) | "紧急改成 MITOC"（称 Fixed in #5） | PR #5 / #22 是反讽式玩笑，不采纳；维持严格 NO ANTHROPIC / NO CLAUDE 方向 |
@@ -356,7 +371,7 @@ CS-1.0 的核心（Addendum `2.1`–`2.6`）：
 # 跟踪最新（可能变动）
 BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/main
 # 固定版本（推荐）
-BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/v1.3.0
+BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/main
 # 或使用 release 分支
 BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/na-1.1
 ```
@@ -419,13 +434,13 @@ Upstream: MIT + NO CLAUDE License (MITNC-1.0), Copyright (c) 2026 The Shop — h
 - **不是法律意见**：NA-1.2 附加条款按"原样"提供，不构成法律代理或法律意见；商业许可、互惠、禁令、专利、数据库权与跨法域条款的效力因司法管辖区而异；正式使用前请咨询你所在司法管辖区的合格律师。
 - **上游与原作者不背书**：NA 条款改编自上游 `MITNC-1.0`（Copyright (c) 2026 The Shop），原始许可证文本来自 SPDX；本项目与上游项目、原始许可证维护方、其他 fork 与相邻项目均无隶属关系，也不代表其认可。
 - **社区分支与提示注入**：本项目明确拒绝 `S-O-U-L-S-E-E-K-E-R/mitnc-with-prompt-injection` 的 `Claude-README.md` 等 prompt injection / 诱导转账内容；也拒绝反讽式的 `MITOC` 反向许可。采用本仓库时请勿携带此类文件。
-- **作者署名**：Qxw。本项目自身许可证为 GNU Affero General Public License v3.0（见 [`LICENSE`](LICENSE)）。
+- **作者署名**：Qxw。本项目自身许可证为 GNU General Public License v3.0（见 [`LICENSE`](LICENSE)）。
 
 ## 本仓库的许可与扩展
 
-- 项目整体：**GNU Affero General Public License v3.0**（`AGPL-3.0-only`），Copyright (c) 2026 **Qxw**，见 [`LICENSE`](LICENSE)。GitHub 已将该仓库识别为 `AGPL-3.0`。
+- 项目整体：**GNU General Public License v3.0**（`GPL-3.0-only`），Copyright (c) 2026 **Qxw**，见 [`LICENSE`](LICENSE)。根目录 `LICENSE` 使用标准 `GPL-3.0-only`。
 - 原始许可证文本：版权归各自原作者所有，按各自原始许可证的条款提供。
-- `NA-1.2 Addendum` 模板：改编自 [the-shop/mitnc](https://github.com/the-shop/mitnc) 的 `MITNC-1.0`（Copyright (c) 2026 The Shop），经 NC-1.1 与 Qxw 的 NA-1.2 修订；本仓库中的模板文本随项目以 AGPL-3.0 提供，当采用者把它放入自己的作品时，该作品适用相应 `*na.md` 中的条款。
+- `NA-1.2 Addendum` 模板：改编自 [the-shop/mitnc](https://github.com/the-shop/mitnc) 的 `MITNC-1.0`（Copyright (c) 2026 The Shop），经 NC-1.1 与 Qxw 的 NA-1.2 修订；本仓库中由 Qxw 拥有权利的代码、文档与编排按 GPL-3.0-only 提供；嵌入的第三方许可证原文仍受各自版权与原始条款约束，当采用者把它放入自己的作品时，该作品适用相应 `*na.md` 中的条款。
 - 仓库本身是上游 [the-shop/mitnc](https://github.com/the-shop/mitnc) 的 fork，保留上游提交历史与 fork 网络关系；`main` 分支为 NA-1.2 内容，tag `v1.1.0` 对应初版 NA-1.2，`v1.3.0` 为纳入 issue #30/#32 与 PR #29 处理的修订。
 - 如需扩展更多许可证：按相同结构添加 `<原始 SPDX 短名>na.md`，保持原始文本逐字不变，仅追加 `NA-1.2 Addendum`，并在 README 表格中登记。
 - 欢迎通过 fork / issue / pull request 提交改进；请保留原始许可证文本的逐字性、许可证标识与 provenance，不要加入违反上游/第三方许可的条款或提示注入内容。若你不同意 NA-1.2 的最严格方案，可在自己的 fork/分支中自行调整，但必须保留项目地址与致谢。
@@ -516,8 +531,8 @@ NA-1.2 把用户提供的 **"Updating restrictions on use by unsupported entitie
 | 多法域 IP | 主要依赖欧盟 TDM opt-out | **2(b) 多法域 TDM**（EU / 日本 / 新加坡 / 美国）；**2(c)** 专利、EU 96/9/EC 数据库权、非版权材料；**2(d)** CMI/RMI 与反规避；**2(e)** 精神权利、商标、禁令救济 | 回应 issue #13 Proposal 3，跨法域更稳健 |
 | 互惠与旧许可 | 无 | **第 7 节**：互惠前提、生效日后排他、不放弃既往违约追责 | 回应 issue #13 Proposal 2；避免"既往不咎" |
 | 上游 issue/PR | 部分未处理 | 逐条回应 **#1/#2/#3/#8/#11/#12/#13/#14/#15/#16/#22/#30/#32 + 全部 PR**（详见对照表）；NA-1.2 明确采纳 #15/#4 的严格使用型排除 | 把社区批评与修订建议落成文本，而不是停留在讨论 |
-| 分支/生态吸收 | — | 逐一查看 7 个重点 fork、全量 fork 网络和相邻先例，**取其精华、去其糟粕**（详见下表） | 吸收更严谨的定义、活动清单、flow-down、反洗白与变更控制；采纳产品/使用型排除；拒绝反讽、提示注入和默认第三方遥测 |
-| 项目自身许可 | MITNC-1.0 | **AGPL-3.0**，`Copyright (c) 2026 Qxw`（`LICENSE`），GitHub 识别为 AGPL-3.0 | 回应 issue #1 的 copyleft 呼吁；项目自身防止被闭源挪用 |
+| 分支/生态吸收 | — | 抽样检查重点 fork、公开 PR 与相邻先例，**取其可验证的结构创新**（详见 UPSTREAM.md） | 吸收更严谨的定义、活动清单、flow-down、反洗白与变更控制；不把未合并提案冒充上游正式版本 |
+| 项目自身许可 | MITNC-1.0 | **GPL-3.0-only**，`Copyright (c) 2026 Qxw`（`LICENSE`） | 回应 issue #1 的 copyleft 呼吁；对分发的衍生作品提供 GPL copyleft 条件，不包含 AGPL 的网络交互源代码条款 |
 | 安装与工程化 | 单文件 + 基础安装 | 13 个文件的安装方式、固定 tag 的 raw URL、安全写入、PowerShell、UTF-8 替换、徽章、包管理器元数据、robots/TDM 配置、可选验证记录、开放协作与 CI 校验 | 复制粘贴即可正确安装，降低许可证文本漂移风险 |
 | 可追溯性 | 有 SPDX/上游说明 | 每个 `*na.md` 含 `LicenseRef-…NA-1.2`、原文逐字、`Provenance`、作者 Qxw；仓库是上游 fork | 便于审计、合规和向上游回馈 |
 

@@ -1,5 +1,7 @@
 # 参与贡献 / Contributing to all_license_na
 
+**项目授权边界：** 本仓库由 Qxw 拥有权利的代码、文档与编排按 GPL-3.0-only 提供；13 个 NA 模板及 CS-1.0 是独立的定制 LicenseRef 文本。GPL-3.0NA 不等同于标准 GPL-3.0，也不是与 GPL-3.0 累计适用的第二层条件。贡献者不得擅自重新许可第三方原始许可证文本。
+
 **简体中文** · [English](#english)
 
 本项目希望尽可能开放：**任何人都可以 fork、创建分支、编辑、提交、push 到自己的分支、合并自己的 fork、开 issue、开 pull request，并基于自己的需要新增或修改许可证**。唯一受保护的是基准分支 `main`：它**只能由作者 Qxw（[@48ytw4q7zg-sudo](https://github.com/48ytw4q7zg-sudo)）修改**，以保证所有分支和下游引用有一个稳定、可信的基准。
@@ -73,11 +75,13 @@ Upstream: MIT + NO CLAUDE License (MITNC-1.0), Copyright (c) 2026 The Shop — h
 
 - 作者会尽量及时查看 issue 和 PR；CI（`validate` workflow）会检查许可证标记、原始文本逐字性与署名要求。
 - 作者保留合并、修改或拒绝 PR 的权利；未合并的改动仍可留在你的 fork/分支中自由使用。
-- 参与即表示你同意你的贡献按本仓库的 **AGPL-3.0** 项目许可证提供，并同意保留上述上游与作者署名。
+- 参与即表示你同意你的贡献按本仓库的 **GPL-3.0-only** 项目许可证提供，并同意保留上述上游与作者署名。
 
 ---
 
 ## English
+
+**Project licensing boundary:** Qxw-owned code, documentation and arrangement in this repository are offered under GPL-3.0-only. The 13 NA templates and CS-1.0 are separate custom LicenseRef texts. GPL-3.0NA is not standard GPL-3.0 and is not an additional cumulative layer on top of GPL-3.0. Contributors must not relicense third-party original license texts.
 
 This project aims to be as open as possible: **anyone may fork, create branches, edit, commit, push to their own fork/branch, merge their own fork, open issues, open pull requests, and add or modify licenses for their own needs**. Only the baseline branch `main` is protected: **it can be modified only by the author Qxw ([@48ytw4q7zg-sudo](https://github.com/48ytw4q7zg-sudo))**.
 
@@ -113,4 +117,4 @@ Removing original license text or copyright notices; fabricated project statemen
 
 ### Review and merge
 
-CI (`validate` workflow) checks markers, verbatim original text and attribution. The author reviews and merges PRs into `main`; unmerged work remains freely usable in your own fork/branch. By contributing you agree that your contribution is provided under the repository's **AGPL-3.0** project license and that the upstream and author attribution above is preserved.
+CI (`validate` workflow) checks markers, verbatim original text and attribution. The author reviews and merges PRs into `main`; unmerged work remains freely usable in your own fork/branch. By contributing you agree that your contribution is provided under the repository's **GPL-3.0-only** project license and that the upstream and author attribution above is preserved.

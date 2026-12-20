@@ -1,19 +1,25 @@
+**🌐 Language / 语言:** [English](README.en.md) · [简体中文](README.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [Bahasa Indonesia](README.id.md) · [اردو](README.ur.md)
+
+> Language order follows Ethnologue 200 (2026), ranked by total speakers (native + second-language): English, Mandarin Chinese, Hindi, Spanish, Standard Arabic, French, Bengali, Portuguese, Indonesian and Urdu. Source: [Ethnologue 200](https://www.ethnologue.com/insights/ethnologue200/).
+
 # all_license_na
 
 > Turns the upstream [the-shop/mitnc](https://github.com/the-shop/mitnc) **NC (NO CLAUDE)** idea into **NA (NO ANTHROPIC / Not Anthropic)** and applies it to 13 common open-source licenses: **the original license text is kept verbatim, and a uniform NA-1.2 addendum (with the 1% control rule and the Unsupported Entities Policy) is appended.**
 
 **English** · [简体中文](README.md)
 
-[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
+[![License: GPL-3.0-only](https://img.shields.io/badge/License-GPL--3.0--only-blue.svg)](LICENSE)
 [![License: MITNA-1.2](https://img.shields.io/badge/License-MITNA--1.2-red.svg)](MITna.md)
 [![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
-[![Version](https://img.shields.io/badge/version-1.3.0-informational.svg)](https://github.com/48ytw4q7zg-sudo/all_license_na/releases/tag/v1.3.0)
+[![Version](https://img.shields.io/badge/version-1.3.1-informational.svg)](VERSION)
 
-**Author: Qxw** · **Version 1.3 (NA-1.2 + LLM research notice + CS-1.0 variant, tag `v1.3.0`)** · **Upstream fork**: this repository is a GitHub fork of [the-shop/mitnc](https://github.com/the-shop/mitnc) and appears in the [upstream forks list](https://github.com/the-shop/mitnc/forks).
+**Author: Qxw** · **Project version: 1.3.1** · **NA template: NA-1.2** · **Optional variant: CS-1.0** · [Changelog](CHANGELOG.md) · **Upstream fork**: this repository is a GitHub fork of [the-shop/mitnc](https://github.com/the-shop/mitnc) and appears in the [upstream forks list](https://github.com/the-shop/mitnc/forks).
 
 ---
 
 ## Acknowledgements and upstream
+
+The expanded review of upstream discussions, PRs #59/#58, forks and adjacent projects is documented in [UPSTREAM.en.md](UPSTREAM.en.md).
 
 - **Upstream project**: [the-shop/mitnc](https://github.com/the-shop/mitnc), MIT + NO CLAUDE License (`MITNC-1.0`, `SPDX-License-Identifier: LicenseRef-MITNC-1.0`, Copyright (c) 2026 The Shop). The core idea, the naming tradition and the first exclusion mechanism come from upstream; NA-1.2 is a derivative work built on `MITNC-1.0` and its community feedback.
 - **Original license texts**: reproduced verbatim from the [SPDX License List](https://spdx.org/licenses/) via [spdx/license-list-data](https://github.com/spdx/license-list-data), with no edits.
@@ -27,9 +33,18 @@
   - [nagisanzenin/mitnc](https://github.com/nagisanzenin/mitnc) (`docs/adoption-metrics`)
   - [delip/mitnc](https://github.com/delip/mitnc) (`add_declauded_badge`)
   - [CipherLaw/mitnc](https://github.com/CipherLaw/mitnc) (`expand-anthropic-exclusion`)
-  - all remaining [the-shop/mitnc/forks](https://github.com/the-shop/mitnc/forks) (about 112 forks as of 2026-12-20; default branches and side branches were reviewed)
+  - the full [upstream fork list](https://github.com/the-shop/mitnc/forks); selected forks are compared in UPSTREAM.en.md
 - **Adjacent prior art**: [Learnmore-smart/mitna](https://github.com/Learnmore-smart/mitna), [jiwangyihao/no-anthropic-licenses](https://github.com/jiwangyihao/no-anthropic-licenses), [GHOST-AKU/no-anthropic-addendum](https://github.com/GHOST-AKU/no-anthropic-addendum), [d2e2f2/vnac-license](https://github.com/d2e2f2/vnac-license), [hxxalpha/MN-AL](https://github.com/hxxalpha/MN-AL), [sakura-madoromi/noants](https://github.com/sakura-madoromi/noants), [PolyForm Noncommercial](https://polyformproject.org/licenses/noncommercial/1.0.0), [delip/declauded](https://github.com/delip/declauded), [nagisanzenin/mitnc-pulse](https://github.com/nagisanzenin/mitnc-pulse), [SevenKing9015/no-claude-watermark](https://github.com/SevenKing9015/no-claude-watermark).
 - This project is not affiliated with, and is not endorsed by, any of the projects above, any license steward, or any community badge project.
+
+## GPL-3.0 and GPL-3.0NA: two separate licensing tracks
+
+- **The repository itself:** the root LICENSE is the unmodified GNU GPL v3.0, identified as GPL-3.0-only.
+- **The NA template:** GPL-3.0na.md retains the GPLv3 text and adds NA-1.2 terms under the custom identifier LicenseRef-GPL-3.0NA-1.2. It is a separate source-available custom license, not standard GPL-3.0.
+- **Both are offered, but are not stacked on one work:** this project offers GPL-3.0-only and GPL-3.0NA as two options. The former governs Qxw-owned project material in this repository; the latter is for a rights holder to separately choose for other work they own or are authorized to license. They are different works/grant tracks, not cumulative terms that a single copy must obey simultaneously.
+- **Compatibility boundary:** GPLv3 Sections 7 and 10 place limits on additional terms and further restrictions. The NA exclusion may conflict with the scope of standard GPL permissions. GPL-3.0NA must therefore use a custom LicenseRef and must not be advertised as a standard GPL variant that is fully compatible with GPL-3.0 but merely stricter for selected recipients.
+
+> Project version remains 1.3.1 (three dot-separated numeric components); NA templates remain NA-1.2 and the CS variant remains CS-1.0. This change replaces only the root AGPL-3.0 project license with standard GPL-3.0; it does not bump NA or CS template versions.
 
 ## Upstream philosophy: why NC / NA exists
 
@@ -93,8 +108,8 @@ NA-1.2 writes the supplied **"Updating restrictions on use by unsupported entiti
 | Multi-jurisdiction IP | Mainly the EU TDM opt-out | **2(b)** EU/Japan/Singapore/US TDM; **2(c)** patents, EU 96/9/EC database rights, non-copyrightable material; **2(d)** CMI/RMI and anti-circumvention; **2(e)** moral rights, trademarks, injunctive relief | Answers issue #13 proposal 3; more robust across jurisdictions |
 | Reciprocity and prior licenses | None | **Section 7**: reciprocity premise, forward exclusivity, no waiver of prior violations | Answers issue #13 proposal 2 |
 | Upstream issues/PRs | Partly unaddressed | Point-by-point response to **#1/#2/#3/#8/#11/#12/#13/#14/#15/#16/#22/#30/#32 and all PRs** (see table); NA-1.2 expressly adopts the strict use-based exclusion from #15/#4 | Community criticism and revision proposals land in text, not just discussion |
-| Fork/ecosystem synthesis | — | Reviewed 7 named forks, the whole fork network and adjacent prior art, **taking the essence and discarding the dross** | Adopts tighter definitions, activity lists, flow-down, anti-laundering and change of control; adopts product/use-based exclusion; rejects satire, prompt injection and default third-party telemetry |
-| Project license | MITNC-1.0 | **AGPL-3.0**, `Copyright (c) 2026 Qxw` (`LICENSE`), detected by GitHub as AGPL-3.0 | Answers issue #1's call for copyleft; keeps the project itself from being closed off |
+| Fork/ecosystem synthesis | — | Reviewed selected forks, public PRs and adjacent prior art; see UPSTREAM.en.md for scope and evidence | Adopts tighter definitions, activity lists, flow-down, anti-laundering and change of control; adopts product/use-based exclusion; rejects satire, prompt injection and default third-party telemetry |
+| Project license | MITNC-1.0 | **GPL-3.0-only**, `Copyright (c) 2026 Qxw` (`LICENSE`) | Answers issue #1's call for copyleft; applies GPL copyleft to distributed derivatives, without AGPL's network-interaction source provision |
 | Installation and engineering | Single file, basic instructions | Install methods for all 13 files, tag-pinned raw URLs, safe writes, PowerShell, UTF-8 replacement, badges, package metadata, robots/TDM config, optional verification record, open collaboration and CI validation | Copy-paste correct installation; less license-text drift |
 | Traceability | SPDX and upstream notes | Every `*na.md` has `LicenseRef-…NA-1.2`, verbatim original, `Provenance` and author Qxw; the repo is an upstream fork | Auditable, compliance-friendly, easy to feed back upstream |
 
@@ -102,7 +117,7 @@ NA-1.2 writes the supplied **"Updating restrictions on use by unsupported entiti
 
 ## What was taken from forks and branches (essence kept, dross dropped)
 
-As of 2026-12-20 upstream has about 112 forks; default branches and all side branches were checked. Most forks are unmodified (description or language only). Forks with real changes and how they were handled:
+This review samples selected forks and adjacent projects rather than claiming an exhaustive audit of every fork. The scope and findings are recorded in UPSTREAM.en.md.
 
 | Source repo / branch | Summary | Essence adopted | Dross dropped / why not adopted |
 |---|---|---|---|
@@ -156,10 +171,10 @@ As of 2026-12-20 upstream has about 112 forks; default branches and all side bra
 
 ### One-line install for each license
 
-Commands are pinned to release tag **`v1.3.0`** so later `main` changes cannot drift the text. Replace `BASE` with your own fork; use `main` if you want to track the latest.
+Commands use the current `main` branch snapshot. For reproducible archival use, replace `main` with the exact commit SHA you have reviewed.
 
 ```bash
-BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/v1.3.0
+BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/main
 
 # Apache License 2.0
 curl -fsSL "$BASE/Apache-2.0na.md" -o LICENSE.md
@@ -204,7 +219,7 @@ tmp=$(mktemp) && curl -fsSL "$BASE/MITna.md" -o "$tmp" && mv "$tmp" LICENSE.md
 PowerShell:
 
 ```powershell
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/v1.3.0/MITna.md" -OutFile LICENSE.md
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/main/MITna.md" -OutFile LICENSE.md
 ```
 
 ### Replace placeholders safely (UTF-8)
@@ -374,7 +389,7 @@ Core of CS-1.0 (Addendum 2.1–2.6):
 # latest (may change)
 BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/main
 # pinned (recommended)
-BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/v1.3.0
+BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/main
 # or the release branch
 BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/na-1.1
 ```
@@ -383,18 +398,20 @@ BASE=https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/na-1.1
 
 ## Upstream issues / PRs disposition
 
+The expanded review of upstream discussions, PRs #59/#58, forks and adjacent projects is documented in [UPSTREAM.en.md](UPSTREAM.en.md).
+
 All upstream issues (`#1`, `#2`, `#3`, `#8`, `#11`, `#12`, `#13`, `#14`, `#15`, `#16`, `#22`, `#30`, `#32`) and all PRs (`#4`, `#5`, `#7`, `#9`, `#23`, `#26`, `#29`, `#31`), plus later related issues. **The core NA-1.2 update: per the user's instruction, the strictest approach now applies — a strict use-based exclusion adds independent developers/users who use Claude, and the earlier "company not product" / "independent-user exemption" is gone.**
 
 | Source | Upstream issue / proposal | Disposition in this project (NA-1.2 / Qxw, strictest approach) |
 |---|---|---|
-| [issue #1](https://github.com/the-shop/mitnc/issues/1) | MIT-style permissiveness enables enclosure; calls for copyleft | Project license is now **AGPL-3.0** ([`LICENSE`](LICENSE)); 13 NA templates kept, with copyleft compatibility stated |
+| [issue #1](https://github.com/the-shop/mitnc/issues/1) | MIT-style permissiveness enables enclosure; calls for copyleft | Project license is now **GPL-3.0-only** ([`LICENSE`](LICENSE)); 13 NA templates kept, with copyleft compatibility stated |
 | [issue #2](https://github.com/the-shop/mitnc/issues/2) | Prior art: PolyForm Noncommercial | Listed under prior art; NA (No Anthropic) is distinguished from Noncommercial and can be combined |
 | [issue #3](https://github.com/the-shop/mitnc/issues/3) | Criticism of enforceability | Opinion only, nothing actionable; enforcement and legal uncertainty stated honestly in the disclaimers |
 | [issue #8](https://github.com/the-shop/mitnc/issues/8) | Rename to MITNO / replace fixed names with an "entities opposed to open data" list | Excluded Party `1(vii)` lets the copyright holder name additional parties in a `NOTICE`; no subjective "mindset" list, to keep it decidable |
-| [issue #11](https://github.com/the-shop/mitnc/issues/11) | Submit for GitHub License Recognition | A non-OSI custom license cannot enter GitHub's standard detection; `LicenseRef-...` is used and GitHub shows `Other`; not submitted to choosealicense. The project's own `LICENSE` is AGPL-3.0 and is detected |
+| [issue #11](https://github.com/the-shop/mitnc/issues/11) | Submit for GitHub License Recognition | A non-OSI custom license cannot enter GitHub's standard detection; `LicenseRef-...` is used and GitHub shows `Other`; not submitted to choosealicense. The project's own `LICENSE` is GPL-3.0-only (GitHub may display it as GPL-3.0) |
 | [issue #12](https://github.com/the-shop/mitnc/issues/12) | Should be MITNA (company, not product) | Adopted **NA = Not Anthropic** and the `MITNA (not anthropic)` name; but NA-1.2 drops the "company not product" limit: per the strictest requirement, **Anthropic's control chain + any independent developer/user using Claude/Anthropic products are all excluded** (`1(i)`, `1(viii)`, `2.4`, `3.7`) |
 | [issue #13](https://github.com/the-shop/mitnc/issues/13) | RFC: commercial anchor, tighter scope, reciprocity/transition, international IP, install hygiene | Adopted: `2(a)` commercial licensing; `1(iv)` activity list and earmarked support; `1(i)-(iii)` affiliates/1% rule/every intermediary tier; `1(viii)` strict No Claude use exclusion; `2(b)` multi-jurisdiction TDM; `2(c)` patents/database rights; `2(d)` CMI/RMI; `2(e)` moral rights/injunction; `7` reciprocity and transition; `5` every-hop flow-down; install pinned to `v1.3.0`, UTF-8-safe writes, `tdmrep.json`/`X-Robots-Tag`, copyleft note. Did not adopt "exclude all partners/investors"; used the activity list plus the 1% rule, while any Anthropic product use independently triggers exclusion |
-| [issue #14](https://github.com/the-shop/mitnc/issues/14) | Add a `CLAUDE.md` banning Claude | Added root [`CLAUDE.md`](CLAUDE.md) (non-binding author request; does not change AGPL-3.0); under NA-1.2 and the latest requirement, independent developers/users using Claude are also excluded and `CLAUDE.md` has been updated accordingly |
+| [issue #14](https://github.com/the-shop/mitnc/issues/14) | Add a `CLAUDE.md` banning Claude | Added root [`CLAUDE.md`](CLAUDE.md) (non-binding author request; does not change GPL-3.0-only); under NA-1.2 and the latest requirement, independent developers/users using Claude are also excluded and `CLAUDE.md` has been updated accordingly |
 | [issue #15](https://github.com/the-shop/mitnc/issues/15) | Third parties bypass the exclusion via Claude Code | Adopted under the strictest approach: any independent developer, independent user or other party using Claude, Claude Code or any Anthropic product/model/service to process the Work or as a tool becomes an Excluded Party (`1(viii)`, `2.4`, `3.7`, `6`, `8`), **with no independent-user exception**; Anthropic control-chain, funding/commissioning/intermediary/agent exclusion (`1(i)-(vii)`, `6`) remains; `5` covers outputs and intermediate chains. NA-1.1's rejection of the product-level proposal is superseded |
 | [issue #16](https://github.com/the-shop/mitnc/issues/16) | Require explicit flow-down at every hop | Adopted: `5` requires passing the full text at every hop, downstream recipients to do the same, and retaining SPDX and lineage across binaries/containers/packages/hosted APIs/SaaS/output chains |
 | [issue #22](https://github.com/the-shop/mitnc/issues/22) | "Urgently change to MITOC" (says fixed in #5) | PR #5 / #22 are satire; not adopted; strict NO ANTHROPIC / NO CLAUDE direction maintained |
@@ -454,7 +471,7 @@ This requirement is part of every `*na.md` license in **Addendum Section 5 (NOTI
   2. **Strict No Claude**: Claude, Claude Code, Claude API, Anthropic Console, Claude Desktop, Claude in third-party products/IDEs/agents/routers/cloud marketplaces and any successor/renamed product may not be used as tools; independent users may not continue to use Claude LLMs as a tool.
   3. Retained and strengthened: **1% control rule**, named **Fable, Opus, Sonnet, Mythos** and other related entities (listed or unlisted), **Unsupported Entities Policy (section 3 + 3.7)**, **change-of-control termination (section 8, including beginning to use Anthropic products)**, ownership verification/telemetry checks/anti-circumvention (section 4).
   4. `1(iv)` keeps partner/investment/general-benefit carve-outs, but removes the "ordinary API use" safe harbour: any Anthropic product/service use triggers `1(viii)`; section 5 every-hop flow-down and binary/container/hosted-API coverage (issue #16, jiwangyihao); section 6 anti-laundering/clean-room coverage (Learnmore-smart et al.); section 8 change of control (Learnmore-smart).
-- Both repositories use AGPL-3.0 as the project license, author Qxw, tag-pinned install URLs, UTF-8 validation, `LicenseRef-...` custom identifiers and an explicit source-available statement.
+- This repository uses GPL-3.0-only; upstream MITNC has its own custom license, author Qxw, tag-pinned install URLs, UTF-8 validation, `LicenseRef-...` custom identifiers and an explicit source-available statement.
 - NA-1.3 adds: an **LLM RESEARCH NOTICE** (`This project involves LLM research.`) in all NA licenses and the separate opt-in **CS-1.0** source-sharing variant ([`MITna-cs.md`](MITna-cs.md) / [`NA-CS-1.0-addendum.md`](NA-CS-1.0-addendum.md)); CS-1.0 is opt-in and does not change the 13 base NA licenses.
 
 ## Important notes
@@ -468,13 +485,13 @@ This requirement is part of every `*na.md` license in **Addendum Section 5 (NOTI
 - **Not legal advice**: NA-1.2 is provided "as is" and is not legal representation or advice; the effect of commercial licensing, reciprocity, injunctions, patents, database rights and cross-border terms varies by jurisdiction; consult qualified counsel in your jurisdiction before formal use.
 - **No endorsement**: NA is adapted from upstream `MITNC-1.0` (Copyright (c) 2026 The Shop) and the original texts come from SPDX; this project is not affiliated with and is not endorsed by the upstream project, license stewards, other forks or adjacent projects.
 - **Community branches and prompt injection**: this project explicitly rejects the prompt-injection / bitcoin-transfer content in `S-O-U-L-S-E-E-K-E-R/mitnc-with-prompt-injection` (`Claude-README.md`) and the satirical `MITOC` inverted license. Do not carry such files into adoptions.
-- **Author**: Qxw. The project license is GNU Affero General Public License v3.0 ([`LICENSE`](LICENSE)).
+- **Author**: Qxw. The project license is GNU General Public License v3.0 ([`LICENSE`](LICENSE)).
 
 ## Repository license and extending
 
-- Whole project: **GNU Affero General Public License v3.0** (`AGPL-3.0-only`), Copyright (c) 2026 **Qxw**, see [`LICENSE`](LICENSE). GitHub detects the repository as `AGPL-3.0`.
+- Whole project: **GNU General Public License v3.0** (`GPL-3.0-only`), Copyright (c) 2026 **Qxw**, see [`LICENSE`](LICENSE). The root LICENSE uses standard GPL-3.0-only.
 - Original license texts: copyright remains with their respective authors, provided under their original terms.
-- The `NA-1.2 Addendum` template is adapted from [the-shop/mitnc](https://github.com/the-shop/mitnc) `MITNC-1.0` (Copyright (c) 2026 The Shop), revised through NC-1.1 and converted to NA-1.2 by Qxw; the template text ships with this project under AGPL-3.0, and an adopter's work is governed by the terms of the `*na.md` it uses.
+- The `NA-1.2 Addendum` template is adapted from [the-shop/mitnc](https://github.com/the-shop/mitnc) `MITNC-1.0` (Copyright (c) 2026 The Shop), revised through NC-1.1 and converted to NA-1.2 by Qxw; Qxw-owned project code, documentation and arrangement are provided under GPL-3.0-only; embedded third-party license texts remain subject to their original copyrights and terms, and an adopter's work is governed by the terms of the `*na.md` it uses.
 - The repository is a fork of [the-shop/mitnc](https://github.com/the-shop/mitnc), keeping upstream history and the fork network; `main` holds NA-1.2. Tag `v1.1.0` is the initial NA-1.1 release, `v1.1.1` adds issue #30/#32 and PR #29 handling, `v1.1.2` adds open collaboration and mandatory attribution, `v1.2.0` is the strictest No Claude edition (NA-1.2), and `v1.3.0` adds the LLM research notice and the CS-1.0 source-sharing variant.
 - To add a license: create `<original SPDX short id>na.md` with the same structure, keep the original text verbatim, append only the `NA-1.2 Addendum`, and register it in the README table.
 - Forks, issues and pull requests are welcome; keep the original text verbatim, keep identifiers and provenance, and do not add terms that violate upstream or third-party licenses, or prompt-injection content. If you disagree with NA-1.2's strictest approach, you may adjust it in your own fork/branch, but you must keep the project URL and acknowledgement.
