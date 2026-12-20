@@ -14,7 +14,7 @@ UPSTREAM_URL = "https://github.com/the-shop/mitnc"
 PROJECT_VERSION = "1.3.1"
 
 README_FILES = [
-    "README.en.md", "README.md", "README.hi.md", "README.es.md",
+    "README.md", "README.zh-CN.md", "README.hi.md", "README.es.md",
     "README.ar.md", "README.fr.md", "README.bn.md", "README.pt.md",
     "README.id.md", "README.ur.md",
 ]
@@ -111,16 +111,16 @@ def check_readme(path: Path) -> None:
     for name in README_FILES:
         if name not in first:
             fail(f"{path.name}: first-line language menu missing {name}")
-    if path.name in ("README.md", "README.en.md"):
+    if path.name in ("README.md", "README.zh-CN.md"):
         for marker in (PROJECT_URL, UPSTREAM_URL, "Qxw"):
             if marker not in text:
                 fail(f"{path.name}: missing attribution marker {marker!r}")
         if "NA-1.3" not in text:
             fail(f"{path.name}: current base template version is not documented")
-        if path.name == "README.md" and "不同作品/不同授权轨道" not in text:
+        if path.name == "README.md" and "two separate licensing tracks" not in text:
             fail("README.md: missing separate GPL/NA licensing explanation")
-        if path.name == "README.en.md" and "different works/grant tracks" not in text:
-            fail("README.en.md: missing separate GPL/NA licensing explanation")
+        if path.name == "README.zh-CN.md" and "两个独立授权轨道" not in text:
+            fail("README.zh-CN.md: missing separate GPL/NA licensing explanation")
 
 
 def main() -> int:
@@ -186,6 +186,12 @@ def main() -> int:
         official = fetch_spdx("GPL-3.0-only")
         if official is not None and official not in license_text:
             fail("LICENSE: GPL-3.0-only text is not reproduced verbatim")
+
+    legacy_english = ROOT / "README.en.md"
+    if not legacy_english.is_file():
+        fail("README.en.md: compatibility entry point is missing")
+    elif "README.md" not in read_text(legacy_english):
+        fail("README.en.md: compatibility entry point must link to README.md")
 
     for name in ("UPSTREAM.md", "UPSTREAM.en.md"):
         if not (ROOT / name).is_file():
