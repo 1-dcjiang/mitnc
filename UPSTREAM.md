@@ -19,6 +19,26 @@
 
 以上比较基于检查日期可见的分支差异，不代表相关项目认可本项目，也不构成法律有效性验证或对全部仓库内容的穷尽审查。分支内容之后仍可能变化。
 
+## 其他历史 Issue 与 PR 的处理记录
+
+以下补充早期 README 曾逐项讨论、但不应继续以 NA-1.2 旧政策直接描述当前 NA-1.3 的上游讨论。这里记录的是本项目现有文件和当前定位如何处理相关议题，不代表上游已接受本项目的方案。
+
+| 上游讨论 | 讨论焦点 | 当前项目的处理方式 |
+|---|---|---|
+| [Issue #1](https://github.com/the-shop/mitnc/issues/1) | 认为 MIT 式宽松许可容易被商业主体用于闭源产品，呼吁 Copyleft | 当前仓库根目录采用标准 GPL-3.0-only；同时另行提供 GPL-3.0NA 自定义模板。两者是不同授权轨道，不能据此声称 GPL-3.0NA 与标准 GPL 完全兼容。 |
+| [Issue #2](https://github.com/the-shop/mitnc/issues/2) | 提出 PolyForm Noncommercial 作为 prior art | 在相邻方案中列出 PolyForm Noncommercial。非商业限制与 NO ANTHROPIC 限制的目标不同；是否组合采用取决于具体作品和完整条款，不能简单声称二者自动兼容。 |
+| [Issue #3](https://github.com/the-shop/mitnc/issues/3) | 质疑排除条款的实际效果和威慑能力 | README、LEGAL 和 ADOPTION 文档明确说明：许可证不能技术上阻止公开访问、下载、爬取或训练，也不保证自动执法。 |
+| [Issue #8](https://github.com/the-shop/mitnc/issues/8) | 建议以“反对开放数据 / 训练的理念”或动态名单界定排除对象 | 当前 NA-1.3 使用定义明确的实体、所有权、控制、定向活动及作品处理规则；不以主观“理念”或未经定义的名单自动决定排除。 |
+| [Issue #10](https://github.com/the-shop/mitnc/issues/10) | 请求提供 GPLv3 基础路线 | 当前提供 [GPL-3.0NA](GPL-3.0na.md) 模板；它是附加 NA-1.3 的定制 LicenseRef，不是标准 GPL-3.0。根目录 LICENSE 则单独使用 GPL-3.0-only。 |
+| [Issue #11](https://github.com/the-shop/mitnc/issues/11) | 请求 GitHub 对 MITNC-1.0 提供标准许可证识别 | 当前模板使用 LicenseRef-... 自定义标识，明确表示其不是标准 SPDX / OSI 许可证。此处不承诺 GitHub 一定会将自定义模板识别为某个标准许可证。 |
+| [Issue #12](https://github.com/the-shop/mitnc/issues/12) | 建议采用 MITNA / Not Anthropic 名称，并区分公司与产品 | 项目名称采用 NA（Not Anthropic）。但当前 NA-1.3 不仅定义 Anthropic 集团和相关控制关系，也对明知地通过 Anthropic 产品处理本作品设立单独的、针对作品的限制；它不是对所有 Claude 用户的永久身份禁令。 |
+| [Issue #14](https://github.com/the-shop/mitnc/issues/14) | 建议增加 CLAUDE.md，要求 Claude 不读取或处理仓库 | 仓库保留 [CLAUDE.md](CLAUDE.md) 作为非约束性的作者通知。该文件不是许可证，也不是访问控制机制，不能替代 LICENSE 或技术权限隔离。 |
+| [Issue #22](https://github.com/the-shop/mitnc/issues/22) 与 [PR #5](https://github.com/the-shop/mitnc/pull/5) | 讽刺性提议反转 MITNC，改为仅向 Anthropic 授权的 MITOC | 属于讽刺性反向许可文本，不作为本项目的授权设计。 |
+| [Issue #28](https://github.com/the-shop/mitnc/issues/28) | 上游讨论中提及 all_license_na，并说明任何人可 Fork 和建立分支 | 本项目继续采用公开 Fork / 分支协作方式；具体改动应遵循当前贡献指南、署名和所选模板中的逐级传递条款。 |
+| [PR #9](https://github.com/the-shop/mitnc/pull/9) | 提议在 README 增加 declauded 徽章 | 本项目将其作为可选社区徽章展示，不将徽章视为许可证条件，也不表示第三方项目认可本项目。 |
+| [PR #31](https://github.com/the-shop/mitnc/pull/31) | 本项目早期 NA 提案，提交上游后关闭且未合并 | 作为项目历史记录保留。未合并的 PR 不代表上游采纳或背书。 |
+| [PR #34](https://github.com/the-shop/mitnc/pull/34) | 后续 NA 修订提案，包含当时的 NA-1.2、LLM 研究声明及 CS-1.0 方案 | PR 仍未合并。其内容是本项目历史提案的记录，不代表上游正式政策；当前仓库的 13 个基础模板已经采用 NA-1.3，使用 LLM PROCESSING NOTICE，旧 CS-1.0 材料仍独立保留。 |
+
 ## 上游 issue 讨论
 
 - [Issue #7 / PR #7](https://github.com/the-shop/mitnc/pull/7)：专项资助、委托、代理和中介链。应区分普通合作关系与定向支持的具体项目，避免无限扩张排除范围。
