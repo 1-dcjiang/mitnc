@@ -1,4 +1,4 @@
-**🌐 Language / 语言:** [English](README.en.md) · [简体中文](README.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [Bahasa Indonesia](README.id.md) · [اردو](README.ur.md)
+**🌐 Language / 语言:** [English](README.md) · [简体中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [Bahasa Indonesia](README.id.md) · [اردو](README.ur.md)
 
 > Language order follows Ethnologue 200 (2026), by total speakers (native + second-language). Source: https://www.ethnologue.com/insights/ethnologue200/.
 
@@ -21,6 +21,6 @@ El archivo LICENSE de este repositorio utiliza la licencia estándar GPL-3.0-onl
 
 **Versión del proyecto: 1.3.1** · Plantillas NA: NA-1.3 · Variante CS: CS-1.0
 
-Documentación detallada: [README en inglés](README.en.md) · [简体中文](README.md) · [Revisión del upstream](UPSTREAM.md) · [LICENSE GPL-3.0-only](LICENSE) · [Plantilla GPL-3.0NA](GPL-3.0na.md)
+Documentación detallada: [README en inglés](README.md) · [简体中文](README.zh-CN.md) · [Revisión del upstream](UPSTREAM.md) · [LICENSE GPL-3.0-only](LICENSE) · [Plantilla GPL-3.0NA](GPL-3.0na.md)
 
 **Aviso legal:** las condiciones NA no son licencias open source aprobadas por la OSI. Su exigibilidad y compatibilidad pueden variar según la jurisdicción. Esto no es asesoramiento jurídico; lee el texto completo y solicita una revisión legal cualificada antes de adoptarlas.
