@@ -6,7 +6,7 @@
 
 `MITNC-1.0` grants MIT-style permissions to copy, modify, merge, publish, distribute, sublicense, and sell software, research, prose, benchmarks, and other work, while explicitly excluding **Anthropic, PBC** (its affiliates, personnel acting on its behalf, crawlers, training/evaluation pipelines, products, and internal research models) from any rights whatsoever and reserving all text-and-data-mining rights (including under EU DSM Directive Art. 4(3)).
 
-**Not open source, and this repository does not argue that it should be.** `MITNC-1.0` is source-available: OSD §5 forbids a license from discriminating against any person or group, and excluding a named party is precisely that. OSD §6, which forbids restrictions on fields of endeavor, is a separate test and is not the one this license fails. A proposed parallel category (`FH-1.0`) is in public draft at [1-dcjiang/for-human](https://github.com/1-dcjiang/for-human) — discussion only, not adopted here.
+**Not open source, and this repository does not argue that it should be.** OSD §5 requires that a license not discriminate against any person or group, and this license excludes a named party; OSD §6 addresses fields of endeavor and is a separate test. Both statements rest on the text of the OSD and of `LICENSE` alone. A proposed parallel category (`FH-1.0`) is in public draft at [1-dcjiang/for-human](https://github.com/1-dcjiang/for-human) — discussion only, not adopted here, and not relied on above.
 
 ## Why This Exists
 
