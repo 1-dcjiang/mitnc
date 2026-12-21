@@ -1,6 +1,6 @@
 **语言 / Language：** [English](README.md) · [简体中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [Bahasa Indonesia](README.id.md) · [اردو](README.ur.md)
 
-# all_license_na
+# all_license_na (MIT + NO CLAUDE License)
 
 **提供 13 种官方许可证家族的 26 份完整可选改编模板：13 份 NA-1.3，以及 13 份更严格的 NA-STRICT-1.0。每份模板均保留对应官方许可证原文，并追加本项目统一维护的限制条款。**
 
@@ -201,7 +201,7 @@ curl -fsSL "$BASE/MIT_NA.md" -o LICENSE
 
 ## 5. 验证、维护与贡献
 
-仓库提供验证脚本和 GitHub Actions 工作流。验证器会检查当前 NA-1.3 模板标记、复现的原始许可证文本、必要署名、历史 CS-1.0 文件、根目录 GPL-3.0-only 许可证以及各语言项目介绍页。
+仓库提供验证脚本和 GitHub Actions 工作流。验证器会检查全部 13 份 NA-1.3 模板、全部 13 份 NA-STRICT-1.0 模板、两套规范附加条款母本、每组标准版/严格版模板中的原始许可证正文是否逐字一致、必要署名、历史 CS-1.0 文件、根目录 GPL-3.0-only 许可证以及各语言项目介绍页。
 
 欢迎通过标准 Fork 流程贡献：
 
