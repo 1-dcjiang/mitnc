@@ -15,7 +15,7 @@
 
 > 本仓库提供许可证文本和采用文档，不是运行时工具、爬虫拦截器或技术访问控制系统。每个 NA 模板都是定制的**源码可见许可证（source-available license）**，既不是未经修改的标准许可证，也不是 OSI 认可的开源许可证。采用前请阅读所选文件全文及 [LEGAL.zh-CN.md](LEGAL.zh-CN.md)。
 
-**项目目录与致谢：** [仓库结构、项目优势和社区致谢](PROJECT-OVERVIEW.zh-CN.md) · [NA-STRICT-1.0 严格版说明](STRICT-PROFILE.zh-CN.md) · [上游/Fork 研究记录](UPSTREAM.md)。
+**项目目录与致谢：** [仓库结构、项目优势和社区致谢](PROJECT-OVERVIEW.zh-CN.md) · [NA-STRICT-1.0 严格版说明](STRICT-PROFILE.zh-CN.md) · [独立模板再使用许可](TEMPLATE-REUSE-PERMISSION.zh-CN.md) · [上游/Fork 研究记录](UPSTREAM.md)。
 
 ---
 
@@ -195,7 +195,7 @@ curl -fsSL "$BASE/MIT_NA.md" -o LICENSE
 
 此示例使用可变的 main 分支，仅用于说明下载方式，并不是固定版本。不要连续执行所有模板下载命令：它们会写入同一个目标文件，你应当只选择一种适用模板。安装前请检查项目是否已有 LICENSE；不要静默覆盖，应使用 [INSTALLATION.zh-CN.md](INSTALLATION.zh-CN.md) 中的安全安装方法。
 
-如需可复现采用，请先审查具体源代码版本，再固定完整 commit SHA。仓库 VERSION 文件当前记录 **1.3.1**，但版本字符串并不代表对应的 Git Tag 一定存在。v1.3.0 Tag 属于历史版本，对应较早的 NA-1.2 代际，不得将它作为当前 NA-1.3 模板的固定引用。
+如需可复现采用，请先审查具体源代码版本，再固定完整 commit SHA。[独立模板再使用许可](TEMPLATE-REUSE-PERMISSION.zh-CN.md) 说明了如何将完整模板作为许可证文本逐字复制，而不将仓库级 GPL 扩展到这一有限复制行为；它不授权采用者项目本身，也不允许实质性修改模板。仓库 VERSION 文件当前记录 **1.3.1**，但版本字符串并不代表对应的 Git Tag 一定存在。v1.3.0 Tag 属于历史版本，对应较早的 NA-1.2 代际，不得将它作为当前 NA-1.3 模板的固定引用。
 
 ---
 
