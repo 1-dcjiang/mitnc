@@ -116,15 +116,24 @@ If hard links are unavailable in your environment, download to a separate tempor
 PowerShell example:
 
 ~~~powershell
-REVISION="<reviewed-40-character-commit-sha>"
+$REVISION = "<reviewed-40-character-commit-sha>"
 if ($REVISION -notmatch '^[0-9a-f]{40}$') {
     throw "REVISION must be a full 40-character lowercase hexadecimal commit SHA."
 }
 $Base = "https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/$REVISION"
 $File = "MIT_NA.md"
 $ExpectedLicenseRef = "LicenseRef-MITNA-1.3"
+# For the strict edition, change BOTH values:
+# $File = "MIT_NA_STRICT.md"
+# $ExpectedLicenseRef = "LicenseRef-MITNA-Strict-1.0"
 $Destination = "LICENSE"
 
+if ($File -notmatch '^[A-Za-z0-9.-]+_NA(_STRICT)?\.md$') {
+    throw "File must be a plain complete-template filename, not a path."
+}
+if ($ExpectedLicenseRef -notmatch '^LicenseRef-[A-Za-z0-9.-]+$') {
+    throw "ExpectedLicenseRef must be a custom LicenseRef identifier."
+}
 if (Test-Path -LiteralPath $Destination) {
     throw "Refusing to overwrite existing $Destination"
 }
@@ -132,14 +141,24 @@ if (Test-Path -LiteralPath $Destination) {
 $Temporary = Join-Path $PWD (".license-download-" + [guid]::NewGuid().ToString("N") + ".tmp")
 try {
     Invoke-WebRequest -Uri "$Base/$File" -OutFile $Temporary
-    if ($File -notmatch '^[A-Za-z0-9.-]+_NA(_STRICT)?\.md    if (-not $ExpectedLicenseRef.StartsWith("LicenseRef-") -or $ExpectedLicenseRef -match "\\s") {
-        throw "ExpectedLicenseRef must be a custom LicenseRef identifier."
+    $Bytes = [System.IO.File]::ReadAllBytes($Temporary)
+    if ($Bytes.Length -ge 3 -and $Bytes[0] -eq 0xEF -and $Bytes[1] -eq 0xBB -and $Bytes[2] -eq 0xBF) {
+        throw "Downloaded template has an unexpected UTF-8 BOM."
     }
+    if ([Array]::IndexOf($Bytes, [byte]13) -ge 0) {
+        throw "Downloaded template has unexpected CR line endings."
+    }
+    $StrictUtf8 = [System.Text.UTF8Encoding]::new($false, $true)
+    $TemplateText = $StrictUtf8.GetString($Bytes)
     $Ids = [regex]::Matches($TemplateText, '(?m)^SPDX-License-Identifier:\s*(\S+)\s*$')
     if ($Ids.Count -ne 1 -or $Ids[0].Groups[1].Value -ne $ExpectedLicenseRef) {
         throw "Downloaded file does not contain the expected single SPDX LicenseRef."
     }
-    $ExpectedAddendum = if ($ExpectedLicenseRef -match 'Strict-1\.0    if (Test-Path -LiteralPath $Destination) {
+    $ExpectedAddendum = if ($ExpectedLicenseRef -match 'Strict-1\.0$') { "NA-STRICT-1.0 Addendum" } else { "NA-1.3 Addendum" }
+    if ($TemplateText -notlike "*Author of this NA edition: Qxw*" -or $TemplateText -notlike "*$ExpectedAddendum*") {
+        throw "Downloaded file is missing the expected NA edition markers."
+    }
+    if (Test-Path -LiteralPath $Destination) {
         throw "Destination appeared during download; refusing to overwrite."
     }
     Move-Item -LiteralPath $Temporary -Destination $Destination -NoClobber
