@@ -73,8 +73,10 @@ import sys
 
 path = Path(sys.argv[1])
 expected = sys.argv[2]
+if not expected.startswith("LicenseRef-") or any(ch.isspace() for ch in expected):
+    raise SystemExit("Expected LicenseRef must be a non-empty custom identifier.")
 raw = path.read_bytes()
-if raw.startswith(b"\xef\xbb\xbf") or b"\r\n" in raw:
+if raw.startswith(b"\xef\xbb\xbf") or b"\r" in raw:
     raise SystemExit("下载的模板包含非预期的 BOM 或 CRLF 换行。")
 try:
     text = raw.decode("utf-8")
@@ -130,7 +132,302 @@ if (Test-Path -LiteralPath $Destination) {
 $Temporary = Join-Path $PWD (".license-download-" + [guid]::NewGuid().ToString("N") + ".tmp")
 try {
     Invoke-WebRequest -Uri "$Base/$File" -OutFile $Temporary
-    $TemplateText = [System.IO.File]::ReadAllText($Temporary, [System.Text.Encoding]::UTF8)
+    if ($File -notmatch '^[A-Za-z0-9.-]+_NA(_STRICT)?\.md    if (-not $ExpectedLicenseRef.StartsWith("LicenseRef-") -or $ExpectedLicenseRef -match "\\s") {
+        throw "ExpectedLicenseRef must be a custom LicenseRef identifier."
+    }
+    $Ids = [regex]::Matches($TemplateText, '(?m)^SPDX-License-Identifier:\s*(\S+)\s*$')
+    if ($Ids.Count -ne 1 -or $Ids[0].Groups[1].Value -ne $ExpectedLicenseRef) {
+        throw "下载文件没有包含预期的唯一 SPDX LicenseRef。"
+    }
+    $ExpectedAddendum = if ($ExpectedLicenseRef -match 'Strict-1\.0    if (Test-Path -LiteralPath $Destination) {
+        throw "下载期间目标文件已出现；拒绝覆盖。"
+    }
+    Move-Item -LiteralPath $Temporary -Destination $Destination -NoClobber
+}
+finally {
+    if (Test-Path -LiteralPath $Temporary) {
+        Remove-Item -LiteralPath $Temporary
+    }
+}
+~~~
+
+## 4. 替换版权占位符
+
+只有原始许可证文本明确要求填写的地方才需要替换占位符。
+
+- MIT、BSD-2-Clause 和 BSD-3-Clause：替换相应的年份及版权人占位符。
+- Apache-2.0：替换附录中表示年份和版权所有者的占位符。
+- GPL、AGPL、LGPL、EPL、MPL、BSL、CC0 和 Unlicense：按照具体文件的说明处理；如果原文没有占位符，只能在你确实拥有相应权利的范围内添加自己的版权声明。
+
+Python UTF-8 安全编辑示例：
+
+~~~python
+from pathlib import Path
+
+path = Path("LICENSE")
+text = path.read_text(encoding="utf-8")
+
+if "<year>" not in text:
+    raise SystemExit("未找到预期占位符；请检查实际下载的许可证文件。")
+
+text = text.replace("<year>", "2026")
+text = text.replace("<copyright holders>", "YOUR NAME OR ORGANIZATION")
+
+path.write_text(text, encoding="utf-8")
+~~~
+
+不同许可证使用的占位符名称并不相同。运行替换脚本前应先检查所选文件，不要假设所有模板都包含相同的占位符。
+
+## 5. 保留完整许可证和来源信息
+
+不得删除或改写：
+
+- 完整的原始许可证文本；
+- 所选版本的完整附加条款（NA-1.3 或 NA-STRICT-1.0）；
+- 完整模板中准确的自定义 LicenseRef 标识；
+- LLM PROCESSING NOTICE；
+- 作者和上游署名；
+- 来源信息与逐级传递通知。
+
+如果使用历史 CS-1.0 变体，必须保留其完整且独立的文本和通知。不得将历史 NA-CS-1.0 附录追加到当前 NA-1.3 基础模板。
+
+仅对你拥有相关权利或获得授权许可的作品使用模板。不要删除或替换第三方依赖项附带的许可证声明。
+
+## 6. 包管理器元数据
+
+这些模板属于定制许可证。不要在元数据中填写 MIT 或 GPL-3.0-only 等标准 SPDX 标识，并把完整的定制模板伪装成对应的标准许可证。 本节示例使用标准 MIT NA-1.3 标识。采用 NA-STRICT-1.0 时，必须填写所选严格模板文件头中印出的准确 `LicenseRef-...Strict-1.0`，不得沿用 NA-1.3 标识。
+
+### npm / Node.js / TypeScript — package.json
+
+~~~json
+{
+  "license": "SEE LICENSE IN LICENSE"
+}
+~~~
+
+### Rust — Cargo.toml
+
+~~~toml
+license-file = "LICENSE"
+~~~
+
+使用 license-file 时应删除 license 字段；Cargo 将这两个字段视为互斥配置。
+
+### Python — pyproject.toml（PEP 639）
+
+~~~toml
+license = "LicenseRef-MITNA-1.3"
+license-files = ["LICENSE"]
+~~~
+
+请将该标识替换为你所选模板中的准确 LicenseRef 值。
+
+### Maven — pom.xml
+
+~~~xml
+<licenses>
+  <license>
+    <name>MITNA-1.3</name>
+    <url>https://github.com/48ytw4q7zg-sudo/all_license_na/blob/main/MIT_NA.md</url>
+  </license>
+</licenses>
+~~~
+
+根据你选择的模板，替换名称和 URL。
+
+### Hugging Face Hub — 模型卡
+
+Hugging Face 模型卡支持声明自定义许可证元数据。自定义许可证应将 `license` 设为 `other`，再提供完整的自定义名称和许可证文件链接：
+
+~~~yaml
+---
+license: other
+license_name: LicenseRef-MITNA-1.3
+license_link: LICENSE
+---
+~~~
+
+请将 `LicenseRef-MITNA-1.3` 替换为所选模板的准确标识和名称，并确保该 Hub 仓库中的 `LICENSE` 文件包含完整的定制许可证文本。不要把完整 NA 模板标记成普通的 `mit`、`apache-2.0` 或其他上游 SPDX 许可证，因为自定义 NA 条款也是完整许可证的一部分。请参阅 [Hugging Face 模型卡许可证元数据指南](https://huggingface.co/docs/hub/en/model-cards#specifying-a-license)。
+
+### Go 及其他生态
+
+在源码分发包中保留完整 LICENSE 文件，并在项目文档中写明完整的定制许可证名称和 LicenseRef 标识。其他元数据字段请遵循对应生态当前的规范。
+
+## 7. 可选徽章
+
+MITNA-1.3 示例：
+
+~~~markdown
+[![License: MITNA-1.3](https://img.shields.io/badge/License-MITNA--1.3-red.svg)](https://github.com/48ytw4q7zg-sudo/all_license_na/blob/main/MIT_NA.md)
+~~~
+
+徽章仅用于导航，不能替代实际许可证文件或准确的包元数据。
+
+## 8. 发布前检查
+
+发布前请确认：
+
+1. 所选基础模板与项目预期的授权模式一致。
+2. 已阅读完整原始许可证文本及 NA 附加条款。
+3. 你拥有或有权许可所有纳入范围的权利。
+4. 已检查包元数据、通知和第三方依赖。
+5. 已记录下载文件所依据的、经过审查的 commit SHA。
+6. 对重要或商业用途已请合格法律专业人士审阅。
+
+可选的自托管 TDM 通知及其他技术实践见 [ADOPTION.zh-CN.md](ADOPTION.zh-CN.md)。授权范围和兼容性边界见 [LEGAL.zh-CN.md](LEGAL.zh-CN.md)。
+) { "NA-STRICT-1.0 Addendum" } else { "NA-1.3 Addendum" }
+    if ($TemplateText -notlike "*Author of this NA edition: Qxw*" -or $TemplateText -notlike "*$ExpectedAddendum*") {
+        throw "下载文件缺少预期的 NA 版本标记。"
+    }
+    if (Test-Path -LiteralPath $Destination) {
+        throw "下载期间目标文件已出现；拒绝覆盖。"
+    }
+    Move-Item -LiteralPath $Temporary -Destination $Destination -NoClobber
+}
+finally {
+    if (Test-Path -LiteralPath $Temporary) {
+        Remove-Item -LiteralPath $Temporary
+    }
+}
+~~~
+
+## 4. 替换版权占位符
+
+只有原始许可证文本明确要求填写的地方才需要替换占位符。
+
+- MIT、BSD-2-Clause 和 BSD-3-Clause：替换相应的年份及版权人占位符。
+- Apache-2.0：替换附录中表示年份和版权所有者的占位符。
+- GPL、AGPL、LGPL、EPL、MPL、BSL、CC0 和 Unlicense：按照具体文件的说明处理；如果原文没有占位符，只能在你确实拥有相应权利的范围内添加自己的版权声明。
+
+Python UTF-8 安全编辑示例：
+
+~~~python
+from pathlib import Path
+
+path = Path("LICENSE")
+text = path.read_text(encoding="utf-8")
+
+if "<year>" not in text:
+    raise SystemExit("未找到预期占位符；请检查实际下载的许可证文件。")
+
+text = text.replace("<year>", "2026")
+text = text.replace("<copyright holders>", "YOUR NAME OR ORGANIZATION")
+
+path.write_text(text, encoding="utf-8")
+~~~
+
+不同许可证使用的占位符名称并不相同。运行替换脚本前应先检查所选文件，不要假设所有模板都包含相同的占位符。
+
+## 5. 保留完整许可证和来源信息
+
+不得删除或改写：
+
+- 完整的原始许可证文本；
+- 所选版本的完整附加条款（NA-1.3 或 NA-STRICT-1.0）；
+- 完整模板中准确的自定义 LicenseRef 标识；
+- LLM PROCESSING NOTICE；
+- 作者和上游署名；
+- 来源信息与逐级传递通知。
+
+如果使用历史 CS-1.0 变体，必须保留其完整且独立的文本和通知。不得将历史 NA-CS-1.0 附录追加到当前 NA-1.3 基础模板。
+
+仅对你拥有相关权利或获得授权许可的作品使用模板。不要删除或替换第三方依赖项附带的许可证声明。
+
+## 6. 包管理器元数据
+
+这些模板属于定制许可证。不要在元数据中填写 MIT 或 GPL-3.0-only 等标准 SPDX 标识，并把完整的定制模板伪装成对应的标准许可证。 本节示例使用标准 MIT NA-1.3 标识。采用 NA-STRICT-1.0 时，必须填写所选严格模板文件头中印出的准确 `LicenseRef-...Strict-1.0`，不得沿用 NA-1.3 标识。
+
+### npm / Node.js / TypeScript — package.json
+
+~~~json
+{
+  "license": "SEE LICENSE IN LICENSE"
+}
+~~~
+
+### Rust — Cargo.toml
+
+~~~toml
+license-file = "LICENSE"
+~~~
+
+使用 license-file 时应删除 license 字段；Cargo 将这两个字段视为互斥配置。
+
+### Python — pyproject.toml（PEP 639）
+
+~~~toml
+license = "LicenseRef-MITNA-1.3"
+license-files = ["LICENSE"]
+~~~
+
+请将该标识替换为你所选模板中的准确 LicenseRef 值。
+
+### Maven — pom.xml
+
+~~~xml
+<licenses>
+  <license>
+    <name>MITNA-1.3</name>
+    <url>https://github.com/48ytw4q7zg-sudo/all_license_na/blob/main/MIT_NA.md</url>
+  </license>
+</licenses>
+~~~
+
+根据你选择的模板，替换名称和 URL。
+
+### Hugging Face Hub — 模型卡
+
+Hugging Face 模型卡支持声明自定义许可证元数据。自定义许可证应将 `license` 设为 `other`，再提供完整的自定义名称和许可证文件链接：
+
+~~~yaml
+---
+license: other
+license_name: LicenseRef-MITNA-1.3
+license_link: LICENSE
+---
+~~~
+
+请将 `LicenseRef-MITNA-1.3` 替换为所选模板的准确标识和名称，并确保该 Hub 仓库中的 `LICENSE` 文件包含完整的定制许可证文本。不要把完整 NA 模板标记成普通的 `mit`、`apache-2.0` 或其他上游 SPDX 许可证，因为自定义 NA 条款也是完整许可证的一部分。请参阅 [Hugging Face 模型卡许可证元数据指南](https://huggingface.co/docs/hub/en/model-cards#specifying-a-license)。
+
+### Go 及其他生态
+
+在源码分发包中保留完整 LICENSE 文件，并在项目文档中写明完整的定制许可证名称和 LicenseRef 标识。其他元数据字段请遵循对应生态当前的规范。
+
+## 7. 可选徽章
+
+MITNA-1.3 示例：
+
+~~~markdown
+[![License: MITNA-1.3](https://img.shields.io/badge/License-MITNA--1.3-red.svg)](https://github.com/48ytw4q7zg-sudo/all_license_na/blob/main/MIT_NA.md)
+~~~
+
+徽章仅用于导航，不能替代实际许可证文件或准确的包元数据。
+
+## 8. 发布前检查
+
+发布前请确认：
+
+1. 所选基础模板与项目预期的授权模式一致。
+2. 已阅读完整原始许可证文本及 NA 附加条款。
+3. 你拥有或有权许可所有纳入范围的权利。
+4. 已检查包元数据、通知和第三方依赖。
+5. 已记录下载文件所依据的、经过审查的 commit SHA。
+6. 对重要或商业用途已请合格法律专业人士审阅。
+
+可选的自托管 TDM 通知及其他技术实践见 [ADOPTION.zh-CN.md](ADOPTION.zh-CN.md)。授权范围和兼容性边界见 [LEGAL.zh-CN.md](LEGAL.zh-CN.md)。
+) {
+        throw "File must be a plain complete-template filename, not a path."
+    }
+    $Bytes = [System.IO.File]::ReadAllBytes($Temporary)
+    if ($Bytes.Length -ge 3 -and $Bytes[0] -eq 0xEF -and $Bytes[1] -eq 0xBB -and $Bytes[2] -eq 0xBF) {
+        throw "Downloaded template has an unexpected UTF-8 BOM."
+    }
+    $RawAscii = [System.Text.Encoding]::ASCII.GetString($Bytes)
+    if ($RawAscii.Contains("`r")) {
+        throw "Downloaded template has unexpected CR line endings."
+    }
+    $StrictUtf8 = New-Object System.Text.UTF8Encoding($false, $true)
+    $TemplateText = $StrictUtf8.GetString($Bytes)
     $Ids = [regex]::Matches($TemplateText, '(?m)^SPDX-License-Identifier:\s*(\S+)\s*$')
     if ($Ids.Count -ne 1 -or $Ids[0].Groups[1].Value -ne $ExpectedLicenseRef) {
         throw "下载文件没有包含预期的唯一 SPDX LicenseRef。"
