@@ -84,8 +84,13 @@ if [ "${#REVISION}" -ne 40 ]; then
 fi
 
 BASE="https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/$REVISION"
-FILE="MIT_NA.md"       # 改为你实际选择的一个模板
-EXPECTED_LICENSE_REF="LicenseRef-MITNA-1.3"  # 必须与所选文件中的标识完全一致
+# 只选择以下一组。标准版：
+FILE="MIT_NA.md"
+EXPECTED_LICENSE_REF="LicenseRef-MITNA-1.3"
+
+# 或者改为更严格的版本（二者不能叠加）：
+# FILE="MIT_NA_STRICT.md"
+# EXPECTED_LICENSE_REF="LicenseRef-MITNA-Strict-1.0"
 DEST="LICENSE"        # 也可以使用 LICENSE.md
 
 if [ -e "$DEST" ] || [ -L "$DEST" ]; then
@@ -208,9 +213,8 @@ path.write_text(text, encoding="utf-8")
 不得删除或改写：
 
 - 完整的原始许可证文本；
-- 完整的 NA-1.3 附加条款；
-- 自定义 LicenseRef 标识；- 所选版本的完整附加条款（NA-1.3 或 NA-STRICT-1.0）；
-- 自定义 LicenseRef 标识；
+- 所选版本的完整附加条款（NA-1.3 或 NA-STRICT-1.0）；
+- 完整模板中准确的自定义 LicenseRef 标识；
 - LLM PROCESSING NOTICE；
 - 作者和上游署名；
 - 来源信息与逐级传递通知。
