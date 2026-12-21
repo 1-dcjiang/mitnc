@@ -39,8 +39,6 @@ all_license_na/
 │   └── Upstream issue/PR research, sampled fork comparisons and decisions
 ├── STRICT-PROFILE.md / STRICT-PROFILE.zh-CN.md
 │   └── Explanation and adoption notes for the published NA-STRICT-1.0 edition
-├── TEMPLATE-REUSE-PERMISSION.md / TEMPLATE-REUSE-PERMISSION.zh-CN.md
-│   └── Narrow permission for verbatim standalone reuse of complete templates
 ├── PROJECT-OVERVIEW.md / PROJECT-OVERVIEW.zh-CN.md
 │   └── This repository map, project differentiators and acknowledgements
 ├── CLAUDE.md
@@ -114,7 +112,6 @@ The upstream PRs #58, #59, #62, #73, #89 and #108 discussed below remain proposa
 
 ## 5. Maintainer and reuse acknowledgement
 
-The repository now publishes a narrow [standalone template reuse permission](TEMPLATE-REUSE-PERMISSION.md), with a [Chinese version](TEMPLATE-REUSE-PERMISSION.zh-CN.md). It permits verbatim reproduction of a complete template as a license text, subject to preservation of original notices, Qxw attribution, upstream provenance and the exact custom identifier. It does not license the adopter's project, authorize substantive template edits, or grant rights in third-party original-license text. The permission applies only to rights Qxw owns or controls.
 
 **Author of this NA edition:** Qxw.  
 **Upstream source of the NO CLAUDE concept:** The Shop, MITNC-1.0.  
