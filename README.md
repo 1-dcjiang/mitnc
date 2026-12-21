@@ -1,6 +1,6 @@
 **Language:** [English](README.md) · [简体中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [Bahasa Indonesia](README.id.md) · [اردو](README.ur.md)
 
-# all_license_na
+# all_license_na (MIT + NO CLAUDE License)
 
 **26 complete, opt-in custom templates across 13 official license families: 13 NA-1.3 editions and 13 stricter NA-STRICT-1.0 editions. Each keeps the corresponding official license text unchanged and appends a project-maintained, unified restriction addendum.**
 
@@ -201,7 +201,7 @@ For reproducible adoption, review the exact source revision and pin its full com
 
 ## 5. Validation, maintenance and contribution
 
-This repository includes a validation script and a GitHub Actions workflow. The validator checks the current NA-1.3 template markers, the reproduced original license text, required attribution, the legacy CS-1.0 files, the root GPL-3.0-only license and the localized project introductions.
+This repository includes a validation script and a GitHub Actions workflow. The validator checks all 13 NA-1.3 templates, all 13 NA-STRICT-1.0 templates, the canonical addenda, byte-identical original-license sections across each standard/strict pair, required attribution, the legacy CS-1.0 files, the root GPL-3.0-only license and the localized project introductions.
 
 Contributions are welcome through the normal fork workflow:
 
