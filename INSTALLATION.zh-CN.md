@@ -116,15 +116,24 @@ fi
 PowerShell 示例：
 
 ~~~powershell
-REVISION="<reviewed-40-character-commit-sha>"
+$REVISION = "<reviewed-40-character-commit-sha>"
 if ($REVISION -notmatch '^[0-9a-f]{40}$') {
     throw "REVISION 必须是 40 个字符的小写十六进制提交 SHA。"
 }
 $Base = "https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/$REVISION"
 $File = "MIT_NA.md"
 $ExpectedLicenseRef = "LicenseRef-MITNA-1.3"
+# 若采用严格版，必须同时修改这两个值：
+# $File = "MIT_NA_STRICT.md"
+# $ExpectedLicenseRef = "LicenseRef-MITNA-Strict-1.0"
 $Destination = "LICENSE"
 
+if ($File -notmatch '^[A-Za-z0-9.-]+_NA(_STRICT)?\.md$') {
+    throw "File 必须是完整模板文件名，不能是路径。"
+}
+if ($ExpectedLicenseRef -notmatch '^LicenseRef-[A-Za-z0-9.-]+$') {
+    throw "ExpectedLicenseRef 必须是自定义 LicenseRef 标识。"
+}
 if (Test-Path -LiteralPath $Destination) {
     throw "拒绝覆盖已有文件：$Destination"
 }
@@ -132,14 +141,24 @@ if (Test-Path -LiteralPath $Destination) {
 $Temporary = Join-Path $PWD (".license-download-" + [guid]::NewGuid().ToString("N") + ".tmp")
 try {
     Invoke-WebRequest -Uri "$Base/$File" -OutFile $Temporary
-    if ($File -notmatch '^[A-Za-z0-9.-]+_NA(_STRICT)?\.md    if (-not $ExpectedLicenseRef.StartsWith("LicenseRef-") -or $ExpectedLicenseRef -match "\\s") {
-        throw "ExpectedLicenseRef must be a custom LicenseRef identifier."
+    $Bytes = [System.IO.File]::ReadAllBytes($Temporary)
+    if ($Bytes.Length -ge 3 -and $Bytes[0] -eq 0xEF -and $Bytes[1] -eq 0xBB -and $Bytes[2] -eq 0xBF) {
+        throw "下载模板包含非预期的 UTF-8 BOM。"
     }
+    if ([Array]::IndexOf($Bytes, [byte]13) -ge 0) {
+        throw "下载模板包含非预期的 CR 换行。"
+    }
+    $StrictUtf8 = [System.Text.UTF8Encoding]::new($false, $true)
+    $TemplateText = $StrictUtf8.GetString($Bytes)
     $Ids = [regex]::Matches($TemplateText, '(?m)^SPDX-License-Identifier:\s*(\S+)\s*$')
     if ($Ids.Count -ne 1 -or $Ids[0].Groups[1].Value -ne $ExpectedLicenseRef) {
         throw "下载文件没有包含预期的唯一 SPDX LicenseRef。"
     }
-    $ExpectedAddendum = if ($ExpectedLicenseRef -match 'Strict-1\.0    if (Test-Path -LiteralPath $Destination) {
+    $ExpectedAddendum = if ($ExpectedLicenseRef -match 'Strict-1\.0$') { "NA-STRICT-1.0 Addendum" } else { "NA-1.3 Addendum" }
+    if ($TemplateText -notlike "*Author of this NA edition: Qxw*" -or $TemplateText -notlike "*$ExpectedAddendum*") {
+        throw "下载文件缺少预期的 NA 版本标记。"
+    }
+    if (Test-Path -LiteralPath $Destination) {
         throw "下载期间目标文件已出现；拒绝覆盖。"
     }
     Move-Item -LiteralPath $Temporary -Destination $Destination -NoClobber
