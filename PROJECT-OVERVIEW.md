@@ -39,6 +39,8 @@ all_license_na/
 │   └── Upstream issue/PR research, sampled fork comparisons and decisions
 ├── STRICT-PROFILE.md / STRICT-PROFILE.zh-CN.md
 │   └── Explanation and adoption notes for the published NA-STRICT-1.0 edition
+├── TEMPLATE-REUSE-PERMISSION.md / TEMPLATE-REUSE-PERMISSION.zh-CN.md
+│   └── Narrow permission for verbatim standalone reuse of complete templates
 ├── PROJECT-OVERVIEW.md / PROJECT-OVERVIEW.zh-CN.md
 │   └── This repository map, project differentiators and acknowledgements
 ├── CLAUDE.md
@@ -90,6 +92,7 @@ The project is independently maintained. The references below acknowledge ideas 
 |---|---|---|---|
 | **The Shop** — [the-shop/mitnc](https://github.com/the-shop/mitnc) | MITNC-1.0, upstream issues and pull requests | Origin of the MIT + NO CLAUDE licensing approach and the public discussion that informed the NA adaptation | Credited as upstream inspiration; this repository is independently maintained and is not endorsed by upstream |
 | **LeonardoKidd** — [MITNC Strict branch](https://github.com/leonardokidd/mitnc/tree/add-mitnc-strict-1.0), [PR #89](https://github.com/the-shop/mitnc/pull/89) | Separately named Strict proposal | Separate version/identifier, explicit routing scope, no ZDR/enterprise shortcut, output-laundering analysis and remediation design | Borrow the separate-version principle; implement a project-authored uniform strict addendum rather than copying the unmerged text |
+| **debug-zhang** — [PR #62](https://github.com/the-shop/mitnc/pull/62) | Fail-safe LICENSE adoption proposal | UTF-8-safe input, pinned source commit, exact placeholder validation, atomic no-overwrite behavior and offline regression tests | Incorporated the safety principles into the existing pinned, validated, non-overwriting POSIX/PowerShell installation guidance; the upstream script remains an unmerged proposal |
 | **TurtlesMaster1** — [tooling branch](https://github.com/TurtlesMaster1/mitnc/tree/improve-tooling), [PR #108](https://github.com/the-shop/mitnc/pull/108) | Bash/PowerShell installers, TDMRep/robots templates and tests | Cross-platform adoption flow, refusing accidental overwrite, validation before writing and testable installer behavior | Acknowledged as a separate tooling proposal; not adopted because scripts, installers, automation and platform work are outside this Markdown-only license repository |
 | **1-dcjiang** — [exclusion-register branch](https://github.com/1-dcjiang/mitnc/tree/add-exclusion-register), [usage-attestation branch](https://github.com/1-dcjiang/mitnc/tree/add-usage-attestation), [sunset branch](https://github.com/1-dcjiang/mitnc/tree/add-sunset-clause) | Exclusion register, optional agent self-attestation and sunset proposal | Explicitly state the grounds, scope, status and limitations of an exclusion; disclose the weakness of self-reported logs | Borrow transparent scope/status documentation. Do not adopt automatic sunset or treat self-attestation as proof; the register's user-permissive reading is not this project's policy |
 | **Raindow-dev** — [CLAUDE.md branch](https://github.com/Raindow-dev/mitnc/tree/docs/add-claude-md) | Non-binding agent notice | A visible machine-reader instruction can communicate the author's preference before a human opens the full license | Keep an informational notice aligned with NA-1.3, while stating that it is non-binding and cannot block access |
@@ -110,6 +113,8 @@ The project is independently maintained. The references below acknowledge ideas 
 The upstream PRs #58, #59, #62, #73, #89 and #108 discussed below remain proposals unless their current GitHub state says otherwise; unmerged work is not described as official policy. Newly reviewed community tools are acknowledged as independent projects, not as endorsed or integrated dependencies. The current branch snapshot and review date are recorded in [UPSTREAM.en.md](UPSTREAM.en.md).
 
 ## 5. Maintainer and reuse acknowledgement
+
+The repository now publishes a narrow [standalone template reuse permission](TEMPLATE-REUSE-PERMISSION.md), with a [Chinese version](TEMPLATE-REUSE-PERMISSION.zh-CN.md). It permits verbatim reproduction of a complete template as a license text, subject to preservation of original notices, Qxw attribution, upstream provenance and the exact custom identifier. It does not license the adopter's project, authorize substantive template edits, or grant rights in third-party original-license text. The permission applies only to rights Qxw owns or controls.
 
 **Author of this NA edition:** Qxw.  
 **Upstream source of the NO CLAUDE concept:** The Shop, MITNC-1.0.  
