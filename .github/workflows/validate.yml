@@ -16,5 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - name: Offline installer regression tests
+        run: python3 -m unittest discover -s tests -v
       - name: Validate licenses, attribution and READMEs
         run: python3 .github/scripts/validate.py
