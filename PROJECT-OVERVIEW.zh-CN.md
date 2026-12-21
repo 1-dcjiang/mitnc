@@ -90,6 +90,7 @@ all_license_na/
 |---|---|---|---|
 | **The Shop** — [the-shop/mitnc](https://github.com/the-shop/mitnc) | MITNC-1.0、上游 Issues 和 Pull Requests | MIT + NO CLAUDE 思路的源头，以及 NA 改编所参考的公开讨论 | 标明上游思路来源；本项目独立维护，不代表上游背书 |
 | **LeonardoKidd** — [MITNC Strict 分支](https://github.com/leonardokidd/mitnc/tree/add-mitnc-strict-1.0)、[PR #89](https://github.com/the-shop/mitnc/pull/89) | 独立命名的 Strict 方案 | 单独版本/标识、明确路由范围、无 ZDR/企业计划捷径、输出洗白分析和补救机制 | 借鉴单独版本治理原则；不复制未合并的许可证文本，也不静默修改 NA-1.3 |
+| **debug-zhang** — [PR #62](https://github.com/the-shop/mitnc/pull/62) | 安全安装 LICENSE 的提案 | UTF-8 安全输入、固定来源提交、精确占位符校验、原子化防覆盖和离线回归测试 | 将安全原则落实到本项目已有的固定提交、校验和禁止覆盖的 POSIX/PowerShell 安装说明；上游脚本仍是未合并提案 |
 | **TurtlesMaster1** — [工具分支](https://github.com/TurtlesMaster1/mitnc/tree/improve-tooling)、[PR #108](https://github.com/the-shop/mitnc/pull/108) | Bash/PowerShell 安装脚本、TDMRep/robots 模板和测试 | 跨平台采用流程、避免意外覆盖、写入前校验、安装逻辑可测试 | 作为独立工具提案致谢；由于脚本、安装器、自动化和平台工作不属于本项目 Markdown-only 许可证范围，因此不采纳 |
 | **1-dcjiang** — [排除登记分支](https://github.com/1-dcjiang/mitnc/tree/add-exclusion-register)、[使用声明分支](https://github.com/1-dcjiang/mitnc/tree/add-usage-attestation)、[终止日期分支](https://github.com/1-dcjiang/mitnc/tree/add-sunset-clause) | 排除对象登记表、可选 Agent 自报日志和自动终止日期提案 | 明确记录排除依据、范围、状态及局限；披露自报日志的证据弱点 | 借鉴范围/状态透明化；不采用自动日落，也不把自报日志当作证明；登记表对终端用户的宽松解释不是本项目政策 |
 | **Raindow-dev** — [CLAUDE.md 分支](https://github.com/Raindow-dev/mitnc/tree/docs/add-claude-md) | 非约束性的 Agent 提示 | 人类阅读完整许可证前，机器可读提示可以传达作者意愿 | 保留与 NA-1.3 一致的信息提示，同时明确其不具约束性且不能阻止访问 |
@@ -110,6 +111,8 @@ all_license_na/
 本轮审阅涉及的 PR #58、#59、#62、#73、#89 和 #108 均按其 GitHub 当前状态区分提案与已合并规则；未合并内容不称为上游现行政策。新审阅的社区工具仅作为独立项目致谢，不表示本项目已集成或背书。当前分支快照和审查日期见 [UPSTREAM.md](UPSTREAM.md)。
 
 ## 5. 维护者与再利用归属说明
+
+本仓库现提供[独立模板再使用许可](TEMPLATE-REUSE-PERMISSION.zh-CN.md)，并附有[英文版本](TEMPLATE-REUSE-PERMISSION.md)。该许可允许在保留原始声明、Qxw 署名、上游来源及准确自定义标识的前提下，将完整模板逐字复制为独立许可证文本。它不授权采用者项目本身，不允许实质性修改模板，也不授予第三方原始许可证文本的额外权利；仅适用于 Qxw 拥有或控制的权利范围。
 
 **NA 改编作者：** Qxw。  
 **NO CLAUDE 思路的上游来源：** The Shop，MITNC-1.0。  
