@@ -8,7 +8,7 @@ Every `[[ … ]]` below is an answer slot. All six are empty on purpose: the ans
 
 Restriction-related material is spread across several documents. The templates state who is excluded, on what scope, and for how long; `EXCLUSION-REGISTER.md` records the evidence status and review state of each entry. `LEGAL.md` reads the same restriction from the license-family side — what counts as a breach, that there is no independent-user exception for processing this Work, and how undisclosed routing is treated — and `POLICY-DECISIONS.md` records it as a rights-holder policy choice with an explicit, currently TBD review state.
 
-The two records this file treats as primary are therefore the scope record (the templates) and the evidence record (`EXCLUSION-REGISTER.md`); `LEGAL.md` and `POLICY-DECISIONS.md` are the interpretive and policy layer over them, not duplicates. None of the four states **who is expected to benefit**, **what would count as the restriction failing**, or **when the project should stop**.
+The two records this file treats as primary are therefore the scope record (the templates) and the evidence record (`EXCLUSION-REGISTER.md`); `LEGAL.md` and `POLICY-DECISIONS.md` are the interpretive and policy layer over them, not duplicates. None of these four documents states **who is expected to benefit**, **what would count as the restriction failing**, or **when the project should stop**.
 
 `README.md` says what this project is, and `PROJECT-OVERVIEW.md` says what it is designed to provide; neither names beneficiaries, and neither offers a falsifiable test. The gap is that narrow, and it is the gap this file is meant to fill.
 
