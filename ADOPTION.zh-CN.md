@@ -123,7 +123,11 @@ Optional verification record (non-binding): https://your-domain.example/verify?r
 
 这些是采用者的预防措施，不是本指南新增的许可证条款。提出删除申请不能证明服务商已经完成删除。避免不必要地保留提示词或个人数据。更严格的未来设计说明见 [STRICT-PROFILE.zh-CN.md](STRICT-PROFILE.zh-CN.md)；该文件不是现行许可证。
 
-## 8. 实际采用检查清单
+## 8. 网络指标与爬虫控制
+
+Anthropic 的日期化 IP 前缀、ASN 参考、服务主机名、爬虫名称、来源优先级和误报警告见 [NETWORK-INDICATORS.zh-CN.md](NETWORK-INDICATORS.zh-CN.md)。法律附表 A 已写入可选 NA-STRICT-1.0 附加条款。不得对自己无权管理的基础设施应用网络规则，也不得把 IP/ASN 命中视为身份确证。GitHub 托管仓库不能在 GitHub 基础设施上安装主机防火墙或 Cloudflare 规则。
+
+## 9. 实际采用检查清单
 
 - 发布所选完整许可证，并填写准确的包元数据。
 - 保留第三方原始许可证声明。
