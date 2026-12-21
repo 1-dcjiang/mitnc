@@ -445,3 +445,39 @@ PR #89 是提案而非上游现行政策；PR #108、#111 在本轮快照时也�
 - 项目目录和致谢新增独立的 22 配置 No-Anthropic 许可证套件。文档继续区分参考灵感、复制文本、集成依赖和实际有效许可证条款。
 
 **仓库名称说明：** 预期的新 slug 为 `all_license_na_the-shop_mitnc`。当前 GitHub 连接器提供文件/分支/Issue/PR 操作，但没有仓库改名操作，因此本次未能实际更改 GitHub 仓库 slug；没有通过修改 README 标题来伪装改名。
+
+## 12. 网络指标审查与上游新增动态——2026-12-21
+
+### Robotic：保留 Fork、当前来源与实际采纳内容
+
+- [LEXUGE/robotic](https://github.com/LEXUGE/robotic) 最初是用于拦截已知 Anthropic 来源网络的网络层配套项目。其原始仓库后来被清空，早期内容保存在 [geri4/robotic](https://github.com/geri4/robotic)。
+- 保留 Fork 的 `main` 包含 nftables、Cloudflare WAF 导出、纯文本 IP 前缀列表、JSON 数据快照和 Python 更新脚本。快照组合了 ARIN 组织/ASN 注册记录、RIPE 公告路由观测、Anthropic 爬虫 Feed 和官方服务 IP 文档。
+- 该 Fork 还包含 `gcore-exports` 分支，比其 `main` 领先一个提交，新增 Gcore CDN IP ACL / WAAP 规则导出及对应更新脚本修改。这是值得致谢的服务商专用工作；本项目不将其复制进许可证模板，因为 Gcore 部署配置并不通用，也不能冒充通用封锁名单。
+- **范围更正：** Robotic 并未提供完整的爬虫域名封锁清单，主要依赖 IP 前缀/ASN。因此，本项目将 IP/ASN 快照与 Anthropic 官方文档另行记载的主机名和服务端点分开。
+- 上游官方仓库 `the-shop/mitnc` 的分支检索仍仅返回 `main`。新增提案来自 Fork 分支，不是已合并的上游政策。
+
+### 本项目本轮新增内容
+
+- 在规范 `NA-STRICT-1.0-ADDENDUM.md` 中增加附表 A，并逐字同步到全部 13 份严格模板。记录带日期的 15 个爬虫前缀快照、单独列出的出站和入站服务网段、Robotic 引用的五个 ASN、官方服务主机名、已记录的爬虫/托管浏览器标识，以及明确停用的地址。
+- 在严格版附加条款中增加第 2.6 节，处理明知检索和使用通过搜索索引、缓存、镜像、代理、数据经纪商、答案引擎及托管浏览器取得的爬虫派生副本。该条款要求具备实际知情或明确具体通知，并保留独立创作、公共事实和无关评论的边界；不会自动禁止每一条搜索结果。
+- 新增双语 `NETWORK-INDICATORS.md` 指南，并加入项目目录和采用说明。内容涵盖来源优先级、动态 Feed、robots.txt、WAF/防火墙部署、误报、共享云基础设施、GitHub 托管仓库的限制和回滚。
+- 本轮没有修改 NA-1.3 模板，也没有修改任何基础许可证原文。严格版法律附表带有日期且非穷尽；以后刷新技术 Feed 不会静默修改已经发布的许可证授权。
+
+### 上游新增的实质性提案和讨论
+
+- [Issue #112——将 MITNC 更名为 MITNA](https://github.com/the-shop/mitnc/issues/112) 认为政策目标是 Anthropic 企业主体，而不是 Claude 模型品牌。这仍是更名提案，不是已合并变更。本项目继续保留自己的项目名称和现有 NA 版本标识，不暗示上游已经正式更名。
+- [Issue #126——MIT + NO CLOSED-MODEL AI](https://github.com/the-shop/mitnc/issues/126) 指向一份范围更广、由其他作者独立提出的闭源模型 AI 排除许可证。这是政策范围明显更广的独立方案，予以致谢，但不将其引入 Anthropic 专项 NA 版本。
+- [Issue #140——经验证的采用情况数据集](https://github.com/the-shop/mitnc/issues/140) 提供独立的 GraphQL 仓库普查，并区分根目录 LICENSE、子目录/包级文件、仅元数据/徽章记录以及所有者集中度。其方法有参考价值，但不是官方采用统计；本项目不将其数字复述为所有采用者的已核实事实。
+- [Issue #143——瓶子相关许可证漏洞](https://github.com/the-shop/mitnc/issues/143) 属于讽刺内容，没有指出真实的软件或许可漏洞，不予纳入。
+- [Issue #144——APL/BSD 家族](https://github.com/the-shop/mitnc/issues/144) 仍是对 APL 和 BSD 的不明确请求。本项目已包含 BSD-2-Clause 和 BSD-3-Clause；在没有明确版本及权威原文前，不增加含糊的 APL 文本。
+- [Issue #145——Human-Only 许可证](https://github.com/the-shop/mitnc/issues/145) 提议只允许人类提交代码。这超出当前 Anthropic 专项政策，需要单独的定义、证据机制和法律审查。
+- [Issue #146——对主体特定限制的批评](https://github.com/the-shop/mitnc/issues/146) 提出公平性、开源定义、范围治理和比例性问题。本项目的回应不是宣称 OSI/开源身份，而是明确标注自定义 source-available 条款、公开排除主体范围、严格版必须主动选择、区分独立工具与项目关联使用，并提示可执行性取决于司法辖区和权利归属。
+- [Issue #150——MITNCR 互惠版本](https://github.com/the-shop/mitnc/issues/150) 提出另一种 AGPL/宽松授权互惠设计。作为独立替代策略致谢，不复制进 NA-1.3 或 NA-STRICT-1.0。
+- [PR #5——MIT + ONLY CLAUDE](https://github.com/the-shop/mitnc/pull/5) 提议反转授权方向，只给 Anthropic 授权。这与现有排除政策并非同一方向的强化方案，因此不采用。
+- 其他大量新增帖子属于赞扬、辱骂、讽刺或无关评论，不作为规范起草要求。Issue 数量多不等于已经形成共识。
+
+### 仓库命名和分支状态
+
+- README 标题继续保持 `all_license_na`，不在任何 README 标题后拼接上游名称。
+- 期望的仓库 slug 格式为 `all_license_na___the-shop_mitnc`。当前 GitHub 连接器没有仓库改名操作，因此尚未更改实际 slug；没有使用 README 变通方式伪装改名。
+- 当前仓库的 `main` 仍是规范分支。不会仅因历史分支包含某个孤立想法就强行合并；规范严格版附加条款及全部 13 份严格模板已在 `main` 同步。
