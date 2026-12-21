@@ -15,7 +15,7 @@
 
 > This repository provides license texts and adoption documentation. It is not a runtime tool, crawler blocker or technical access-control system. Each NA template is a custom **source-available** license text, not an unmodified standard license or an OSI-approved open-source license. Read the complete selected file and [LEGAL.md](LEGAL.md) before adopting it.
 
-**Project map and credits:** [Repository structure, project strengths and acknowledgements](PROJECT-OVERVIEW.md) · [NA-STRICT-1.0 edition guide](STRICT-PROFILE.md) · [Upstream/Fork research](UPSTREAM.en.md).
+**Project map and credits:** [Repository structure, project strengths and acknowledgements](PROJECT-OVERVIEW.md) · [NA-STRICT-1.0 edition guide](STRICT-PROFILE.md) · [Upstream/Fork research](UPSTREAM.en.md) · [Policy decisions and compatibility risks](POLICY-DECISIONS.md).
 
 ---
 
@@ -130,6 +130,8 @@ These are independent projects. Their appearance here is for comparison and ackn
 
 The 13 standard templates in this first matrix use **NA-1.3**. Their common project-authored addendum is maintained in [NA-1.3-ADDENDUM.md](NA-1.3-ADDENDUM.md) and reproduced identically in all 13 complete templates. The original SPDX identifier describes the reproduced base text; the custom `LicenseRef-` identifies the complete combination. Do not identify the complete custom template solely by the original standard SPDX identifier.
 
+> **High-risk compatibility notice:** The CC0-1.0 and Unlicense combinations reproduce public-domain dedication / waiver language. Additional NA restrictions may not bind rights already waived, dedicated or irrevocably granted. These four combinations (standard and strict) are **not recommended when enforceable exclusion is the objective**. The official source text is intentionally not rewritten. See [POLICY-DECISIONS.md](POLICY-DECISIONS.md).
+
 | File | Original license | Original SPDX identifier | Custom identifier |
 |---|---|---|---|
 | [Apache-2.0_NA.md](Apache-2.0_NA.md) | Apache License 2.0 | Apache-2.0 | LicenseRef-Apache-2.0NA-1.3 |
@@ -152,9 +154,9 @@ File names now use the original SPDX short identifier followed by `_NA.md`, maki
 
 ### Optional stricter edition: NA-STRICT-1.0
 
-The project now provides a second, opt-in edition for each of the same 13 original license families. Select **one complete template** according to the policy you want: the existing `*_NA.md` file (NA-1.3) or its stricter `*_NA_STRICT.md` counterpart (NA-STRICT-1.0). Do not combine both editions on the same copy.
+The project provides a second, opt-in edition across the same 13 original license families. The CC0-1.0 and Unlicense strict combinations carry the public-domain compatibility warning above and are not recommended for exclusion enforcement. Select **one complete template** according to the policy you want: the existing `*_NA.md` file (NA-1.3) or its stricter `*_NA_STRICT.md` counterpart (NA-STRICT-1.0). Do not combine both editions on the same copy.
 
-All 13 strict templates reproduce the same corresponding original license section without changing its wording, then append the exact same project-authored [NA-STRICT-1.0 Addendum](NA-STRICT-1.0-ADDENDUM.md). The standalone addendum file is the canonical source copy; the complete license to adopt is one of the 13 full `*_NA_STRICT.md` files.
+All 13 strict templates reproduce the same corresponding original license section without changing its wording, then append the exact same project-authored [NA-STRICT-1.0 Addendum](NA-STRICT-1.0-ADDENDUM.md). The standalone addendum file is the canonical source copy; the complete license to adopt is one of the 13 full `*_NA_STRICT.md` files. The CC0 and Unlicense strict files are retained for source comparison but are high-risk compatibility options, not recommended for enforceable exclusion.
 
 | Original license family | Complete strict template | Custom identifier |
 |---|---|---|
