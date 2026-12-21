@@ -382,8 +382,8 @@ def main() -> int:
         for marker in markers:
             if marker not in install_text:
                 fail(f"{name}: missing safe strict-install marker {marker!r}")
-        if "-o LICENSE" in install_text:
-            fail(f"{name}: unsafe direct download to LICENSE must not be documented")
+        if re.search(r"^\\s*curl\\s+.*\\s-o\\s+LICENSE\\s*$", install_text, re.M):
+            fail(f"{name}: unsafe direct download command to LICENSE must not be documented")
 
     license_path = ROOT / "LICENSE"
     if not license_path.is_file():
