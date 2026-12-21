@@ -270,14 +270,14 @@ def check_project_support_docs() -> None:
             for marker in ("Repository map", "Acknowledgements", "LeonardoKidd", "TurtlesMaster1", "1-dcjiang"):
                 if marker not in text:
                     fail(f"{name}: missing project-map/credit marker {marker!r}")
-            for marker in ("no-claude/guard", "currentai-org", "CipherLaw", "CTanNH", "debug-zhang"):
+            for marker in ("no-claude/guard", "currentai-org", "CipherLaw", "CTanNH", "debug-zhang", "jiwangyihao/no-anthropic-licenses"):
                 if marker not in text:
                     fail(f"{name}: missing current community credit {marker!r}")
         elif name == "PROJECT-OVERVIEW.zh-CN.md":
             for marker in ("仓库目录说明", "致谢与研究借鉴", "LeonardoKidd", "TurtlesMaster1", "1-dcjiang"):
                 if marker not in text:
                     fail(f"{name}: missing project-map/credit marker {marker!r}")
-            for marker in ("no-claude/guard", "currentai-org", "CipherLaw", "CTanNH", "debug-zhang"):
+            for marker in ("no-claude/guard", "currentai-org", "CipherLaw", "CTanNH", "debug-zhang", "jiwangyihao/no-anthropic-licenses"):
                 if marker not in text:
                     fail(f"{name}: missing current community credit {marker!r}")
         elif name == "STRICT-PROFILE.md":
@@ -348,8 +348,31 @@ def main() -> int:
     check_project_support_docs()
 
     for name, markers in {
-        "INSTALLATION.md": ("MIT_NA_STRICT.md", "LicenseRef-MITNA-Strict-1.0", "Move-Item", "NoClobber"),
-        "INSTALLATION.zh-CN.md": ("MIT_NA_STRICT.md", "LicenseRef-MITNA-Strict-1.0", "Move-Item", "NoClobber"),
+        "LEGAL.md": ("Worked example: mixed-license history", "Separately authorized prototype", "exact snapshot commit"),
+        "LEGAL.zh-CN.md": ("示例：混合许可证历史与单独授权的快照", "单独授权的原型", "准确快照 Commit"),
+        "UPSTREAM.en.md": ("## 11. Latest delta", "PR #62", "Issue #52", "fix/harden-license-installer"),
+        "UPSTREAM.md": ("## 11. 最新更新", "PR #62", "Issue #52", "fix/harden-license-installer"),
+    }.items():
+        path = ROOT / name
+        if not path.is_file():
+            fail(f"{name}: missing")
+            continue
+        support_text = read_text(path)
+        for marker in markers:
+            if marker not in support_text:
+                fail(f"{name}: missing current review marker {marker!r}")
+
+    for name, markers in {
+        "INSTALLATION.md": (
+            "MIT_NA_STRICT.md", "LicenseRef-MITNA-Strict-1.0", "Move-Item",
+            "NoClobber", "NA-STRICT-1.0 Addendum", 'expected.endswith("Strict-1.0")',
+            "Do not download directly to `LICENSE`", "FILE must be a plain template filename",
+        ),
+        "INSTALLATION.zh-CN.md": (
+            "MIT_NA_STRICT.md", "LicenseRef-MITNA-Strict-1.0", "Move-Item",
+            "NoClobber", "NA-STRICT-1.0 Addendum", 'expected.endswith("Strict-1.0")',
+            "不要使用 `curl -o LICENSE`", "FILE 必须是模板文件名",
+        ),
     }.items():
         path = ROOT / name
         if not path.is_file():
@@ -359,6 +382,8 @@ def main() -> int:
         for marker in markers:
             if marker not in install_text:
                 fail(f"{name}: missing safe strict-install marker {marker!r}")
+        if "-o LICENSE" in install_text:
+            fail(f"{name}: unsafe direct download to LICENSE must not be documented")
 
     license_path = ROOT / "LICENSE"
     if not license_path.is_file():
