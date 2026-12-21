@@ -124,3 +124,8 @@ NA-STRICT-1.0 is available as 13 complete opt-in templates, one for each origina
 ## 9. Public-domain dedication compatibility warning
 
 The CC0-1.0 and Unlicense strict combinations reproduce public-domain dedication / waiver language. A later NA-STRICT-1.0 addendum cannot be assumed to restore rights already waived or narrow irrevocable permissions. The original text is intentionally preserved verbatim. The files CC0-1.0_NA_STRICT.md and Unlicense_NA_STRICT.md are retained for comparison, but are **not recommended when enforceable Anthropic exclusion is the objective**. See [POLICY-DECISIONS.md](POLICY-DECISIONS.md) and [LEGAL.md](LEGAL.md).
+
+
+## 10. Exclusion register and review status
+
+See [EXCLUSION-REGISTER.md](EXCLUSION-REGISTER.md) for the recorded exclusion grounds, Work/project scope, evidence labels, review/end status and verification limits. It is an explanatory record only; the selected complete `*_NA_STRICT.md` file remains the operative text. See [POLICY-DECISIONS.md](POLICY-DECISIONS.md) for the policy trade-offs and the CC0/Unlicense compatibility warning.
