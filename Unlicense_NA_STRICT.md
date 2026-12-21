@@ -11,6 +11,13 @@ Author of this NA edition: Qxw
 > Additional restrictions may conflict with the original license's
 > permissions or compatibility rules. Apply it only to rights you own or
 > are authorized to license.
+>
+> **Public-domain compatibility warning:** CC0 is designed to waive/dedicate rights and
+> The Unlicense includes a public-domain dedication and fallback grant. Rights already
+> waived, dedicated or irrevocably granted may not be available for new restrictions.
+> This combined text does not restore those rights and does not guarantee that the NA
+> restrictions can be enforced against them. **Not recommended when enforceable
+> exclusion is the objective.** See [POLICY-DECISIONS.md](POLICY-DECISIONS.md).
 ---
 
 ## Original License Text — The Unlicense (Unmodified)
