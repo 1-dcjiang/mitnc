@@ -103,9 +103,15 @@ all_license_na/
 | **HunLuanZhiZhu** — [mitncr](https://github.com/HunLuanZhiZhu/mitncr) | AGPLv3 与附条件宽松授权双轨方案 | 明确表达不同许可路径及其资格条件 | 不直接采用，因为它改变基础授权架构，不再是“官方原文 + 统一附加条款”的适配模式 |
 | **shadowy-pycoder** — [mitnai](https://github.com/shadowy-pycoder/mitnai) | 面向所有闭源模型 AI 的 MITNAI 提案 | 展示厂商中立的另一种限制思路 | 不采纳：本项目仍专门针对 Anthropic；扩大至所有闭源 AI 必须单独命名并重新进行法律审查 |
 | **Manuel Paulo** — [awesome-mitnc](https://github.com/manuelpaulo/awesome-mitnc) | 区分已确认许可证文件证据与 README 自我声明的采用项目目录 | 透明的统计方法，区分确认采用与自我声明 | 仅作研究参考；本许可证文本仓库不发布未经核实的采用数量 |
+| **no-claude/guard** — [仓库](https://github.com/no-claude/guard) | 零依赖 CLI、Shell 脚本、GitHub Action 和采用前预检 | 多贡献者/GPL 检查、默认不覆盖、包清单识别和可逆快照等安全思路 | 作为可选外部工具致谢；未经权利人逐项审查，不应自动批量重新许可；本仓库仍专注许可证模板和文档 |
+| **currentai-org** — [mitnc-guard](https://github.com/currentai-org/mitnc-guard) | MCP 服务、LLM 路由器和 HTTP 端点的运行时防护 | 区分许可证条款与可观测的运行时策略执行 | 作为独立技术层致谢；客户端标识可能缺失或伪造，不能证明身份或法律合规 |
+| **Ravidulundu** — [MITNC Shield](https://github.com/ravidulundu/mitnc-shield) | 只读 Cloudflare WAF 表达式/审计原型 | 采用最小权限、只读基础设施审计，而非自动部署规则 | 仅作为可选基础设施参考；必须披露其原型状态及 User-Agent 可伪造的局限 |
+| **CipherLaw** — [expand-anthropic-exclusion](https://github.com/CipherLaw/mitnc/tree/expand-anthropic-exclusion) | 包含 MITNC-1.1 风格排除条款的社区分支 | 更明确地处理定向资助项目、间接中介和多层分包商 | 作为提案分支致谢；不是上游官方政策，也未复制为本项目有效条款 |
+| **CTanNH** — [mit-minus](https://github.com/CTanNH/mit-minus) | 覆盖多个实体类别和基础许可证家族的逐公司政策生成器 | 展示限制政策可以模块化、按实体分类 | 不并入 NA 模板：本项目仍专门针对 Anthropic；扩大到多家厂商须另行命名并审查 |
+| **DeepSpaceGo** — [mitnc-na](https://github.com/DeepSpaceGo/mitnc-na) | MITNC-NA-1.0，增加被许可项目全生命周期的无 Anthropic 产品条件 | 将限制从模型训练扩展到依赖、运行、开发、构建和测试 | 已将项目全生命周期条件纳入可选 NA-STRICT-1.0；未复制其许可证文本 |
 | **SPDX 与原始许可证维护者** | [SPDX License List](https://spdx.org/licenses/) 及各基础许可证原文 | 基础许可证家族的正式标识和原始文本来源 | 原始版权及许可证声明仍归各自权利人；列出不代表其认可本项目 |
 
-本轮审阅时，上游 PR #89、#108 和 #111 仍为未合并状态。本文将作者提出的内容标注为提案，不称为上游现行政策。当前分支快照和审查日期见 [UPSTREAM.md](UPSTREAM.md)。
+本轮审阅涉及的 PR #58、#59、#62、#73、#89 和 #108 均按其 GitHub 当前状态区分提案与已合并规则；未合并内容不称为上游现行政策。新审阅的社区工具仅作为独立项目致谢，不表示本项目已集成或背书。当前分支快照和审查日期见 [UPSTREAM.md](UPSTREAM.md)。
 
 ## 5. 维护者与再利用归属说明
 
