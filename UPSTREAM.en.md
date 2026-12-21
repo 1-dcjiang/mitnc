@@ -448,3 +448,39 @@ This update supersedes the earlier point-in-time status notes in Section 10 wher
 - Added acknowledgement for the independent 22-profile no-anthropic license suite. The project overview continues to distinguish inspiration from copied text, integrated dependencies and operative license terms.
 
 **Repository-name note:** the intended slug is `all_license_na_the-shop_mitnc`. The current GitHub connector exposes file/branch/issue/PR operations but no repository-rename operation; the actual repository slug has therefore not been changed in this update. No README title workaround is used.
+
+## 12. Network-indicator review and new upstream activity — 2026-12-21
+
+### Robotic: preserved fork, current sources and what was actually adopted
+
+- [LEXUGE/robotic](https://github.com/LEXUGE/robotic) was created as a network-layer companion for blocking known Anthropic source networks. Its current repository was later emptied; the earlier content is preserved in [geri4/robotic](https://github.com/geri4/robotic).
+- The preserved fork's `main` contains nftables, Cloudflare WAF exports, a plaintext IP-prefix list, a JSON data snapshot and a Python updater. The snapshot combines ARIN organization/ASN records, RIPE announced-prefix observations, Anthropic's crawler feed and the official service IP documentation.
+- The fork also has a `gcore-exports` branch, one commit ahead of its `main`, adding Gcore CDN IP ACL / WAAP rule exports and provider-specific updater changes. This is acknowledged as useful provider-specific work; it is not copied into the license templates because Gcore deployment configuration is not universal and must not be presented as a general-purpose blocklist.
+- **Correction to scope:** Robotic does not supply a comprehensive crawler-domain denylist. It is primarily IP-prefix/ASN based. The project therefore separates the IP/ASN snapshot from hostnames and service endpoints documented independently by Anthropic.
+- The upstream official `the-shop/mitnc` branch search still returns only `main`. New proposals are fork branches, not merged upstream policy.
+
+### What was added to this repository
+
+- Added Schedule A to the canonical `NA-STRICT-1.0-ADDENDUM.md` and synchronized it byte-for-byte into all 13 strict templates. It records the dated 15-prefix crawler feed snapshot, separate outbound and inbound service ranges, five Robotic ASN references, official service hostnames, documented crawler/hosted-browser tokens and explicitly retired addresses.
+- Added Section 2.6 to the strict addendum to address knowing retrieval and reuse of crawler-derived copies through search indexes, caches, mirrors, proxies, dataset brokers, answer engines and hosted browsers. The clause requires knowledge or clear specific notice and preserves independent creation, public facts and unrelated commentary; it does not automatically prohibit every search result.
+- Added bilingual `NETWORK-INDICATORS.md` guides, linked from the repository map and adoption guidance. They explain source hierarchy, dynamic feeds, robots.txt, WAF/firewall deployment, false positives, shared cloud infrastructure, GitHub-hosted repository limitations and rollback.
+- NA-1.3 templates and all original base-license sections were not changed in this update. The strict edition's legal schedule is dated and non-exhaustive; later technical feed refreshes do not silently amend an already published license grant.
+
+### New substantive upstream proposals and discussions
+
+- [Issue #112 — rename MITNC to MITNA](https://github.com/the-shop/mitnc/issues/112) argues that the policy targets Anthropic as an entity rather than the Claude model brand. This is a naming proposal, not a merged change. This repository continues to preserve its own project name and its existing NA edition identifiers; it does not imply that upstream has renamed its license.
+- [Issue #126 — MIT + NO CLOSED-MODEL AI](https://github.com/the-shop/mitnc/issues/126) links to a broader, separately authored license targeting closed-model AI generally. This is a distinct policy with materially wider scope; it is acknowledged but not imported into an Anthropic-specific NA edition.
+- [Issue #140 — verified adoption dataset](https://github.com/the-shop/mitnc/issues/140) links to an independent GraphQL-verified repository census and explains root LICENSE versus subdirectory/package/metadata-only classifications and owner concentration. It is useful methodology, not an official adoption count; this repository does not repeat its counts as verified facts about all adopters.
+- [Issue #143 — bottle-based licensing loophole](https://github.com/the-shop/mitnc/issues/143) is satire. It does not identify a real software or licensing loophole and is not incorporated.
+- [Issue #144 — APL/BSD families](https://github.com/the-shop/mitnc/issues/144) remains an underspecified request for APL and BSD. BSD-2-Clause and BSD-3-Clause are already present; no ambiguous APL text is added without a precise version and authoritative source.
+- [Issue #145 — Human-Only license](https://github.com/the-shop/mitnc/issues/145) proposes a human-commit-only family. This is outside the current Anthropic-specific policy and would need separate definitions, evidence and legal review.
+- [Issue #146 — criticism of entity-specific restrictions](https://github.com/the-shop/mitnc/issues/146) raises fairness, open-source-definition, scope governance and proportionality objections. The repository's response is not to claim OSI/open-source status: it labels the templates custom source-available terms, documents the excluded-party scope, keeps NA-STRICT opt-in, distinguishes independent tools from project-linked use, and warns that enforceability depends on jurisdiction and rights ownership.
+- [Issue #150 — MITNCR reciprocity edition](https://github.com/the-shop/mitnc/issues/150) presents a separate AGPL/permissive-reciprocity design. It is acknowledged as an alternative strategy, not copied into NA-1.3 or NA-STRICT-1.0.
+- [PR #5 — MIT + ONLY CLAUDE](https://github.com/the-shop/mitnc/pull/5) proposes reversing the grant so that only Anthropic receives rights. It is not a compatible strengthening of the existing exclusion policy and is not adopted.
+- The many other new posts that are praise, insults, satire or unrelated commentary are not treated as normative drafting instructions. A large issue count is not evidence of consensus.
+
+### Repository naming and branch state
+
+- The README titles remain `all_license_na`; no upstream suffix is appended to any README title.
+- The requested repository slug convention is `all_license_na___the-shop_mitnc`. The available GitHub connector does not expose a repository-rename operation. The slug has not been changed, and no README workaround or fake rename is used.
+- The current repository's `main` remains the authoritative branch. Historical branches are not force-merged merely because they contain an isolated idea; the canonical strict addendum and all 13 strict templates are synchronized on `main`.
