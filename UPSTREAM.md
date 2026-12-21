@@ -331,3 +331,60 @@ PR #89 是提案而非上游现行政策；PR #108、#111 在本轮快照时也�
 仓库校验器现已在标准版本之外检查全部 13 份严格版模板。对每一组模板，它会核对 NA-1.3 与 NA-STRICT-1.0 的原始许可证正文是否完全一致，并检查两个版本追加的附加条款是否分别与对应规范母本完全一致。这是内容完整性校验；标准版原文的官方来源核验仍然保留。本次校验器更新没有修改根目录 `LICENSE`、26 份完整模板正文、历史 CS-1.0 文件或项目版本号。
 
 **快照局限：** 本节是对上游分支列表、选定 PR/Issue 和新索引社区仓库的定时抽样，并非对所有 Fork、提交或法律立场的穷尽审计。PR/Issue 状态可能在此时间之后变化。
+
+## 10. 后续快照——2026-12-21 18:20（UTC+08:00）
+
+本节复查了 2026-12-21 当天稍晚出现的上游 PR/Issue 活动、新索引的社区仓库，以及本仓库自身未完成分支的状态。上游官方分支检索仍只返回 `main`；下文提及的功能分支均属于 Fork。PR 和 Issue 状态仅代表本次审查时点，之后可能变化。
+
+### 上游 Pull Requests：新提案与处理决定
+
+- [PR #62——安全、可复现的 LICENSE 采用流程](https://github.com/the-shop/mitnc/pull/62) 仍开放且未合并。其最有价值的工程思路包括 UTF-8 安全输入、固定源提交、精确检查版权声明恰好出现一次、安全处理 Shell 特殊字符、默认拒绝覆盖、临时文件清理及离线回归测试。本项目现有安装说明已明确所选模板和准确的自定义 LicenseRef，要求固定经审查的提交，在安装前校验下载模板，并在 POSIX 与 PowerShell 环境下拒绝覆盖已有 LICENSE。没有直接复制上游 Bash 脚本。
+- [PR #58——MITNC-1.0-STRICT](https://github.com/the-shop/mitnc/pull/58) 和 [PR #89——MITNC-Strict-1.0 独立模板](https://github.com/the-shop/mitnc/pull/89) 仍是上游独立严格版提案，并非已经合并的上游政策。它们列举了合成数据、embeddings、tokenizer 词表、RL 轨迹、偏好/奖励信号、评测痕迹、数据经纪人、多层分包商、第三方托管 Claude 和零数据保留等情形。现有 NA-STRICT-1.0 已通过 Protected Material、Anthropic-Routed Service、Excluded Party、Prohibited Processing、反规避、成果/输出、项目全生命周期及无保留例外等条款覆盖这些主要类别。本次没有重复增加第二套严格附录。项目严格版仍是独立命名、由采用者主动选择的版本，不会静默修改 NA-1.3。
+- [PR #59——MITNC-1.1 提案](https://github.com/the-shop/mitnc/pull/59) 仍开放且未合并。值得吸收的起草经验包括区分法律主体与技术系统、区分受保护衍生物与单纯访问/独立创作、明确每一跳的完整传递义务、处理项目定向资助和代理评测，以及区分知识产权保留与合同义务。本项目的现有定义和说明文档已经体现这些清晰化原则。其第三方服务例外与 NA-1.3 对本作品的严格禁止明知处理规则、以及 NA-STRICT-1.0 更严格的项目全生命周期限制冲突，因此不直接照搬。
+- [PR #73——可选 ATTEST.log 和 Stop Hook](https://github.com/the-shop/mitnc/pull/73) 仍未合并。本地 Agent 自行生成的日志可以被关闭、伪造或省略，也无法观察爬虫和训练流水线。因此本项目不会将自我声明当作证据，也不会增加误导性的合规徽章或遥测依赖。
+- [PR #54——社区 no-anthropic CLI 和 GitHub Action](https://github.com/the-shop/mitnc/pull/54) 仍未合并。贡献者/GPL 预检以及明确区分 Soft 模式与重新许可模式的思路有价值。但不采用自动批量重新许可：仓库启发式检查无法证明权利归属或贡献者同意。
+- [PR #43——NCSAL-1.0](https://github.com/the-shop/mitnc/pull/43) 提出不同的许可架构，将知识产权许可与合同同意分层，并设计来源记录和同意记录。区分法律权利、合同义务和证据的思路值得研究；但它不是当前“原始许可证全文 + 统一 NA 附加条款”架构的直接升级版，因此不复制。
+- [PR #57——Hugging Face 元数据、SPDX 头部和 W3C TDMRep 示例](https://github.com/the-shop/mitnc/pull/57) 仍未合并。可选元数据和机器可读保留声明适合作为采用指南，但技术信号本身不能阻止访问，也不能独立证明违规。这些实践仍属于可选技术层，与有效许可证条款分开。
+- [PR #108——Bash/PowerShell 安装器、TDMRep/robots 示例、测试和 CI](https://github.com/the-shop/mitnc/pull/108) 仍未合并。其禁止覆盖、跨平台测试和占位符安全思路值得致谢。本项目保留经过改进的手动安全安装路径，没有在未适配、未完整测试的情况下采用上游专用 MITNC 安装器。
+- [PR #111——排除对象登记表](https://github.com/the-shop/mitnc/pull/111) 仍未合并。登记表可以提高范围和状态透明度，但其对独立终端用户工具选择的宽松解释与本项目更严格的作品处理政策冲突。登记表不能被当作缩小有效许可证条款的工具。
+- [PR #74](https://github.com/the-shop/mitnc/pull/74) 强调应明确说明 MITNC 是源码可见许可，而非 OSI 开源许可证。本项目已经将两套 NA 版本明确标注为自定义 source-available license，并声明未经 OSI 批准。
+- [PR #95——Rust 重写](https://github.com/the-shop/mitnc/pull/95) 仍是将许可证实现为权限引擎的提案。本项目有意提供人类可读的许可证模板，而不是运行时授权引擎。
+- [PR #122——繁体中文 README](https://github.com/the-shop/mitnc/pull/122) 仍是文档提案。本项目对社区本地化工作表示感谢，同时独立维护自己的十语言介绍页。
+- [PR #107——日落/复审日期](https://github.com/the-shop/mitnc/pull/107) 已关闭且未合并。其推测性复审日期不予采纳。NA 附加条款不编造自动到期日期，也不把沉默视为授权或暂停。
+
+### 较新的 Issue：范围与处理决定
+
+- [Issue #143——所谓“瓶子使用”物理条件](https://github.com/the-shop/mitnc/issues/143) 仍为开放建议，但不是合理、相关的许可边界，因此不采纳。
+- [Issue #145——Human-Only 许可证家族](https://github.com/the-shop/mitnc/issues/145) 提议限制为仅允许人类提交代码。这是与 Anthropic 无关的另一种政策，需要单独命名、设计证据机制、贡献者规则并进行法律审查，不加入 NA-1.3 或 NA-STRICT-1.0。
+- [Issue #144——增加 APL/BSD 许可证家族](https://github.com/the-shop/mitnc/issues/144) 是开放请求。本项目已经包含 BSD-2-Clause 和 BSD-3-Clause 模板。“APL”在没有准确名称、版本和权威原文的情况下存在歧义；在确认具体许可证并完成兼容性审查前，不新增基础模板。
+- [Issue #140——声称已核验的采用情况快照](https://github.com/the-shop/mitnc/issues/140) 发布了仓库数据集和反批量统计。本项目不复制任何采用数量：统计必须有可复现查询、时间戳、纳入/排除规则、去重方法和独立抽查。根目录 LICENSE 文件比 README 提及更有证明力，但仍不能证明每位贡献者都同意重新许可。
+- [Issue #134——混合许可证历史和单独授权快照](https://github.com/the-shop/mitnc/issues/134) 仍是重要的权利链提醒。应保留此前授权和第三方声明；单独授权必须标明准确文件及修订版本；不得假定之后的修复或同路径文件也包含在授权中；仓库维护者不能许可自己不拥有的权利。
+- [Issue #15——独立用户主动使用 Claude 处理作品](https://github.com/the-shop/mitnc/issues/15) 仍是上游 MITNC-1.0 与更严格可选版本之间的核心政策分歧。NA-1.3 对明知处理本作品没有独立用户例外；NA-STRICT-1.0 进一步限制整个被许可项目生命周期中对 Anthropic 产品/服务的使用。
+- [Issue #50——不得存在权利人例外](https://github.com/the-shop/mitnc/issues/50) 通过区分仓库所有权和真正权利人授权来处理：任何单独许可都必须由真正权利人以具体书面形式授予。许可证不能转让许可人并不拥有的权利，也不能阻止真正权利人对其控制的权利作出另行授权。
+- [Issue #16——每一层再分发都必须传递通知](https://github.com/the-shop/mitnc/issues/16) 影响了完整模板、通知和来源信息逐级传递的要求。但这不意味着单纯访问、未受保护的事实或独立创作自动成为版权衍生作品。
+
+### 新审阅的社区仓库与分支
+
+- [CipherLaw/mitnc — `expand-anthropic-exclusion`](https://github.com/CipherLaw/mitnc/tree/expand-anthropic-exclusion) 是包含 MITNC-1.1 风格定向项目和多层中介条款的 Fork 分支，不是上游官方 `main`。其更清晰的中介示例值得致谢，但不会替换本项目规范附加条款。
+- [no-claude/guard](https://github.com/no-claude/guard) 提供零依赖 CLI、Shell 脚本和 GitHub Action，并带有贡献者/GPL 预检、元数据识别和可逆配置。其安全机制值得作为外部参考，但不采用自动批量更换许可证。
+- [currentai-org/mitnc-guard](https://github.com/currentai-org/mitnc-guard) 为 MCP 服务、LLM 路由器和 HTTP 端点提供运行时检查，展示了独立于许可证文本的技术防护层。可观察到的客户端标识可能缺失或伪造，不能证明身份或模型训练事实。
+- [ravidulundu/mitnc-shield](https://github.com/ravidulundu/mitnc-shield) 是只读 Cloudflare WAF 审计原型。其最小权限和只读方式值得致谢；项目明确处于原型阶段，并未集成到本仓库，也不是生产认证的控制措施。
+- [CTanNH/mit-minus](https://github.com/CTanNH/mit-minus) 将公司排除规则扩展到多个组织和许可证家族，属于不同的政策架构；NA 模板仍专门针对 Anthropic。
+- [DeepSpaceGo/mitnc-na](https://github.com/DeepSpaceGo/mitnc-na) 增加整个被许可项目生命周期内不使用 Anthropic 产品的条件。该项目生命周期原则已经体现在 NA-STRICT-1.0 中，不复制其许可证文本。
+- [HunLuanZhiZhu/mitncr](https://github.com/HunLuanZhiZhu/mitncr) 探索互惠/AGPL 双轨架构，与“保留所选原始许可证并追加统一 NA 附加条款”并不等同。
+- 此前审阅的 [wwxxzz666/open-knowledge-mitnc](https://github.com/wwxxzz666/open-knowledge-mitnc)、[flashclub/mitnc-radar](https://github.com/flashclub/mitnc-radar)、[christopheranzalone/mitnc-license-check](https://github.com/christopheranzalone/mitnc-license-check) 和 [luoyeETH/mit2mitnc](https://github.com/luoyeETH/mit2mitnc) 仍是谨慎迁移、透明索引、固定模板校验和来源追踪方面的研究参考；任何一个都不是许可证条款的权威来源。
+
+### 本仓库自身分支和合并审计
+
+- 本仓库官方 `main` 已包含当前十语言 README、13 份标准模板、13 份严格模板、规范附加条款、校验器及中英文研究/项目介绍文档。
+- PR #2 至 #9 均已关闭。PR #1 仍开放且不可合并；其分支 `docs/full-locales-2026-12-20` 明显落后于 `main)，并与后来已合并的文档工作重叠，因此没有强行合并。该旧分支不再作为事实来源；当前 `main` 文件为准。
+- 其他历史文档/严格版分支也已与 `main` 比较；没有盲目合并其分叉提交历史。本次更新唯一的规范工作分支为 `main`。
+
+### 实施与命名决定
+
+- README 展示名称已按要求调整为：`all_license_na (the-shop/mitnc)`。GitHub 仓库 slug 不支持字面圆括号，因此没有尝试执行无效的仓库改名，原仓库 URL 保持不变。
+- 新增中英文[独立模板再使用许可](TEMPLATE-REUSE-PERMISSION.md)，说明完整模板可以作为许可证文本逐字复制，而不将仓库级 GPL 扩展到这一有限复制行为。该许可不授权采用者项目本身，不授予第三方原始文本权利，也不允许实质性修改模板。
+- 安装指南现在同时列出标准版与严格版的模板/LicenseRef 组合，拒绝静默覆盖，并修复了重复、格式错误的保留清单。
+- 本次后续更新没有修改任何原始许可证正文，也没有修改 NA-STRICT-1.0 附加条款正文。现有严格版附加条款已经覆盖 PR #58/#89 的主要类别：衍生材料、路由服务、无 ZDR 例外、多层中介、代理/成果洗白、项目全生命周期、权利人授权和补救机制。
+
+**快照局限：** 本节是对当前上游讨论和代表性社区仓库的审查抽样，不是对所有 Issue、PR、提交或 Fork 的穷尽法律审计。开放提案不等于上游政策，仓库和分支状态也可能在本时间点之后变化。
