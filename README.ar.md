@@ -1,6 +1,6 @@
 **🌐 اللغة:** [English](README.md) · [简体中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · **العربية** · [Français](README.fr.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [Bahasa Indonesia](README.id.md) · [اردو](README.ur.md)
 
-# all_license_na
+# all_license_na (MIT + NO CLAUDE License)
 
 **26 قالبًا مخصصًا كاملًا ضمن 13 عائلة ترخيص رسمية: 13 إصدارًا من NA-1.3 و13 إصدارًا اختياريًا أشد صرامة من NA-STRICT-1.0.**
 
