@@ -112,7 +112,6 @@ all_license_na/
 
 ## 5. 维护者与再利用归属说明
 
-本仓库现提供[独立模板再使用许可](TEMPLATE-REUSE-PERMISSION.zh-CN.md)，并附有[英文版本](TEMPLATE-REUSE-PERMISSION.md)。该许可允许在保留原始声明、Qxw 署名、上游来源及准确自定义标识的前提下，将完整模板逐字复制为独立许可证文本。它不授权采用者项目本身，不允许实质性修改模板，也不授予第三方原始许可证文本的额外权利；仅适用于 Qxw 拥有或控制的权利范围。
 
 **NA 改编作者：** Qxw。  
 **NO CLAUDE 思路的上游来源：** The Shop，MITNC-1.0。  
