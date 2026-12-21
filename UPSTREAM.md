@@ -489,3 +489,45 @@ PR #89 是提案而非上游现行政策；PR #108、#111 在本轮快照时也�
 - [仓库 Issue #11](https://github.com/48ytw4q7zg-sudo/all_license_na/issues/11) 指出 CC0 与 Unlicense 的公有领域奉献/权利放弃，与追加限制之间存在张力。四份组合文件仍逐字保留官方原文，但已在模板文件、README 和法律指南中加入显著警告；若目标是获得可执行的排除限制，则不建议选用。项目不会删除官方奉献条款，也不会声称附加条款能够恢复已经放弃或不可撤销授权的权利。
 - 本仓库分支审计确认 PR #2–#9 均已关闭并合并；PR #1 当时仍开放，但其旧版多语言/法律快照已被已合并的 PR #3 及后续 main 更新取代。逐文件确认没有缺失的独立有效内容后，已在 PR #1 留下说明并以过时草案关闭，而不是强行合并。该分支比当前 main 落后 171 个提交。其余历史分支逐文件对照后，确认变更对应已合并的 PR #3–#9，或属于过时快照；na-1.1 分支比 main 落后 204 个提交且没有领先提交。本次没有整支强行合并。
 - 本轮上游 PR 页面在审查快照中列出 18 个开放提案。[PR #62](https://github.com/the-shop/mitnc/pull/62) 提出固定提交、安全安装、不覆盖 LICENSE 及离线回归测试；本项目已有固定 SHA、下载校验和 POSIX/PowerShell 防覆盖示例，正在补充离线回归测试。[PR #58](https://github.com/the-shop/mitnc/pull/58) 提议单独命名的严格版 MITNC；其有价值的原则是重大限制必须单独选择并版本化，本项目已用 NA-STRICT-1.0 落实。[PR #59](https://github.com/the-shop/mitnc/pull/59) 提议更广泛的 MITNC-1.1 条款和采用工具；其中的独立用户工具例外与本项目有意选择的 NA-1.3 政策不同，因此不复制。[PR #57](https://github.com/the-shop/mitnc/pull/57) 提议 Hugging Face 元数据指南，本项目安装说明已包含相关示例。[PR #54](https://github.com/the-shop/mitnc/pull/54) 提议零依赖 CLI，属于外部采用工具思路，不是许可证正文变更，本项目不将其作为运行时依赖加入。
+
+
+## 13. 最新上游审查与本项目新增采纳内容——2026-12-21
+
+### 已检查的最新开放上游提案
+
+本次记录的上游公开 Pull Requests 页面显示 **18 个开放 PR**。上游官方分支列表只显示 `main`；下表列出的功能分支均由贡献者在自己的 Fork 中维护，并非上游官方新增发布分支。
+
+| 上游提案 | 审查快照中的状态 | 有价值的思路 | all_license_na 的处理 |
+|---|---|---|---|
+| [PR #111——排除登记册](https://github.com/the-shop/mitnc/pull/111)，Fork 分支 [1-dcjiang/mitnc:add-exclusion-register](https://github.com/1-dcjiang/mitnc/tree/add-exclusion-register) | 开放，未合并 | 分开记录依据、范围、结束状态和证据局限 | 采纳登记结构，新增双语 `EXCLUSION-REGISTER`，但**没有**导入上游按主体排除的实质规则；本项目登记册明确记录不同的 Work-specific NA 政策。 |
+| [PR #108——安装脚本、robots/TDM 模板和测试](https://github.com/the-shop/mitnc/pull/108)，Fork 分支 [TurtlesMaster1/mitnc:improve-tooling](https://github.com/TurtlesMaster1/mitnc/tree/improve-tooling) | 开放，未合并 | 防覆盖安装、输入校验、Bash/PowerShell 一致性和自动化测试 | 将可测试安全原则用于本项目固定版本的 13 个基础许可安装示例。不复制只适用于 MITNC 的安装器，也不让采用者执行指向可变远端脚本的命令。 |
+| [PR #62——安全安装](https://github.com/the-shop/mitnc/pull/62)，Fork 分支 [debug-zhang/mitnc:fix/harden-license-installer](https://github.com/debug-zhang/mitnc/tree/fix/harden-license-installer) | 开放，未合并 | 固定来源提交、精确标识校验、临时文件、原子拒绝覆盖和离线测试 | 新增 `tests/test_installation_examples.py`，并在 CI 中检查本项目标准/严格 LicenseRef 及目标文件并发创建行为。 |
+| [PR #57——Hugging Face 元数据与 TDM](https://github.com/the-shop/mitnc/pull/57)，Fork 分支 [minwiki7456/mitnc:docs/tdm-and-hf-metadata](https://github.com/minwiki7456/mitnc/tree/docs/tdm-and-hf-metadata) | 开放，未合并 | 正确填写自定义许可证元数据和机器可读 TDM 信号 | 安装指南已包含 Hugging Face `license: other`、`license_name` 和 `license_link` 示例。爬虫/TDM 文档更新为当前官方说明，并区分不同协议。 |
+| [PR #58——严格版 MITNC](https://github.com/the-shop/mitnc/pull/58) 与 [PR #89——Strict 配套许可](https://github.com/the-shop/mitnc/pull/89) | 开放，未合并 | 重大新增义务应采用独立命名、显式 opt-in 的版本 | 本项目已有 NA-STRICT-1.0：13 份完整可选模板、一个统一规范母本、独立 LicenseRef 标识。不复制尚未合并的 MITNC 条款。 |
+| [PR #59——MITNC-1.1](https://github.com/the-shop/mitnc/pull/59) | 开放，未合并 | 澄清主体/系统、衍生材料范围、逐级传递、专利、TDM 和安装设计 | 作为不同政策方案审查。其独立用户例外与本项目 NA-1.3 明知提交本作品时不设独立用户例外的选择冲突，因此不整套采纳；其中情绪化、非许可正文内容没有引入。 |
+| [PR #73——可选 ATTEST.log 与 Stop hook](https://github.com/the-shop/mitnc/pull/73) | 开放，未合并 | 对遵守本地 Hook 的 Agent 提供可选会话自报 | 不作为法律或合规控制：日志可被关闭或伪造，外部爬虫也不会运行该 Hook。项目不默认收集提示词或个人数据。 |
+| [PR #122——繁体中文 README](https://github.com/the-shop/mitnc/pull/122) | 开放，未合并 | 增加繁体中文入口 | 新增明确标注的 `README.zh-TW.md` 繁体中文导览摘要，链接至完整简体中文指南，并将其加入语言导航；它不计作第 11 份完整翻译。 |
+
+### 新讨论：Issue #14 与 CLAUDE.md 提示
+
+[上游 Issue #14](https://github.com/the-shop/mitnc/issues/14) 及评论提出了两个值得记录的问题：Opus/Sonnet/Fable/Mythos 等名称属于模型/产品名称，不是独立公司关联方；1% 股权门槛可能波及无关投资者，也不等同于实际控制。本项目 NA-1.3 附加条款已明确：只有当模型名称确实指向 Anthropic 产品/系统时才纳入，不会仅凭这些名字认定独立公司关联方。超过 1% 受益权益门槛与实际控制/治理权测试是分开的排除依据；新排除登记册记录了核验、隐私和比例性成本。这些是明确披露的政策取舍，不是法律确定性结论。
+
+[Issue #14 讨论](https://github.com/the-shop/mitnc/issues/14) 也支持使用非约束性的 `CLAUDE.md` 提示。本仓库保留说明性提示，但明确说明它不是许可证正文、不能强制阻止访问，也不能替代仓库权限或网络出站控制。
+
+### 上游 Fork 与贡献者分支审查
+
+本次抽样审查的 Fork 分支包括：
+
+- [1-dcjiang/mitnc](https://github.com/1-dcjiang/mitnc)：`add-exclusion-register`、`add-usage-attestation`、`add-sunset-clause`、`add-for-human-definition`；
+- [TurtlesMaster1/mitnc](https://github.com/TurtlesMaster1/mitnc)：`improve-tooling`；
+- [debug-zhang/mitnc](https://github.com/debug-zhang/mitnc)：`fix/harden-license-installer`；
+- [minwiki7456/mitnc](https://github.com/minwiki7456/mitnc)：`docs/tdm-and-hf-metadata`、`feat/mitnc-strict-variant`；
+- [leonardokidd/mitnc](https://github.com/leonardokidd/mitnc)：`add-mitnc-strict-1.0`。
+
+这些是代表性样本，不声称审核了 GitHub 上所有 Fork。每个分支均按独立提案处理；只在兼容时借鉴文档、版本治理或测试思路，不会不加区分地复制许可证正文、脚本或实质政策条款。
+
+### 本项目当前分支处理状态
+
+本仓库有当前 `main`，另有此前工作遗留的历史分支。PR #2–#9 均已关闭（PR #3–#9 已合并，PR #2 未合并）。过时 PR #1 已与当前 main 对照，确认多语言/法律文档内容已被后续版本取代，留下说明并关闭，未强行合并。历史功能分支逐项比较后，属于已合并、已被取代的快照或明显落后的分支；`na-1.1` 落后 204 个提交且没有领先提交。本轮没有创建新分支，也没有强制改写其他贡献者的历史分支。当前连接器不提供删除分支操作，因此这些历史引用仍可见，不能声称它们已删除。
+
+仓库保持公开且允许 Fork。[GOVERNANCE.md](GOVERNANCE.md) 说明预期模式：任何人都可 Fork、提交 Issue 和 PR；只有维护者合并到正式 main。CODEOWNERS 只请求所有者审查，本身不会执行分支保护。当前连接的 GitHub 接口不提供分支保护写入或仓库改名操作，因此实际保护规则和目标仓库 slug 仍需所有者在 GitHub 设置中完成。
