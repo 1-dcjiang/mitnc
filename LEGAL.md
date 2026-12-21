@@ -144,3 +144,12 @@ No ZDR, no-training, short-retention, private workspace, enterprise plan or thir
 - Upstream issue and fork review: [UPSTREAM.en.md](UPSTREAM.en.md).
 
 **Author:** Qxw. This document is informational, is not legal advice, and does not guarantee enforceability in every jurisdiction.
+
+
+## 12. Newly recorded policy choices and CC0 / Unlicense risk
+
+The latest repository discussions are recorded in [POLICY-DECISIONS.md](POLICY-DECISIONS.md). NA-1.3 deliberately retains a Work-specific knowing-processing restriction even for independent users; NA-STRICT-1.0 separately adds the project-lifecycle restriction. This is the project's own policy choice, not an upstream consensus or an independently verified finding. The project has no telemetry capable of proving every processing event.
+
+The NA-1.3 greater-than-1% beneficial-ownership/economic-interest threshold and the actual-control / project-specific agency tests are distinct. The percentage threshold is not itself proof of control. A genuine custodial or administrative role is not beneficial ownership solely because assets are held for a pooled vehicle, but the text does not create a universal passive-investor exemption for a person who actually beneficially owns more than the stated threshold. These tests can impose difficult, intrusive and disproportionate fact-finding costs; the project does not claim they are easy to verify.
+
+**CC0-1.0 and Unlicense warning:** the four combined files CC0-1.0_NA.md, CC0-1.0_NA_STRICT.md, Unlicense_NA.md and Unlicense_NA_STRICT.md reproduce original public-domain dedication / waiver language. The additional restrictions cannot be assumed to restore rights already waived or narrow irrevocable grants. The original source text is intentionally preserved verbatim. These four combinations are retained for comparison and transparency, but are **not recommended where enforceable Anthropic exclusion is the objective**. Do not remove or rewrite the original dedication language while claiming to preserve the official text.
