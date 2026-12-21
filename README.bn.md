@@ -1,6 +1,6 @@
 **🌐 ভাষা:** [English](README.md) · [简体中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Français](README.fr.md) · **বাংলা** · [Português](README.pt.md) · [Bahasa Indonesia](README.id.md) · [اردو](README.ur.md)
 
-# all_license_na (the-shop/mitnc)
+# all_license_na
 
 **১৩টি সরকারি লাইসেন্স পরিবারের জন্য ২৬টি সম্পূর্ণ কাস্টম টেমপ্লেট: ১৩টি NA-1.3 এবং ১৩টি ঐচ্ছিক আরও কঠোর NA-STRICT-1.0 সংস্করণ।**
 
