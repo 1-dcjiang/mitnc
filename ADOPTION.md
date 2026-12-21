@@ -39,7 +39,7 @@ These have distinct purposes: ClaudeBot is associated with potential model-train
 
 **Hosted browsers are separate.** The `Claude-Agent` token describes a user-directed browser running on Anthropic infrastructure; it is not one of the three crawler user-agent groups above. Its source addresses are published in the dynamic [SAIL feed](https://claude.com/.well-known/sail). A user-agent can be spoofed; verify the source IP against the current feed before classifying a request. See [Anthropic's hosted-browser identification guide](https://support.claude.com/en/articles/18234133-how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s-behalf).
 
-## 4.1. Anthropic's machine-readable AI-training preference signal
+### Anthropic's machine-readable AI-training preference signal
 
 Anthropic says that, beginning October 30, 2026, it has started recognizing the IETF AI Preferences draft's `__usage_ai-training` policy token, with rollout across services and regions continuing over time. The current draft example is:
 
