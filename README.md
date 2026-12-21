@@ -6,7 +6,7 @@
 
 `MITNC-1.0` grants MIT-style permissions to copy, modify, merge, publish, distribute, sublicense, and sell software, research, prose, benchmarks, and other work, while explicitly excluding **Anthropic, PBC** (its affiliates, personnel acting on its behalf, crawlers, training/evaluation pipelines, products, and internal research models) from any rights whatsoever and reserving all text-and-data-mining rights (including under EU DSM Directive Art. 4(3)).
 
-**Not open source, and this repository does not argue that it should be.** OSD §5 requires that a license not discriminate against any person or group, and this license excludes a named party; OSD §6 addresses fields of endeavor and is a separate test. Both statements rest on the text of the OSD and of `LICENSE` alone. A separate draft on how publicly available work claims human benefit (`FH`, v0.4) is at [1-dcjiang/for-human](https://github.com/1-dcjiang/for-human) — a design framework, not a license and not a certification; discussion only, not adopted here, and not relied on above.
+**Not open source, and this repository does not argue that it should be.** OSD §5 requires that a license not discriminate against any person or group, and this license excludes a named party; OSD §6 addresses fields of endeavor and is a separate test. Both statements rest on the text of the OSD and of `LICENSE` alone. A separate draft on how publicly available work claims human benefit (`FH`, v0.5) is at [1-dcjiang/for-human](https://github.com/1-dcjiang/for-human) — a design framework, not a license and not a certification; discussion only, not adopted here, and not relied on above.
 
 ## Why This Exists
 
