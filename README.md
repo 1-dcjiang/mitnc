@@ -1,6 +1,6 @@
 **Language:** [English](README.md) · [简体中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [Bahasa Indonesia](README.id.md) · [اردو](README.ur.md)
 
-# all_license_na (MIT + NO CLAUDE License)
+# all_license_na (the-shop/mitnc)
 
 **26 complete, opt-in custom templates across 13 official license families: 13 NA-1.3 editions and 13 stricter NA-STRICT-1.0 editions. Each keeps the corresponding official license text unchanged and appends a project-maintained, unified restriction addendum.**
 
