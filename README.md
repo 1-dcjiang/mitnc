@@ -245,6 +245,8 @@ For the detailed discussion of upstream issues, pull requests, representative fo
 
 ---
 
+For self-hosted sites and services, the dated Anthropic crawler IP/ASN/hostname reference, official source links, robots.txt examples and firewall/WAF limitations are documented in [NETWORK-INDICATORS.md](NETWORK-INDICATORS.md).
+
 ## 7. Licensing boundaries and important notices
 
 ### Repository GPL-3.0-only and the GPL-3.0NA template are two separate licensing tracks
