@@ -296,3 +296,38 @@ PR #89 是提案而非上游现行政策；PR #108、#111 在本轮快照时也�
 本轮有意仅更新许可证 Markdown 和解释性 Markdown 文档。没有新增脚本、程序、GitHub Actions、自动化、CI 配置、安装器、平台集成或运行时拦截代码。
 
 **审查局限：** 仓库搜索和分支检查是代表性抽样，并非对社区全部 Fork、仓库或提交的穷尽审计。上游官方分支列表只显示 `main`；本文所列功能分支均属于独立 Fork。PR 和分支状态可能在本次快照后变化。
+
+
+## 5. 后续快照——2026-12-21 17:00（UTC+08:00）
+
+本节补查了此前 2026-12-21 审查之后出现的上游讨论和新索引的社区仓库。上游官方分支列表仍只返回 `main`；下列功能分支均属于 Fork，不属于 `the-shop/mitnc` 官方仓库。
+
+### 较新的上游 Pull Requests 与处理决定
+
+- [PR #107——限制到期与复审条款](https://github.com/the-shop/mitnc/pull/107) 已**关闭且未合并**。作者说明，提议的 2027-06-30 复审日期并非基于已观察到的未来政策事实，而是人为设定；之后的更正还撤回了其引用的“mirror source”框架。该分支仅是提案。**不采纳：** NA-1.3 和 NA-STRICT-1.0 不加入推测性的到期日期，也不加入因未回复而自动暂停的机制。严格条款不能为了显得更容易辩护而编造事实或日期。
+- [PR #108——Bash/PowerShell 安装器、TDMRep/robots 模板及测试](https://github.com/the-shop/mitnc/pull/108) 在本快照中仍为**开放、未合并**。默认不覆盖、显式强制覆盖、占位符转义、跨平台一致性测试和元数据提醒值得借鉴。本项目已经提供固定 commit、临时文件和禁止静默覆盖的安装指引；上游安装器专为 MITNC 编写，不能直接复制或宣称兼容 NA 模板。TDMRep/robots 仍是可选的网站实践，不是许可证强制执行机制。
+- [PR #111——排除对象登记表](https://github.com/the-shop/mitnc/pull/111) 仍为**开放、未合并**。登记表的透明化结构值得研究，但该提案明确采用“看是谁在使用，而不是用了什么工具”的解释，因此普通终端用户仅因使用 Claude 并不会被排除。这与 NA-1.3 对明知处理本作品的限制、以及 NA-STRICT-1.0 的项目全生命周期规则冲突。**不作为有效范围条款采纳。** 将来如增加登记表，必须明确从属于被选中的完整许可证，不得暗中缩小其范围。
+- [PR #95——Rust 重写](https://github.com/the-shop/mitnc/pull/95) 仍为开放提案。它试图将文本许可证转为 Rust 权限引擎；本项目有意保持为可供人阅读的许可证模板集合，不声称实现运行时授权系统，因此不采纳。
+- [PR #122——繁体中文 README](https://github.com/the-shop/mitnc/pull/122) 是上游文档本地化提案，作为翻译贡献致谢，不代表上游许可证条款发生变化。
+
+### 较新的上游 Issue 讨论
+
+- [Issue #134——混合许可证历史与单独授权的快照](https://github.com/the-shop/mitnc/issues/134) 提出实际的权利链问题：必须区分此前已发布版本、新增且由自己创作的变更、第三方依赖，以及单独授权的特定快照。本项目采用保守规则：保留旧版本已经授予的权利和第三方声明；单独授权必须标明精确文件/修订版本及真正权利人；维护者不得替自己无权许可的材料授权；也不得假定快照授权自动包含之后的修复或同路径文件。
+- [Issue #112——建议将 MITNC 改名为 MITNA](https://github.com/the-shop/mitnc/issues/112) 认为限制目标是 Anthropic，而不是 Claude 产品名称。本项目已经在版本名称中采用“NO ANTHROPIC”/“NA”，同时保留明确的上游 MITNC 来源致谢。该提议仍是上游讨论，不代表上游项目已经改名。
+- [Issue #130——采用情况追踪器](https://github.com/the-shop/mitnc/issues/130) 链接到社区维护的追踪目录。这类目录可用于发现项目，但统计数字依赖时间和方法，可能存在误报或覆盖不完整；本项目不会将其数字复制为自身已核验的采用统计。
+- [Issue #139——社区贡献者邀请](https://github.com/the-shop/mitnc/issues/139) 在本快照中只是一般性邀请，没有具体许可证条款或实现提案，因此没有从中派生任何法律文本。
+
+### 新索引的社区工具与 Fork 分支
+
+- [wwxxzz666/open-knowledge-mitnc](https://github.com/wwxxzz666/open-knowledge-mitnc) 提供批量迁移脚本，并尝试跳过 Fork、归档仓库和疑似第三方材料。其跳过与预检思路值得致谢；**不采纳批量替换行为**，因为批量更换许可证影响重大，必须逐仓库核验权利人授权，启发式判断无法证明授权成立。
+- [flashclub/mitnc-radar](https://github.com/flashclub/mitnc-radar) 提供通过 GraphQL 核验的公开仓库目录、JSON/CSV 数据和明确的核验方法。作为发现资源致谢；不复制其实时数量，也不将目录统计当作法律证明。
+- [christopheranzalone/mitnc-license-check](https://github.com/christopheranzalone/mitnc-license-check) 采用离线、固定模板摘要校验。其可复现原则值得借鉴；本项目已强化自己的校验器，检查规范附加条款母本，并逐一比较标准版与严格版模板对中的原始许可证正文是否逐字一致。
+- [luoyeETH/mit2mitnc](https://github.com/luoyeETH/mit2mitnc) 提供迁移上游 MITNC 的 Web Bot 和 CLI。它是独立迁移工具，不是本项目自定义模板的安装器；本项目不采用自动批量重新许可。
+- [Raindow-dev/mitnc — `docs/add-claude-md`](https://github.com/Raindow-dev/mitnc/tree/docs/add-claude-md) 新增面向 Agent 的提示文件，但沿用上游 MITNC 对独立用户的工具选择例外。作为文档分支致谢；其政策措辞与 NA 版本的范围不同，因此不复制。
+- [Galygious/mitnc](https://github.com/Galygious/mitnc) 与 [antartica0000/mitnc](https://github.com/antartica0000/mitnc) 是新索引到的、包含上游 MITNC 风格 README 内容的仓库。仅记录为社区镜像/参考，不视为独立法律权威。
+
+### 强化仓库质量门禁
+
+仓库校验器现已在标准版本之外检查全部 13 份严格版模板。对每一组模板，它会核对 NA-1.3 与 NA-STRICT-1.0 的原始许可证正文是否完全一致，并检查两个版本追加的附加条款是否分别与对应规范母本完全一致。这是内容完整性校验；标准版原文的官方来源核验仍然保留。本次校验器更新没有修改根目录 `LICENSE`、26 份完整模板正文、历史 CS-1.0 文件或项目版本号。
+
+**快照局限：** 本节是对上游分支列表、选定 PR/Issue 和新索引社区仓库的定时抽样，并非对所有 Fork、提交或法律立场的穷尽审计。PR/Issue 状态可能在此时间之后变化。
