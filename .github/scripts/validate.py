@@ -212,6 +212,7 @@ def check_readme(path: Path) -> None:
         required_docs = (
             "INSTALLATION.zh-CN.md", "ADOPTION.zh-CN.md", "LEGAL.zh-CN.md",
             "UPSTREAM.md", "PROJECT-OVERVIEW.zh-CN.md", "STRICT-PROFILE.zh-CN.md",
+            "POLICY-DECISIONS.zh-CN.md", "EXCLUSION-REGISTER.zh-CN.md", "GOVERNANCE.md",
             "CONTRIBUTING.md", "CHANGELOG.md", "LICENSE", "MITna-cs.md",
             "NA-CS-1.0-addendum.md",
         )
@@ -219,6 +220,7 @@ def check_readme(path: Path) -> None:
         required_docs = (
             "INSTALLATION.md", "ADOPTION.md", "LEGAL.md", "UPSTREAM.en.md",
             "PROJECT-OVERVIEW.md", "STRICT-PROFILE.md",
+            "POLICY-DECISIONS.md", "EXCLUSION-REGISTER.md", "GOVERNANCE.md",
             "CONTRIBUTING.md", "CHANGELOG.md", "LICENSE", "MITna-cs.md",
             "NA-CS-1.0-addendum.md",
         )
@@ -256,6 +258,11 @@ def check_project_support_docs() -> None:
     required_files = (
         "PROJECT-OVERVIEW.md",
         "PROJECT-OVERVIEW.zh-CN.md",
+        "EXCLUSION-REGISTER.md",
+        "EXCLUSION-REGISTER.zh-CN.md",
+        "POLICY-DECISIONS.md",
+        "POLICY-DECISIONS.zh-CN.md",
+        "GOVERNANCE.md",
         "NETWORK-INDICATORS.md",
         "NETWORK-INDICATORS.zh-CN.md",
         "STRICT-PROFILE.md",
@@ -294,6 +301,26 @@ def check_project_support_docs() -> None:
             for marker in ("non-binding author notice", "zero-data-retention", "cannot technically guarantee"):
                 if marker not in text:
                     fail(f"{name}: missing non-binding access-notice marker {marker!r}")
+        elif name == "EXCLUSION-REGISTER.md":
+            for marker in ("External fact / source record", "Rights Holder policy choice", "Unverified / evidence-limited", "## E-005", "no automatic sunset specified"):
+                if marker not in text:
+                    fail(f"{name}: missing exclusion-register marker {marker!r}")
+        elif name == "EXCLUSION-REGISTER.zh-CN.md":
+            for marker in ("外部事实 / 来源记录", "权利人政策选择", "未经核实 / 证据受限", "E-005", "未规定自动日落"):
+                if marker not in text:
+                    fail(f"{name}: missing exclusion-register marker {marker!r}")
+        elif name == "POLICY-DECISIONS.md":
+            for marker in ("entity-based exclusion", "Work-specific", "no telemetry", "CC0-1.0 and Unlicense warning"):
+                if marker not in text:
+                    fail(f"{name}: missing policy-decision marker {marker!r}")
+        elif name == "POLICY-DECISIONS.zh-CN.md":
+            for marker in ("按主体排除", "针对具体作品", "没有遥测", "CC0 与 Unlicense"):
+                if marker not in text:
+                    fail(f"{name}: missing policy-decision marker {marker!r}")
+        elif name == "GOVERNANCE.md":
+            for marker in ("Default branch:", "`main`", "anyone may", "only the project initiator/maintainer", "CODEOWNERS"):
+                if marker not in text:
+                    fail(f"{name}: missing governance marker {marker!r}")
 
 
 def main() -> int:
@@ -349,13 +376,36 @@ def main() -> int:
 
     check_project_support_docs()
 
+    # Traditional Chinese landing summary is intentionally not counted as a full translation.
+    zh_tw = ROOT / "README.zh-TW.md"
+    if not zh_tw.is_file():
+        fail("README.zh-TW.md: Traditional Chinese landing summary is missing")
+    else:
+        zh_tw_text = read_text(zh_tw)
+        for marker in ("# all_license_na", "README.zh-CN.md", "NA-1.3", "NA-STRICT-1.0",
+                       "EXCLUSION-REGISTER.zh-CN.md", "GOVERNANCE.md", "source-available"):
+            if marker not in zh_tw_text:
+                fail(f"README.zh-TW.md: missing landing-summary marker {marker!r}")
+        if len(zh_tw_text) < 1500:
+            fail("README.zh-TW.md: landing summary is unexpectedly short")
+    tests_path = ROOT / "tests" / "test_installation_examples.py"
+    if not tests_path.is_file():
+        fail("tests/test_installation_examples.py: offline installer regression suite is missing")
+    else:
+        tests_text = read_text(tests_path)
+        for marker in ("test_existing_license_is_never_overwritten_or_downloaded",
+                       "test_destination_created_during_download_is_not_overwritten",
+                       "test_strict_template_pair_is_validated_with_strict_marker"):
+            if marker not in tests_text:
+                fail(f"tests/test_installation_examples.py: missing test {marker!r}")
+
     for name, markers in {
         "NA-STRICT-1.0-ADDENDUM.md": (
             "2.6 **No knowing use of crawler-derived copies",
             "9.3 **Network indicators are evidentiary aids",
             "Schedule A — Dated network and service indicators (2026-12-21)",
             "216.73.216.0/22", "AS4167", "209.249.57.0/24", "2607:6bc0:11::/48", "claude.googleapis.com",
-            "34.162.46.92/32", "https://claude.com/.well-known/sail",
+            "34.162.46.92/32", "https://claude.com/.well-known/sail", "__usage_ai-training",
         ),
         "NETWORK-INDICATORS.md": (
             "What Robotic actually contains", "does not contain a comprehensive list",
@@ -375,6 +425,27 @@ def main() -> int:
             if marker not in support_text:
                 fail(f"{name}: missing network-scope marker {marker!r}")
 
+    for name, markers in {
+        "ADOPTION.md": (
+            "User-agent: ClaudeBot", "User-agent: Claude-User",
+            "User-agent: Claude-SearchBot", "__usage_ai-training",
+            "Claude-Agent", "SAIL feed", "IETF draft",
+        ),
+        "ADOPTION.zh-CN.md": (
+            "User-agent: ClaudeBot", "User-agent: Claude-User",
+            "User-agent: Claude-SearchBot", "__usage_ai-training",
+            "Claude-Agent", "SAIL Feed", "IETF 草案",
+        ),
+        "GOVERNANCE.md": ("open Fork", "main", "CODEOWNERS"),
+    }.items():
+        path = ROOT / name
+        if not path.is_file():
+            fail(f"{name}: missing")
+            continue
+        text_value = read_text(path)
+        for marker in markers:
+            if marker not in text_value:
+                fail(f"{name}: missing current governance/adoption marker {marker!r}")
     for name, markers in {
         "LEGAL.md": ("Worked example: mixed-license history", "Separately authorized prototype", "exact snapshot commit"),
         "LEGAL.zh-CN.md": ("示例：混合许可证历史与单独授权的快照", "单独授权的原型", "准确快照 Commit"),
@@ -452,6 +523,22 @@ def main() -> int:
         ):
             if marker not in legal_text:
                 fail(f"LEGAL.md: missing licensing-boundary marker {marker!r}")
+
+    # Main project governance is discoverable from the primary entry pages.
+    for name, markers in {
+        "README.md": ("GOVERNANCE.md", "EXCLUSION-REGISTER.md", "POLICY-DECISIONS.md"),
+        "README.zh-CN.md": ("GOVERNANCE.md", "EXCLUSION-REGISTER.zh-CN.md", "POLICY-DECISIONS.zh-CN.md"),
+        ".github/pull_request_template.md": ("GOVERNANCE.md", "python3 -m unittest discover -s tests -v"),
+        ".github/CODEOWNERS": ("@48ytw4q7zg-sudo",),
+    }.items():
+        path = ROOT / name
+        if not path.is_file():
+            fail(f"{name}: missing")
+            continue
+        text_value = read_text(path)
+        for marker in markers:
+            if marker not in text_value:
+                fail(f"{name}: missing governance entry marker {marker!r}")
 
     for name in ("UPSTREAM.md", "UPSTREAM.en.md"):
         path = ROOT / name
