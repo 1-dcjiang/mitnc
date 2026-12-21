@@ -39,7 +39,7 @@ Disallow: /
 
 **托管浏览器需要单独处理。** `Claude-Agent` 表示运行在 Anthropic 基础设施上的、由用户请求驱动的浏览器，不属于上述三种爬虫 User-Agent 组。其来源地址发布在动态 [SAIL Feed](https://claude.com/.well-known/sail) 中。User-Agent 可以伪造；判断请求来源前，应将源 IP 与当前 Feed 核对。详见 [Anthropic 托管浏览器识别说明](https://support.claude.com/en/articles/18234133-how-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s-behalf)。
 
-## 3.1 Anthropic 的机器可读 AI 训练偏好信号
+### Anthropic 的机器可读 AI 训练偏好信号
 
 Anthropic 表示，自 2026 年 10 月 30 日起开始识别 IETF AI Preferences 草案中的 `__usage_ai-training` 策略令牌，并逐步向不同服务和地区推出。当前草案示例为：
 
