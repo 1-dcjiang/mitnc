@@ -1,6 +1,6 @@
 **🌐 भाषा:** [English](README.md) · [简体中文](README.zh-CN.md) · **हिन्दी** · [Español](README.es.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [Bahasa Indonesia](README.id.md) · [اردو](README.ur.md)
 
-# all_license_na
+# all_license_na (MIT + NO CLAUDE License)
 
 **13 परिचित आधिकारिक लाइसेंस परिवारों के लिए 26 पूर्ण कस्टम टेम्पलेट: 13 NA-1.3 और 13 वैकल्पिक, अधिक सख्त NA-STRICT-1.0 संस्करण।**
 
