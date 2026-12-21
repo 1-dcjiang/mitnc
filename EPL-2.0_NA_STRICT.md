@@ -268,9 +268,3 @@ THE WORK AND THIS ADDENDUM ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, E
 
 **NA-STRICT-1.0 provenance:** The original license section in each template is reproduced from the corresponding official/SPDX source without alteration. The NA-STRICT-1.0 Addendum is the common, project-authored restriction text maintained by all_license_na. The exact text of this Addendum must be identical in every NA-STRICT-1.0 template.  
 **NA-edition author:** Qxw · **Upstream concept:** The Shop / MITNC · **Project:** https://github.com/48ytw4q7zg-sudo/all_license_na
-
-
----
-
-**NA-STRICT-1.0 provenance:** The original license section in each template is reproduced from the corresponding official/SPDX source without alteration. The NA-STRICT-1.0 Addendum is the common, project-authored restriction text maintained by all_license_na. The exact text of this Addendum must be identical in every NA-STRICT-1.0 template.  
-**NA-edition author:** Qxw · **Upstream concept:** The Shop / MITNC · **Project:** https://github.com/48ytw4q7zg-sudo/all_license_na
