@@ -72,11 +72,21 @@ For POSIX-compatible shells, this example downloads to a temporary file in the d
 ~~~bash
 set -eu
 
-BASE="https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/main"
+REVISION="<reviewed-40-character-commit-sha>"  # Pin the exact commit you reviewed
+case "$REVISION" in
+  *[!0-9a-f]*|'') echo "REVISION must be a full lowercase hexadecimal commit SHA." >&2; exit 1 ;;
+esac
+if [ "${#REVISION}" -ne 40 ]; then
+  echo "REVISION must contain exactly 40 hexadecimal characters." >&2
+  exit 1
+fi
+
+BASE="https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/$REVISION"
 FILE="MITna.md"       # Change to exactly one selected template
+EXPECTED_LICENSE_REF="LicenseRef-MITNA-1.3"  # Match the selected file's exact identifier
 DEST="LICENSE"        # Or LICENSE.md
 
-if [ -e "$DEST" ]; then
+if [ -e "$DEST" ] || [ -L "$DEST" ]; then
   echo "Refusing to overwrite existing $DEST" >&2
   exit 1
 fi
@@ -85,6 +95,32 @@ TMP="$(mktemp "./.license-download.XXXXXX")"
 trap 'rm -f "$TMP"' EXIT
 
 curl -fsSL "$BASE/$FILE" -o "$TMP"
+python3 - "$TMP" "$EXPECTED_LICENSE_REF" <<'PY'
+from pathlib import Path
+import re
+import sys
+
+path = Path(sys.argv[1])
+expected = sys.argv[2]
+raw = path.read_bytes()
+if raw.startswith(b"\xef\xbb\xbf") or b"\r\n" in raw:
+    raise SystemExit("Downloaded template has an unexpected BOM or CRLF line endings.")
+try:
+    text = raw.decode("utf-8")
+except UnicodeDecodeError as exc:
+    raise SystemExit(f"Downloaded template is not valid UTF-8: {exc}")
+
+identifiers = re.findall(
+    r"^SPDX-License-Identifier:\s*(\S+)\s*$", text, flags=re.MULTILINE
+)
+if identifiers != [expected]:
+    raise SystemExit(
+        f"Expected exactly one SPDX identifier {expected!r}; found {identifiers!r}."
+    )
+for marker in ("Author of this NA edition: Qxw", "NA-1.3 Addendum"):
+    if marker not in text:
+        raise SystemExit(f"Downloaded file is missing required marker: {marker}")
+PY
 chmod 644 "$TMP"
 
 if ln "$TMP" "$DEST"; then
@@ -102,24 +138,37 @@ If hard links are unavailable in your environment, download to a separate tempor
 PowerShell example:
 
 ~~~powershell
-$Base = "https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/main"
+REVISION="<reviewed-40-character-commit-sha>"
+if ($REVISION -notmatch '^[0-9a-f]{40}$') {
+    throw "REVISION must be a full 40-character lowercase hexadecimal commit SHA."
+}
+$Base = "https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/$REVISION"
 $File = "MITna.md"
+$ExpectedLicenseRef = "LicenseRef-MITNA-1.3"
 $Destination = "LICENSE"
 
-if (Test-Path $Destination) {
+if (Test-Path -LiteralPath $Destination) {
     throw "Refusing to overwrite existing $Destination"
 }
 
-$Temporary = Join-Path $PWD ".license-download.tmp"
+$Temporary = Join-Path $PWD (".license-download-" + [guid]::NewGuid().ToString("N") + ".tmp")
 try {
     Invoke-WebRequest -Uri "$Base/$File" -OutFile $Temporary
-    if (Test-Path $Destination) {
+    $TemplateText = [System.IO.File]::ReadAllText($Temporary, [System.Text.Encoding]::UTF8)
+    $Ids = [regex]::Matches($TemplateText, '(?m)^SPDX-License-Identifier:\s*(\S+)\s*$')
+    if ($Ids.Count -ne 1 -or $Ids[0].Groups[1].Value -ne $ExpectedLicenseRef) {
+        throw "Downloaded file does not contain the expected single SPDX LicenseRef."
+    }
+    if ($TemplateText -notlike "*Author of this NA edition: Qxw*" -or $TemplateText -notlike "*NA-1.3 Addendum*") {
+        throw "Downloaded file is missing required NA-1.3 markers."
+    }
+    if (Test-Path -LiteralPath $Destination) {
         throw "Destination appeared during download; refusing to overwrite."
     }
     Move-Item -LiteralPath $Temporary -Destination $Destination -NoClobber
 }
 finally {
-    if (Test-Path $Temporary) {
+    if (Test-Path -LiteralPath $Temporary) {
         Remove-Item -LiteralPath $Temporary
     }
 }
@@ -208,6 +257,20 @@ Replace the identifier with the selected template's exact LicenseRef value.
 ~~~
 
 Replace the name and URL for the template you selected.
+
+### Hugging Face Hub — model cards
+
+Hugging Face model cards support custom license metadata. Use `other` for a custom license, then provide the complete custom name and a link to the license file:
+
+~~~yaml
+---
+license: other
+license_name: LicenseRef-MITNA-1.3
+license_link: LICENSE
+---
+~~~
+
+Replace `LicenseRef-MITNA-1.3` with the exact identifier and name of the selected template, and make sure `LICENSE` in that Hub repository contains the complete selected custom license. Do not label the full NA template as plain `mit`, `apache-2.0`, or another upstream SPDX license: the custom NA terms are part of the complete license. See the [Hugging Face model-card license metadata guide](https://huggingface.co/docs/hub/en/model-cards#specifying-a-license).
 
 ### Go and other ecosystems
 
