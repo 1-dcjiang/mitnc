@@ -99,6 +99,71 @@ def check_base_license(path: Path, spdx_id: str) -> None:
         fail(f"{path.name}: original SPDX text for {spdx_id} is not reproduced verbatim")
 
 
+
+def check_strict_templates() -> None:
+    """Check all strict templates against the standard original text and canonical addendum."""
+    strict_addendum_path = ROOT / "NA-STRICT-1.0-ADDENDUM.md"
+    standard_addendum_path = ROOT / "NA-1.3-ADDENDUM.md"
+    if not strict_addendum_path.is_file():
+        fail("NA-STRICT-1.0-ADDENDUM.md: canonical strict addendum is missing")
+        return
+    if not standard_addendum_path.is_file():
+        fail("NA-1.3-ADDENDUM.md: canonical standard addendum is missing")
+        return
+
+    strict_addendum = read_text(strict_addendum_path)
+    standard_addendum = read_text(standard_addendum_path)
+    if not standard_addendum:
+        fail("NA-1.3-ADDENDUM.md: canonical standard addendum is empty")
+
+    for standard_name in BASE_LICENSES:
+        strict_name = standard_name.replace("_NA.md", "_NA_STRICT.md")
+        standard_path = ROOT / standard_name
+        strict_path = ROOT / strict_name
+        if not strict_path.is_file():
+            fail(f"{strict_name}: missing NA-STRICT-1.0 template")
+            continue
+
+        standard_text = read_text(standard_path)
+        strict_text = read_text(strict_path)
+        for marker in (
+            "Author of this NA edition: Qxw",
+            "NA-STRICT-1.0 Addendum",
+            "NA-STRICT-1.0",
+            "Original License Text",
+        ):
+            if marker not in strict_text:
+                fail(f"{strict_name}: missing strict-template marker {marker!r}")
+
+        identifier = re.search(
+            r"^SPDX-License-Identifier: (LicenseRef-[^\\s]+)$",
+            strict_text,
+            re.M,
+        )
+        if not identifier or not identifier.group(1).endswith("Strict-1.0"):
+            fail(f"{strict_name}: expected a custom SPDX LicenseRef ending in Strict-1.0")
+
+        if not strict_text.endswith(strict_addendum):
+            fail(
+                f"{strict_name}: strict addendum differs from the canonical "
+                "NA-STRICT-1.0-ADDENDUM.md text"
+            )
+
+        standard_start = standard_text.find("## Original License Text")
+        strict_start = strict_text.find("## Original License Text")
+        standard_end = standard_text.find("## NA-1.3 Addendum")
+        strict_end = strict_text.find("## NA-STRICT-1.0 Addendum")
+        if min(standard_start, strict_start, standard_end, strict_end) < 0:
+            fail(f"{strict_name}: cannot locate original-license/addendum boundaries")
+            continue
+        standard_original = standard_text[standard_start:standard_end].rstrip()
+        strict_original = strict_text[strict_start:strict_end].rstrip()
+        if standard_original != strict_original:
+            fail(
+                f"{strict_name}: original license section differs from "
+                f"{standard_name}; official source text must remain byte-identical"
+            )
+
 def check_readme(path: Path) -> None:
     text = read_text(path)
 
@@ -230,6 +295,8 @@ def main() -> int:
             fail(f"{name}: missing base NA-1.3 template")
         else:
             check_base_license(path, spdx_id)
+
+    check_strict_templates()
 
     legacy_cs = ROOT / "MITna-cs.md"
     if not legacy_cs.is_file():
