@@ -1,6 +1,6 @@
 **🌐 Idioma:** [English](README.md) · [简体中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [বাংলা](README.bn.md) · **Português** · [Bahasa Indonesia](README.id.md) · [اردو](README.ur.md)
 
-# all_license_na
+# all_license_na (MIT + NO CLAUDE License)
 
 **26 modelos personalizados completos para 13 famílias de licenças oficiais: 13 edições NA-1.3 e 13 edições opcionais mais rigorosas NA-STRICT-1.0.**
 
