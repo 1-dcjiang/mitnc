@@ -128,3 +128,8 @@ Anyone reusing or adapting the NA template text must preserve the complete attri
 This repository provides custom source-available license texts. They are not unmodified standard licenses and are not OSI-approved open-source licenses. Adding NA terms to an original license can create compatibility or enforceability questions, especially across different base-license families and jurisdictions. A license is not a firewall, crawler blocker or proof-of-training system.
 
 Use only rights you own or are authorized to license. Review the complete chosen template and seek qualified legal advice for important, commercial or cross-border adoption.
+
+
+## 6. Newly documented limitations and decisions
+
+The project now maintains [POLICY-DECISIONS.md](POLICY-DECISIONS.md), which records the trade-off between entity-based exclusion and Work-specific tool-use restrictions, the limitations of proving knowledge without telemetry, the intended meaning and costs of the NA-1.3 1% beneficial-ownership threshold, and the treatment of future policy changes. It also prominently flags the CC0 and Unlicense combinations as high-risk and not recommended for enforceable exclusion because their original public-domain dedication / waiver language remains unchanged. This transparency is a project strength; it is not a claim that those combinations are enforceable.
