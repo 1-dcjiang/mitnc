@@ -1,6 +1,6 @@
 **🌐 Idioma:** [English](README.md) · [简体中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · **Español** · [العربية](README.ar.md) · [Français](README.fr.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [Bahasa Indonesia](README.id.md) · [اردو](README.ur.md)
 
-# all_license_na (the-shop/mitnc)
+# all_license_na
 
 **26 plantillas personalizadas completas para 13 familias de licencias oficiales: 13 ediciones NA-1.3 y 13 ediciones opcionales más estrictas NA-STRICT-1.0.**
 
