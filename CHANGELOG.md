@@ -10,6 +10,13 @@
 - Refreshed bilingual upstream research with current PR/Issue discussion, newly observed forks and branch snapshots; clearly distinguished official upstream main from community fork branches.
 - Strengthened `.github/scripts/validate.py` to verify all 13 strict templates, exact equality with the canonical strict addendum, exact equality of each standard addendum with its canonical master, and byte-identical original-license sections between each standard/strict pair.
 - Refreshed bilingual upstream research with later PRs #107/#108/#111, Issues #112/#130/#134/#139, new community tools and the `Raindow-dev/mitnc` `docs/add-claude-md` fork branch. Pending proposals and unmerged branches are explicitly labelled; unsafe bulk relicensing, unsupported adoption counts and policy wording that conflicts with NA scope are not adopted.
+- Refreshed the bilingual upstream review to the 2026-12-21 18:20 (UTC+08:00) snapshot, covering PRs #62/#58/#89/#59/#73/#54/#43/#57/#108/#111/#74/#95/#122/#107, Issues #143/#145/#144/#140/#134/#15/#50/#16, the official upstream branch state and newly reviewed forks/tooling repositories.
+- Audited this repository's own branches and open PR #1. PRs #2–#9 are closed; PR #1 remains stale and non-mergeable, so no force-merge was attempted. Current main is the source of truth.
+- Updated the display title in all ten full-language READMEs to `all_license_na (the-shop/mitnc)`; the actual GitHub slug remains unchanged because parentheses are not valid repository-name characters.
+- Improved POSIX/PowerShell installation guidance with the explicit standard/strict filename and LicenseRef pairs, and corrected a malformed duplicated preservation checklist.
+- Expanded bilingual project acknowledgements for safe-adoption tooling, runtime guardrails, read-only WAF auditing, multi-vendor policy builders and relevant fork branches. The documentation distinguishes external technical controls from operative license terms.
+- Extended CI validation to check the requested display title, newly acknowledged community projects, strict installer instructions and the latest upstream research references.
+- PR #89's separate standalone-template copying permission was reviewed but not added: creating a new reuse grant requires explicit approval from the relevant rights holder. No additional copyright permission is implied.
 - No license-template body, root LICENSE, historical CS-1.0 terms or project version was changed.
 
 ## 1.3.1 — 2026-12-20
