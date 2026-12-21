@@ -318,7 +318,7 @@ def check_project_support_docs() -> None:
                 if marker not in text:
                     fail(f"{name}: missing policy-decision marker {marker!r}")
         elif name == "POLICY-DECISIONS.zh-CN.md":
-            for marker in ("按主体排除", "针对具体作品", "没有遥测", "CC0 和 Unlicense"):
+            for marker in ("按主体排除", "针对具体作品", "没有遥测", "CC0 与 Unlicense"):
                 if marker not in text:
                     fail(f"{name}: missing policy-decision marker {marker!r}")
         elif name == "GOVERNANCE.md":
