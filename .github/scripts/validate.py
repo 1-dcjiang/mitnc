@@ -188,6 +188,8 @@ def check_readme(path: Path) -> None:
         fail(f"{path.name}: missing separate GPL-3.0NA-1.3 custom LicenseRef")
     if "NA-1.3" not in text:
         fail(f"{path.name}: current base-template edition is not documented")
+    if "# all_license_na (the-shop/mitnc)" not in text:
+        fail(f"{path.name}: project title must identify the upstream project in parentheses")
 
     first = text.splitlines()[0] if text.splitlines() else ""
     for name in README_FILES:
@@ -266,10 +268,16 @@ def check_project_support_docs() -> None:
             for marker in ("Repository map", "Acknowledgements", "LeonardoKidd", "TurtlesMaster1", "1-dcjiang"):
                 if marker not in text:
                     fail(f"{name}: missing project-map/credit marker {marker!r}")
+            for marker in ("no-claude/guard", "currentai-org", "CipherLaw", "CTanNH", "debug-zhang"):
+                if marker not in text:
+                    fail(f"{name}: missing current community credit {marker!r}")
         elif name == "PROJECT-OVERVIEW.zh-CN.md":
             for marker in ("仓库目录说明", "致谢与研究借鉴", "LeonardoKidd", "TurtlesMaster1", "1-dcjiang"):
                 if marker not in text:
                     fail(f"{name}: missing project-map/credit marker {marker!r}")
+            for marker in ("no-claude/guard", "currentai-org", "CipherLaw", "CTanNH", "debug-zhang"):
+                if marker not in text:
+                    fail(f"{name}: missing current community credit {marker!r}")
         elif name == "STRICT-PROFILE.md":
             for marker in ("Not an Operative License", "zero-data-retention", "automatically a copyright derivative"):
                 if marker not in text:
@@ -337,6 +345,19 @@ def main() -> int:
 
     check_project_support_docs()
 
+    for name, markers in {
+        "INSTALLATION.md": ("MIT_NA_STRICT.md", "LicenseRef-MITNA-Strict-1.0", "Move-Item", "NoClobber"),
+        "INSTALLATION.zh-CN.md": ("MIT_NA_STRICT.md", "LicenseRef-MITNA-Strict-1.0", "Move-Item", "NoClobber"),
+    }.items():
+        path = ROOT / name
+        if not path.is_file():
+            fail(f"{name}: missing")
+            continue
+        install_text = read_text(path)
+        for marker in markers:
+            if marker not in install_text:
+                fail(f"{name}: missing safe strict-install marker {marker!r}")
+
     license_path = ROOT / "LICENSE"
     if not license_path.is_file():
         fail("LICENSE: missing")
@@ -386,6 +407,8 @@ def main() -> int:
             for marker in (
                 "#50", "#52", "#53", "#59", "#58", "#54", "#43",
                 "#89", "#90", "#108", "#111", "#85", "#92",
+                "#62", "#73", "#57", "#74", "#95", "#122",
+                "#143", "#145", "#144", "#140", "#134", "#15", "#16",
             ):
                 if marker not in upstream_text:
                     fail(f"{name}: missing upstream review item {marker}")
