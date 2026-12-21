@@ -97,6 +97,19 @@ Use a template only for work whose relevant rights you own or are authorized to 
 
 Do not remove third-party notices or relicense dependencies without authority. Where a project combines components under different licenses, document those boundaries and preserve each component's notices. Material already dedicated to the public domain or rights already irrevocably granted may not be available for new restrictions.
 
+### Worked example: mixed-license history and a separately authorized snapshot
+
+Suppose a project released version 1 under standard MIT, then adopts an NA template for its own new work in version 2, while retaining a third-party dependency and separately authorizing one discarded prototype for a named recipient.
+
+| Material | Required treatment |
+|---|---|
+| Version 1 already distributed under MIT | Preserve the MIT notices and distinguish those existing copies and grants from later releases. Do not imply that a later NA notice retroactively rewrites an earlier irrevocable grant. |
+| New original work in version 2 | Identify the exact files or changes, release/tag/commit, first date of the new grant, and the actual rights holders who authorized the selected NA template. |
+| Third-party dependency | Keep its original license and notices. Do not apply the NA addendum to the dependency unless its actual rights holders separately authorize that change. |
+| Separately authorized prototype | Record the exact snapshot commit, file paths, recipient, permitted operations, purpose, duration and onward-disclosure terms in a separate written grant from every relevant Rights Holder. A later fix at the same path is not included unless expressly identified. |
+
+A repository owner cannot grant rights in a contributor's code merely by owning the repository. If the prototype includes contributions from multiple rights holders, each relevant holder must authorize the separate grant or the material must be excluded from the snapshot. A later maintainer cannot assume that a same-path file, a later commit, or an entire repository is covered by a narrow snapshot permission.
+
 ## 9. A license is not technical enforcement
 
 The license text does not technically stop someone from reading a public repository, downloading files, scraping a website or submitting material to a model. Repository permissions, authentication, network restrictions, deployment isolation, logging and evidence preservation are separate engineering controls.
