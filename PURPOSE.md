@@ -6,14 +6,14 @@ Every `[[ … ]]` below is an answer slot. All six are empty on purpose: the ans
 
 ## Why this file would exist
 
-The templates in this repository describe restrictions in detail: who is excluded, on what scope, for how long, and with what evidence status.
+The repository documents restrictions in two places: the templates state who is excluded, on what scope, and for how long, while `EXCLUSION-REGISTER.md` records the evidence status and review state of each entry. Neither states **who is expected to benefit**, **what would count as the restriction failing**, or **when the project should stop**.
 
-They do not state **who is expected to benefit**, **what would count as the restriction failing**, or **when the project should stop**. `README.md` says what this project is, and `PROJECT-OVERVIEW.md` says what it is designed to provide; neither names beneficiaries, and neither offers a falsifiable test. The gap is that narrow, and it is the gap this file is meant to fill.
+`README.md` says what this project is, and `PROJECT-OVERVIEW.md` says what it is designed to provide; neither names beneficiaries, and neither offers a falsifiable test. The gap is that narrow, and it is the gap this file is meant to fill.
 
 Three consequences follow, and each is a technical problem rather than a matter of tone:
 
 1. **Adopters cannot answer "why this one".** If the only stated reason is fear of a provider, the restriction cannot be reconsidered when the fear changes.
-2. **Proportionality has no denominator.** "No narrower means" is unanswerable without a purpose to measure against — which is why the register can honestly say the proportionality test cannot be run.
+2. **Proportionality has no denominator.** "No narrower means" is unanswerable without a purpose to measure against. This is consistent with the register, which lists proportionality among the risks and describes those tests as neither simple nor universally enforceable — an accurate statement of an open question, not a solved one.
 3. **There is no stopping condition.** A policy reversal, a better instrument, or evidence that the exclusion burdens small teams while changing nothing about training: none of those maps to any sentence in the current text.
 
 ## The six questions
@@ -28,7 +28,7 @@ Answer in a few sentences each. Short and falsifiable beats comprehensive and un
 
 `[[ … ]]`
 
-**3. Who pays.** Who bears the cost of the exclusion, including people who never use these templates? Name at least one such group, because there is always one.
+**3. Who pays.** Who bears the cost of the exclusion, including people who never use these templates? Name a group if one is identifiable; if the answer is *none identified*, say what was checked before concluding that. The answer is allowed to be "none" — it just should be an answer rather than a default.
 
 `[[ … ]]`
 
@@ -55,12 +55,17 @@ Questions 4, 5, and 6 should be written so that they can be **disproved**. A pur
 
 ## Linking — the maintainer's call
 
-The repository's README exists in eleven language variants, all exposing the same project map. Adding a line to each is eleven edits plus translation work, which is why this change deliberately touches none of them: one file, nothing else.
+`PROJECT-OVERVIEW.md` describes the documentation surface precisely, and this file uses that description rather than its own count: **ten full-language introductions** (`README.md`, `.zh-CN`, `.hi`, `.es`, `.ar`, `.fr`, `.bn`, `.pt`, `.id`, `.ur`), **one Traditional Chinese landing summary** (`README.zh-TW.md`), and **one compatibility entry point** (`README.en.md`).
 
-If the maintainers want the file discoverable, the link belongs in those eleven files and they are the ones who should write it. Leaving it unlinked is also a legitimate choice — an unlinked purpose file is still readable by anyone who arrives from the issue or from the file list.
+Linking this file from those entry points is therefore ten translation edits plus a summary and a compatibility entry — work that belongs to the maintainers, in the files they own. This change deliberately touches none of them: one file, nothing else. Leaving the file unlinked is also legitimate; it remains readable from the issue, the file list, or a direct link.
 
 ## Maintenance
 
-Update this file when **the evidence behind question 4 changes** — not when the file changes. Wording fixes, typos, and translation updates are not evidence changes and say nothing about the answers.
+Review this file when **the purpose, the exclusion mechanism, or the evidence behind any answer changes** — not when the file changes. Wording fixes, typos, and translation updates are not such changes and say nothing about the answers.
 
-The failure signal is narrower: an answer that stays identical across a material change in the world. If the situation moved and question 4 still reads the same, that answer was aspirational rather than observational — and a purpose file that never needs revision *because* it was never specific enough is the case this test is designed to catch.
+Two failure signals are worth separating:
+
+- an answer that stays identical across a material change in the world; and
+- a file that never needs revision *because* it was never specific enough to need one.
+
+The second is the case this test exists to catch. The first is the ordinary case, and it is not by itself evidence of bad faith.
