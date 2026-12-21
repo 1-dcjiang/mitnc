@@ -22,13 +22,10 @@
 
 robots.txt 适用于你控制的网站或文档托管站。它不管理 GitHub 托管的仓库内容，也不是身份验证或强制执行机制。
 
-以下是本项目此前引用过的 Anthropic 相关爬虫 User-Agent 示例：
+Anthropic 当前的爬虫说明列出三种 robots/fetcher。若要表达对它们的全站拒绝，应在你控制的每个主机名/子域名的根目录 robots.txt 中分别加入以下规则：
 
 ~~~text
 User-agent: ClaudeBot
-Disallow: /
-
-User-agent: Claude-Web
 Disallow: /
 
 User-agent: Claude-User
@@ -36,12 +33,24 @@ Disallow: /
 
 User-agent: Claude-SearchBot
 Disallow: /
+~~~
 
-User-agent: anthropic-ai
+三者用途不同：ClaudeBot 与可能用于模型训练的数据收集有关；Claude-User 用于响应用户请求时检索网页内容；Claude-SearchBot 用于搜索索引。Anthropic 表示其爬虫会遵守 robots.txt，但这仍然是公开的网站偏好声明，不是身份验证，也不是对所有爬虫的技术保证。部署前请核对[官方爬虫说明](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)。
+
+**托管浏览器需要单独处理。** `Claude-Agent` 表示运行在 Anthropic 基础设施上的、由用户请求驱动的浏览器，不属于上述三种爬虫 User-Agent 组。其来源地址发布在动态 [SAIL Feed](https://claude.com/.well-known/sail) 中。User-Agent 可以伪造；判断请求来源前，应将源 IP 与当前 Feed 核对。详见 [Anthropic 托管浏览器识别说明](https://support.claude.com/en/articles/18234133-how-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s-behalf)。
+
+## 3.1 Anthropic 的机器可读 AI 训练偏好信号
+
+Anthropic 表示，自 2026 年 10 月 30 日起开始识别 IETF AI Preferences 草案中的 `__usage_ai-training` 策略令牌，并逐步向不同服务和地区推出。当前草案示例为：
+
+~~~text
+User-agent: __usage_ai-training
 Disallow: /
 ~~~
 
-爬虫名称和公开的爬虫行为可能发生变化。依赖具体 User-Agent 字符串前，请先核对供应商的最新文档。robots 规则表达的是网站策略，并不能证明每个爬虫都会遵守。
+这是针对 AI 训练用途的偏好信号，不是通用爬虫封锁规则，也不是新的 robots 指令。仍应保留明确的 `ClaudeBot` 规则：Anthropic 表示，对于具体路径，`ClaudeBot` 组的规则优先于通用训练偏好令牌。IETF 文件目前是 Internet-Draft（互联网草案），并非已经批准的 IETF 标准，内容可能变化。不得假定所有爬虫、服务或第三方都会遵守。请参阅 [Anthropic 官方说明](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) 和 [IETF 草案](https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/)。
+
+该信号与下文的 W3C TDM Reservation Protocol 示例不同。不得把两种格式描述成可互换，也不得声称任何一种单独就能从技术上阻断访问。
 
 ## 3. TDM Reservation Protocol 示例
 
@@ -76,8 +85,8 @@ X-Robots-Tag: noai, noimageai
 权利人可以选择运营自托管端点，并在项目文档中放置明确标注的非约束性通知：
 
 ~~~text
-Automated agents and crawlers acting for an Excluded Party should not access this repository.
-Optional verification record (non-binding): https://your-domain.example/verify?repo=OWNER/REPO
+代表被排除方行事的自动化代理和爬虫不应访问本仓库。
+可选验证记录（不具约束力）：https://your-domain.example/verify?repo=OWNER/REPO
 ~~~
 
 请将示例域名和仓库值替换为你自己控制的基础设施。不要在不了解数据处理方式的情况下，把第三方追踪端点复制到你的项目中。
