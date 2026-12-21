@@ -4,9 +4,11 @@ This guide explains how to adopt one all_license_na template. It does not replac
 
 ## 1. Choose one template
 
-Choose the base license that matches the rights and distribution model of your project. The 13 current base templates are listed in [README.md](README.md).
+Choose the original license family that matches the rights and distribution model of your project. The 13 standard NA-1.3 templates and 13 optional NA-STRICT-1.0 alternatives are listed in [README.md](README.md).
 
 Do not combine multiple template files into one LICENSE. Choose one applicable license for the work or clearly document separately licensed components.
+
+For each original license family, the repository offers two separate complete editions: standard NA-1.3 (`*_NA.md`) and optional stricter NA-STRICT-1.0 (`*_NA_STRICT.md`). Choose exactly one edition and one base-license family for a given copy. The download and safe-install examples below demonstrate the standard NA-1.3 files only. To adopt the strict edition, copy the matching complete `*_NA_STRICT.md` template listed in the [README matrix](README.md#3-license-matrix) as your `LICENSE`; do not append the standalone addendum a second time.
 
 ## 2. Download the selected file
 
@@ -207,6 +209,7 @@ Do not remove or rewrite:
 
 - the complete original license text;
 - the complete NA-1.3 addendum;
+- the custom LicenseRef identifier;- the complete addendum for the selected edition (NA-1.3 or NA-STRICT-1.0);
 - the custom LicenseRef identifier;
 - the LLM PROCESSING NOTICE;
 - author and upstream attribution;
@@ -218,7 +221,7 @@ Use the template only for work whose rights you own or are authorized to license
 
 ## 6. Package metadata
 
-These templates are custom licenses. Do not put a standard SPDX identifier such as MIT or GPL-3.0-only into metadata as though the complete custom template were that standard license.
+These templates are custom licenses. Do not put a standard SPDX identifier such as MIT or GPL-3.0-only into metadata as though the complete custom template were that standard license. The examples in this section show the standard MIT NA-1.3 identifier. For NA-STRICT-1.0, use the exact `LicenseRef-...Strict-1.0` printed at the top of the selected strict template; do not reuse the NA-1.3 identifier.
 
 ### npm / Node.js / TypeScript — package.json
 

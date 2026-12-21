@@ -4,9 +4,11 @@
 
 ## 1. 选择一个模板
 
-根据项目权利结构和分发方式，选择合适的基础许可证。当前 13 个基础模板见 [README.zh-CN.md](README.zh-CN.md)。
+根据项目权利结构和分发方式，选择合适的原始许可证家族。13 份标准 NA-1.3 模板和 13 份可选 NA-STRICT-1.0 模板见 [README.zh-CN.md](README.zh-CN.md)。
 
 不要把多个模板文件合并成一个 LICENSE。应为相应作品选择一种适用许可证；若项目包含分别授权的组件，应明确记录各组件的许可证边界。
+
+每种原始许可证家族均提供两个独立的完整版本：标准 NA-1.3（`*_NA.md`）和可选的更严格 NA-STRICT-1.0（`*_NA_STRICT.md`）。同一份作品副本只能选择一个版本和一种基础许可证。下面的下载及安全安装示例仅展示标准 NA-1.3 文件。若采用严格版，请从 [README 许可证矩阵](README.zh-CN.md#3-许可证矩阵)复制对应的完整 `*_NA_STRICT.md` 文件作为项目的 `LICENSE`；不要再单独追加一次附加条款母本。
 
 ## 2. 下载所选文件
 
@@ -207,6 +209,7 @@ path.write_text(text, encoding="utf-8")
 
 - 完整的原始许可证文本；
 - 完整的 NA-1.3 附加条款；
+- 自定义 LicenseRef 标识；- 所选版本的完整附加条款（NA-1.3 或 NA-STRICT-1.0）；
 - 自定义 LicenseRef 标识；
 - LLM PROCESSING NOTICE；
 - 作者和上游署名；
@@ -218,7 +221,7 @@ path.write_text(text, encoding="utf-8")
 
 ## 6. 包管理器元数据
 
-这些模板属于定制许可证。不要在元数据中填写 MIT 或 GPL-3.0-only 等标准 SPDX 标识，并把完整的定制模板伪装成对应的标准许可证。
+这些模板属于定制许可证。不要在元数据中填写 MIT 或 GPL-3.0-only 等标准 SPDX 标识，并把完整的定制模板伪装成对应的标准许可证。 本节示例使用标准 MIT NA-1.3 标识。采用 NA-STRICT-1.0 时，必须填写所选严格模板文件头中印出的准确 `LicenseRef-...Strict-1.0`，不得沿用 NA-1.3 标识。
 
 ### npm / Node.js / TypeScript — package.json
 
