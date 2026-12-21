@@ -22,13 +22,10 @@ Choose controls appropriate to the sensitivity of the material. Publicly publish
 
 A robots.txt file is relevant to a website or documentation host you control. It does not govern GitHub-hosted repository contents and is not an authentication or enforcement mechanism.
 
-Example directives for Anthropic-related crawler user-agent names previously referenced by this project:
+Anthropic's current crawler guidance identifies three robots/fetchers. To express a site-wide refusal for each, add a group for each token to the root `robots.txt` of every hostname/subdomain you control:
 
 ~~~text
 User-agent: ClaudeBot
-Disallow: /
-
-User-agent: Claude-Web
 Disallow: /
 
 User-agent: Claude-User
@@ -36,12 +33,24 @@ Disallow: /
 
 User-agent: Claude-SearchBot
 Disallow: /
+~~~
 
-User-agent: anthropic-ai
+These have distinct purposes: ClaudeBot is associated with potential model-training collection; Claude-User retrieves web content at a user's direction; Claude-SearchBot supports search indexing. Anthropic says its crawler bots honor robots.txt, but this is still a published preference, not authentication or a technical guarantee against every crawler. Check the current [official crawler guidance](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) before deployment.
+
+**Hosted browsers are separate.** The `Claude-Agent` token describes a user-directed browser running on Anthropic infrastructure; it is not one of the three crawler user-agent groups above. Its source addresses are published in the dynamic [SAIL feed](https://claude.com/.well-known/sail). A user-agent can be spoofed; verify the source IP against the current feed before classifying a request. See [Anthropic's hosted-browser identification guide](https://support.claude.com/en/articles/18234133-how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s-behalf).
+
+## 4.1. Anthropic's machine-readable AI-training preference signal
+
+Anthropic says that, beginning October 30, 2026, it has started recognizing the IETF AI Preferences draft's `__usage_ai-training` policy token, with rollout across services and regions continuing over time. The current draft example is:
+
+~~~text
+User-agent: __usage_ai-training
 Disallow: /
 ~~~
 
-Crawler names and published crawler behavior may change. Verify current vendor documentation before relying on a particular user-agent string. Robots directives express a site policy; they do not prove that every crawler will comply.
+This is a training-use preference signal, not a general crawler-blocking rule and not a new robots directive. Keep explicit `ClaudeBot` rules: Anthropic says a path-specific `ClaudeBot` group takes precedence over the general training-preference token. The IETF document is an Internet-Draft, not an approved IETF standard; its content may change. Do not assume every crawler, service, or third party honors it. See [Anthropic's explanation](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) and the [IETF draft](https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/).
+
+This signal is distinct from the W3C TDM Reservation Protocol example below. Do not represent the two formats as interchangeable or claim that either alone technically blocks access.
 
 ## 3. TDM Reservation Protocol example
 
