@@ -74,6 +74,7 @@ That is the company's use, and it is excluded — regardless of who pressed the 
 
 - **2026-12-21** — entry created. End date recorded as `TBD`, termination not triggered. Scope split into five lines, including the products-versus-users boundary that was previously ambiguous.
 - **2026-12-21** — added an explicit limit on what this entry governs, after reading a sibling project that takes the opposite boundary (work-bound exclusion, no independent-user exception). The conflict is real: one act, two answers.
+- **2026-12-21** — “Related” now points at that project's own policy and register documents rather than at the discussion thread, which is no longer where the decision lives.
 
 ---
 
@@ -87,4 +88,15 @@ An objection does not automatically suspend the exclusion. The license controls,
 
 The framework this register borrows its vocabulary from — the three tracks and the `TBD` label — is a separate draft at <https://github.com/1-dcjiang/for-human>. It is a proposal, unreviewed and unadopted. This register does not depend on it, and that draft does not endorse this entry.
 
-The opposing reading is not hypothetical. `48ytw4q7zg-sudo/all_license_na` applies a work-bound version of the same idea across 13 license families and states that no independent-user exception exists; the comparison is being argued in <https://github.com/48ytw4q7zg-sudo/all_license_na/issues/10>. Whichever way that discussion ends, it changes nothing in this file: this register states its own boundary and does not claim the other is wrong for its own text.
+The opposing reading is not hypothetical, and it is now written down on its own side rather than argued in a thread. `48ytw4q7zg-sudo/all_license_na` applies a work-bound version of the same idea across 13 license families, keeps the rule that there is no independent-user exception, and records its reasons and costs in two files of its own: [POLICY-DECISIONS.md](https://github.com/48ytw4q7zg-sudo/all_license_na/blob/main/POLICY-DECISIONS.md) and [EXCLUSION-REGISTER.md](https://github.com/48ytw4q7zg-sudo/all_license_na/blob/main/EXCLUSION-REGISTER.md). That project states the same `TBD` end status this register does, and labels its exclusions by evidence status — external fact, rights-holder policy choice, or unverified. The last of those labels is the more useful distinction, and it comes from there, not from here.
+
+So the two projects agree on three things and disagree on one:
+
+| | This register | NA-1.3 / NA-STRICT-1.0 |
+| --- | --- | --- |
+| End status | TBD, explicit | TBD, explicit |
+| Is the exclusion recognized? | No | No |
+| Who names the grounds? | The author | The rights holder |
+| What is excluded | The party | The work |
+
+That last row is the disagreement, and both sides have now stated it as a choice rather than as a default. Neither document is wrong about its own text; a licensee using one of them should know which one they are holding.
