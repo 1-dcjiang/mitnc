@@ -15,7 +15,7 @@
 
 > This repository provides license texts and adoption documentation. It is not a runtime tool, crawler blocker or technical access-control system. Each NA template is a custom **source-available** license text, not an unmodified standard license or an OSI-approved open-source license. Read the complete selected file and [LEGAL.md](LEGAL.md) before adopting it.
 
-**Project map and credits:** [Repository structure, project strengths and acknowledgements](PROJECT-OVERVIEW.md) · [NA-STRICT-1.0 edition guide](STRICT-PROFILE.md) · [Upstream/Fork research](UPSTREAM.en.md).
+**Project map and credits:** [Repository structure, project strengths and acknowledgements](PROJECT-OVERVIEW.md) · [NA-STRICT-1.0 edition guide](STRICT-PROFILE.md) · [Standalone template reuse permission](TEMPLATE-REUSE-PERMISSION.md) · [Upstream/Fork research](UPSTREAM.en.md).
 
 ---
 
@@ -195,7 +195,7 @@ curl -fsSL "$BASE/MIT_NA.md" -o LICENSE
 
 This example uses the mutable main branch and is for illustration. It is not a pinned release. Do not run all template download commands in sequence: each command writes to the same destination, and you should choose exactly one applicable template. Check whether a LICENSE file already exists before installing; use the safe procedure in [INSTALLATION.md](INSTALLATION.md) rather than silently overwriting it.
 
-For reproducible adoption, review the exact source revision and pin its full commit SHA. The repository's VERSION file states **1.3.1**, but a version string is not proof that a corresponding Git tag exists. The v1.3.0 tag is historical and points to the earlier NA-1.2 generation; do not use it as a pinned reference for current NA-1.3 templates.
+For reproducible adoption, review the exact source revision and pin its full commit SHA. The narrow [standalone template reuse permission](TEMPLATE-REUSE-PERMISSION.md) explains how complete templates may be copied as license texts without applying the repository-level GPL to that limited verbatim reproduction; it does not license the adopter's project or permit substantive edits. The repository's VERSION file states **1.3.1**, but a version string is not proof that a corresponding Git tag exists. The v1.3.0 tag is historical and points to the earlier NA-1.2 generation; do not use it as a pinned reference for current NA-1.3 templates.
 
 ---
 
