@@ -188,14 +188,7 @@ This is a custom source-available option, not an unmodified MIT/Apache/GPL/BSD/C
 
 Start with [INSTALLATION.md](INSTALLATION.md) for the complete instructions, including safe installation, placeholder replacement, UTF-8 handling, package metadata, badges and reproducible references.
 
-A minimal download example is:
-
-~~~bash
-BASE="https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/main"
-curl -fsSL "$BASE/MIT_NA.md" -o LICENSE
-~~~
-
-This example uses the mutable main branch and is for illustration. It is not a pinned release. Do not run all template download commands in sequence: each command writes to the same destination, and you should choose exactly one applicable template. Check whether a LICENSE file already exists before installing; use the safe procedure in [INSTALLATION.md](INSTALLATION.md) rather than silently overwriting it.
+Do not use a one-line `curl -o LICENSE` command: it can truncate or replace an existing file and does not validate the selected custom identifier. Follow the pinned, temporary-file, no-overwrite procedure in [INSTALLATION.md](INSTALLATION.md). Choose exactly one complete template.
 
 For reproducible adoption, review the exact source revision and pin its full commit SHA. The repository's VERSION file states **1.3.1**, but a version string is not proof that a corresponding Git tag exists. The v1.3.0 tag is historical and points to the earlier NA-1.2 generation; do not use it as a pinned reference for current NA-1.3 templates.
 
@@ -203,7 +196,7 @@ For reproducible adoption, review the exact source revision and pin its full com
 
 ## 5. Validation, maintenance and contribution
 
-This repository includes a validation script and a GitHub Actions workflow. The validator checks all 13 NA-1.3 templates, all 13 NA-STRICT-1.0 templates, the canonical addenda, byte-identical original-license sections across each standard/strict pair, required attribution, the legacy CS-1.0 files, the root GPL-3.0-only license and the localized project introductions.
+This repository includes a validation script, offline installer regression tests and a GitHub Actions workflow. CI checks all 13 NA-1.3 templates, all 13 NA-STRICT-1.0 templates, canonical addenda, byte-identical original-license sections, required attribution, legacy CS-1.0 files, the root GPL-3.0-only license, localized project introductions and safe installer behavior.
 
 Contributions are welcome through the normal fork workflow:
 
