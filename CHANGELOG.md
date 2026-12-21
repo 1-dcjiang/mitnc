@@ -2,6 +2,21 @@
 
 ## Unreleased — strict-template integrity and upstream research refresh (project version remains 1.3.1)
 
+- Added a bilingual exclusion register recording scope, grounds, evidence labels, review/end status and verification limits; adopted the register structure from upstream PR #111 without importing its different entity-only exclusion policy.
+- Added bilingual policy-decision records for repository Issues #10 and #11. Preserved the deliberate Work-specific NA policy and recorded its telemetry/1% threshold trade-offs; prominently warned that the CC0 and Unlicense combinations are high-risk and not recommended when enforceable exclusion is the objective.
+- Preserved the official CC0-1.0 and Unlicense source sections verbatim in all four templates; no public-domain dedication or waiver language was deleted or rewritten.
+- Updated Anthropic crawler adoption guidance to the current documented crawler groups (ClaudeBot, Claude-User and Claude-SearchBot), separately explained Claude-Agent hosted-browser identification and dynamic SAIL source addresses, and documented the `__usage_ai-training` IETF draft preference token without treating it as a crawler identity or approved standard.
+- Added `__usage_ai-training` to the strict legal Schedule A as a machine-readable preference signal, explicitly distinguishing it from a crawler identity and stating the rollout / IETF Internet-Draft limitations; synchronized the canonical strict addendum byte-for-byte across all 13 strict templates.
+- Added `README.zh-TW.md` as a Traditional Chinese landing summary (not counted as an additional full translation) and linked it from the language menus.
+- Added `GOVERNANCE.md` to describe public Fork/Issue/PR participation, the maintainer-controlled `main` model, CODEOWNERS limitations and the distinction between intended policy and technically enforced branch protection.
+- Updated English/Chinese contribution guidance and the PR checklist to permit repository-only validation/tests/CI while keeping adopter-facing installers, crawler blockers and deployment integrations out of scope.
+- Added bilingual governance, exclusion-register and policy-decision links to the primary README/legal/project-overview documentation.
+- Added offline installer regression tests for successful adoption, no-overwrite, pinned SHA validation, wrong LicenseRef, UTF-8/BOM validation, concurrent destination creation and strict-template markers; CI runs the suite before the repository validator.
+- Audited upstream PRs #57, #58, #59, #62, #73, #89, #108, #111 and #122, representative contributor Fork branches, current upstream Issues and this repository's historical branches. Adopted only compatible documentation, policy-register and test improvements; did not wholesale merge stale or conflicting policy branches.
+- Reviewed and closed stale repository PR #1 after confirming its locale/legal snapshot was superseded by later merged/current-main content; left an explanatory PR comment. No new upstream branch was created and no contributor branch was force-rewritten.
+- The requested repository slug `all_license_na___the-shop_mitnc` remains pending owner-side GitHub rename. The existing README titles remain `all_license_na`; no title suffix is used as a rename substitute.
+- The repository still has historical upstream branch refs. The connected GitHub interface for this session does not expose branch deletion, repository rename or branch-protection write operations; these settings are not claimed to have been changed. The repository remains public, forkable and defaults to `main`.
+
 - Added 13 complete opt-in NA-STRICT-1.0 templates, one for each of the 13 original license families.
 - Added the canonical NA-STRICT-1.0-ADDENDUM.md master and NA-1.3-ADDENDUM.md master. The 13 strict templates share one byte-identical strict addendum; the 13 standard templates were verified against the byte-identical NA-1.3 master.
 - Verified each new strict template preserves its corresponding Original License Text section exactly as in the existing template, with a unique custom LicenseRef-...Strict-1.0.
