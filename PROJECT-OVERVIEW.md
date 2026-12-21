@@ -10,8 +10,8 @@ This guide explains what is in the repository, what the project contributes, and
 
 ```text
 all_license_na/
-├── README.md / README.zh-CN.md / README.*.md
-│   └── Main project introductions in ten languages
+├── README.md / README.zh-CN.md / README.*.md / README.zh-TW.md
+│   └── Ten full language introductions plus a Traditional Chinese landing summary
 ├── NA-1.3-ADDENDUM.md
 │   └── Canonical master copy of the common NA-1.3 addendum
 ├── 13 standard NA-1.3 templates (*_NA.md)
@@ -41,12 +41,18 @@ all_license_na/
 │   └── Upstream issue/PR research, sampled fork comparisons and decisions
 ├── STRICT-PROFILE.md / STRICT-PROFILE.zh-CN.md
 │   └── Explanation and adoption notes for the published NA-STRICT-1.0 edition
+├── EXCLUSION-REGISTER.md / EXCLUSION-REGISTER.zh-CN.md
+│   └── Scope, basis, evidence labels, end status and review limitations
+├── POLICY-DECISIONS.md / POLICY-DECISIONS.zh-CN.md
+│   └── Documented policy choices and high-risk compatibility decisions
 ├── PROJECT-OVERVIEW.md / PROJECT-OVERVIEW.zh-CN.md
 │   └── This repository map, project differentiators and acknowledgements
 ├── CLAUDE.md
 │   └── Non-binding agent notice; not a technical access-control system
 ├── CONTRIBUTING.md
 │   └── Contribution and provenance requirements
+├── tests/test_installation_examples.py
+│   └── Offline tests of pinned, no-overwrite installation examples
 └── .github/
     ├── scripts/validate.py
     │   └── Checks template identity, original license text, notices and docs
@@ -56,7 +62,7 @@ all_license_na/
         └── Change-review checklist
 ```
 
-The ten main-language README files are `README.md`, `README.zh-CN.md`, `README.hi.md`, `README.es.md`, `README.ar.md`, `README.fr.md`, `README.bn.md`, `README.pt.md`, `README.id.md` and `README.ur.md`. `README.en.md` is a compatibility entry point, not an additional full translation.
+The ten full-language README files are `README.md`, `README.zh-CN.md`, `README.hi.md`, `README.es.md`, `README.ar.md`, `README.fr.md`, `README.bn.md`, `README.pt.md`, `README.id.md` and `README.ur.md`. `README.zh-TW.md` is an additional Traditional Chinese landing summary that links to the full Simplified Chinese guide; `README.en.md` is a compatibility entry point, not an additional full translation.
 
 ## 2. What this project is designed to provide
 
@@ -68,6 +74,8 @@ The ten main-language README files are `README.md`, `README.zh-CN.md`, `README.h
 - **Provenance and adoption support.** The repository includes installation instructions, package metadata examples, attribution/flow-down guidance, legal-boundary notes, a validator and GitHub Actions.
 - **Multilingual discovery.** Ten full project introductions make the project easier to assess before an adopter selects a license text.
 - **Reviewable research and governance.** Upstream discussions, sampled Fork branches, decisions to adopt/reject, and acknowledgements are documented instead of treating community proposals as official upstream rules.
+- **Explicit exclusion register.** A bilingual register separates externally documented facts, rights-holder policy choices and unverified hypotheses, and records scope, evidence limits, review status and the absence of an automatic sunset.
+- **Install-safety regression tests.** Offline tests exercise the published POSIX installation example, including fixed-SHA checks, invalid content, destination races and no-overwrite behavior.
 - **Legal and technical controls kept distinct.** The strict addendum includes a dated, non-exhaustive indicator schedule, while bilingual network guides explain how to verify and deploy indicators without treating shared cloud IPs as conclusive identity or claiming a license is a firewall.
 
 These are design and maintenance strengths, not proof that every restriction is enforceable in every jurisdiction. The project does not claim to be the largest license catalog, universally compatible, technically self-enforcing, or legally “the strictest” in all possible repositories.
@@ -93,10 +101,11 @@ The project is independently maintained. The references below acknowledge ideas 
 |---|---|---|---|
 | **The Shop** — [the-shop/mitnc](https://github.com/the-shop/mitnc) | MITNC-1.0, upstream issues and pull requests | Origin of the MIT + NO CLAUDE licensing approach and the public discussion that informed the NA adaptation | Credited as upstream inspiration; this repository is independently maintained and is not endorsed by upstream |
 | **LeonardoKidd** — [MITNC Strict branch](https://github.com/leonardokidd/mitnc/tree/add-mitnc-strict-1.0), [PR #89](https://github.com/the-shop/mitnc/pull/89) | Separately named Strict proposal | Separate version/identifier, explicit routing scope, no ZDR/enterprise shortcut, output-laundering analysis and remediation design | Borrow the separate-version principle; implement a project-authored uniform strict addendum rather than copying the unmerged text |
-| **debug-zhang** — [PR #62](https://github.com/the-shop/mitnc/pull/62) | Fail-safe LICENSE adoption proposal | UTF-8-safe input, pinned source commit, exact placeholder validation, atomic no-overwrite behavior and offline regression tests | Incorporated the safety principles into the existing pinned, validated, non-overwriting POSIX/PowerShell installation guidance; the upstream script remains an unmerged proposal |
-| **TurtlesMaster1** — [tooling branch](https://github.com/TurtlesMaster1/mitnc/tree/improve-tooling), [PR #108](https://github.com/the-shop/mitnc/pull/108) | Bash/PowerShell installers, TDMRep/robots templates and tests | Cross-platform adoption flow, refusing accidental overwrite, validation before writing and testable installer behavior | Acknowledged as a separate tooling proposal; not adopted because scripts, installers, automation and platform work are outside this Markdown-only license repository |
-| **1-dcjiang** — [exclusion-register branch](https://github.com/1-dcjiang/mitnc/tree/add-exclusion-register), [usage-attestation branch](https://github.com/1-dcjiang/mitnc/tree/add-usage-attestation), [sunset branch](https://github.com/1-dcjiang/mitnc/tree/add-sunset-clause) | Exclusion register, optional agent self-attestation and sunset proposal | Explicitly state the grounds, scope, status and limitations of an exclusion; disclose the weakness of self-reported logs | Borrow transparent scope/status documentation. Do not adopt automatic sunset or treat self-attestation as proof; the register's user-permissive reading is not this project's policy |
+| **debug-zhang** — [PR #62](https://github.com/the-shop/mitnc/pull/62) | Fail-safe LICENSE adoption proposal | UTF-8-safe input, pinned source commit, exact identifier validation, no-overwrite behavior and offline regression tests | Added offline regression tests around this project's own POSIX/PowerShell instructions; kept its 13-family LicenseRef and strict-template checks rather than copying an MITNC-only script |
+| **TurtlesMaster1** — [tooling branch](https://github.com/TurtlesMaster1/mitnc/tree/improve-tooling), [PR #108](https://github.com/the-shop/mitnc/pull/108) | Bash/PowerShell installers, TDMRep/robots templates and tests | Cross-platform adoption flow, refusing accidental overwrite, validation before writing and testable installer behavior | Adapted the safety/testing principles to this project's pinned template examples; did not import MITNC-specific scripts or apply scripts that execute a mutable remote main branch |
+| **1-dcjiang** — [exclusion-register branch](https://github.com/1-dcjiang/mitnc/tree/add-exclusion-register), [usage-attestation branch](https://github.com/1-dcjiang/mitnc/tree/add-usage-attestation), [sunset branch](https://github.com/1-dcjiang/mitnc/tree/add-sunset-clause), [PR #111](https://github.com/the-shop/mitnc/pull/111) | Exclusion register, optional agent self-attestation and sunset proposal | Explicitly state grounds, scope, status and limitations; show why self-reported logs are weak evidence | Adopted the register structure only in a bilingual NA-specific register; did not import upstream's entity-only policy, automatic sunset or self-attestation logs |
 | **Raindow-dev** — [CLAUDE.md branch](https://github.com/Raindow-dev/mitnc/tree/docs/add-claude-md) | Non-binding agent notice | A visible machine-reader instruction can communicate the author's preference before a human opens the full license | Keep an informational notice aligned with NA-1.3, while stating that it is non-binding and cannot block access |
+| **minwiki7456** — [PR #57](https://github.com/the-shop/mitnc/pull/57) | Hugging Face metadata, SPDX header and TDM opt-out guidance | Correct custom-license metadata and per-file provenance | Hugging Face `license: other`, explicit `license_name` and `license_link` examples are already documented in the installation guide; no upstream script was copied |
 | **PaulSpaceLab** — [PNAL](https://github.com/PaulSpaceLab/pnal) | Bilingual license guidance and [27-case FAQ](https://github.com/PaulSpaceLab/pnal/blob/main/FAQ.md) | Scenario-based answers for private chat, automatic routing, enterprise/ZDR settings, intermediary use, inadvertent routing and unrelated tools | Use scenario-based documentation as a model; the selected NA-1.3 text remains controlling |
 | **Nagisa Nzenin** — [MITNC Pulse](https://github.com/nagisanzenin/mitnc-pulse) | Design and methodology notes | Make metrics inspectable, expose timestamps and records, retain last good snapshots, and disclose incomplete scans | Useful for any future adoption statistics; no unverified adoption counts are claimed here |
 | **ProgrammedSoul** — [CIC-NA](https://github.com/ProgrammedSoul/CIC-NA) | CC-inspired licenses for non-code creative works | Shows an adjacent need for drawings, models, schematics and fabrication files | A separate project and licensing architecture; not copied into this software-oriented template family |
@@ -110,6 +119,7 @@ The project is independently maintained. The references below acknowledge ideas 
 | **CipherLaw** — [expand-anthropic-exclusion](https://github.com/CipherLaw/mitnc/tree/expand-anthropic-exclusion) | Community branch containing MITNC-1.1-style exclusion language | More explicit treatment of earmarked projects, indirect intermediaries and multi-tier subcontractors | Acknowledged as a proposal branch; not official upstream policy and not copied as operative text |
 | **CTanNH** — [mit-minus](https://github.com/CTanNH/mit-minus) | Per-company policy builder spanning multiple entity categories and base-license families | Demonstrates that exclusion policies can be modular and entity-specific | Not adopted into NA templates: this project remains Anthropic-specific; broad multi-vendor rules require separate named policies and review |
 | **jiwangyihao** — [no-anthropic-licenses](https://github.com/jiwangyihao/no-anthropic-licenses) | Independent multi-family no-Anthropic license suite | Explicit every-hop flow-down and routed-processing scenarios across 22 reference profiles | Acknowledged as a separate, more restrictive architecture; not copied because its license suite and assent model are not a drop-in addendum to the selected official base texts |
+| **PR #122 contributors** — [Traditional Chinese README proposal](https://github.com/the-shop/mitnc/pull/122) | Traditional Chinese language entry | Add a native-language entry for Traditional Chinese users | Added a Traditional Chinese landing summary for this project's own 13-family / 26-template structure, with links to the full Simplified Chinese reference |
 | **SPDX and original license stewards** | [SPDX License List](https://spdx.org/licenses/) and the respective original license texts | Authoritative identification and source texts for the underlying license families | Original copyright and license notices remain with their respective holders; listing does not imply endorsement |
 
 The upstream PRs #58, #59, #62, #73, #89 and #108 discussed below remain proposals unless their current GitHub state says otherwise; unmerged work is not described as official policy. Newly reviewed community tools are acknowledged as independent projects, not as endorsed or integrated dependencies. The current branch snapshot and review date are recorded in [UPSTREAM.en.md](UPSTREAM.en.md).
