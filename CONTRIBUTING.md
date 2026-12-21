@@ -82,7 +82,7 @@ Pull Request 可以包含许可证/配套 Markdown 文档，以及为本仓库�
 
 ## English
 
-**Project scope:** This repository is a Markdown library of adapted license templates based on official license texts. Adopters independently select one complete template and use it for their own work. The project does not provide runtime software, installers or technical blocking tools. Contributions are limited to license-text Markdown files and supporting Markdown documentation.
+**Project scope:** This repository is a Markdown library of adapted license templates based on official license texts. Adopters independently select one complete template and use it for their own work. The project does not provide end-user runtime software, automatic adopters' installers or technical blocking tools. Contributions may include license-text Markdown, supporting documentation, and repository-only validation/tests/CI needed to verify template integrity; those QA tools must not be presented as access blockers.
 
 **Two mandatory rules:**
 
@@ -99,7 +99,8 @@ Adopters choose one complete license. NA-1.3 and NA-STRICT-1.0 are separate alte
 | Add a complete template for another base-license family | Yes | Verify official source text verbatim and append the selected canonical addendum |
 | Revise a shared addendum | Reviewable | Update its one canonical master and synchronize all 13 templates in the same change |
 | README, legal-boundary notes, contribution guide, directory map, acknowledgements and research notes | Yes | Must be accurate and must not overstate enforceability or endorsement |
-| Code, scripts, programs, GitHub Actions, CI workflows, installers, platform configuration or integrations | **Out of scope** | Do not add them to license/documentation PRs |
+| Repository validation scripts, offline tests and CI workflows | Reviewable | Must only verify license text, shared addenda, documentation and safe-install examples; must not collect unnecessary personal data or repository contents |
+| End-user runtime programs, automatic installers, crawler blockers, platform/deployment integrations | **Out of scope** | This is a license-template/documentation repository, not an enforcement or deployment tool |
 
 ### 2. Source and author attribution
 
@@ -140,6 +141,6 @@ Pay particular attention to GPL-family limits on additional terms/further restri
 
 ### 6. PR review
 
-A PR should contain only license Markdown files and supporting Markdown documentation. State the official source of each original license section and whether the common addendum is verbatim-identical to its canonical master. Non-Markdown code, scripts, workflows and platform changes are outside this project's scope.
+A PR may contain license/supporting Markdown and repository-only tests, validation scripts or CI workflows needed to verify them. It must not add end-user installers, crawler blockers or platform deployment tools. State the official source of each original license section, whether the common addendum is byte-identical to its canonical master, and the test commands/results.
 
-The maintainer may review, request changes, merge or reject a PR. An unmerged proposal must never be represented as a published project rule.
+This repository uses an open-fork / maintainer-controlled-main model: anyone may fork the public repository, open issues and submit pull requests; only the project initiator/maintainer approves and merges to the authoritative main branch. Public visibility does not mean that everyone should receive direct write access to main. An unmerged proposal must never be represented as a published project rule.
