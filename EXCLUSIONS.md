@@ -4,6 +4,19 @@ This file records the parties that `MITNC-1.0` excludes in advance, with the gro
 
 This register is not a finding by any institution, is not a claim that any exclusion is recognized, and is not legal advice.
 
+## Scope of this register
+
+This register records **one instrument**: the advance exclusion in `MITNC-1.0` §2, as published in this repository.
+
+It does not describe, adopt, or govern any other project's exclusion, including:
+
+- forks and variants maintained elsewhere — notably `48ytw4q7zg-sudo/all_license_na`, whose NA-1.3 and NA-STRICT-1.0 templates bind the exclusion to **the work being processed** rather than to the party, and state that there is no independent-user exception;
+- any project that adopted an exclusion under a different name and a different scope.
+
+The difference between these is not a difference of drafting. Given the same act — one person running one Claude product over this code — the two produce **different answers**: under this register the person is a licensee using a tool and is not excluded; under a work-bound rule the person is excluded. A project cannot hold both, and a licensee should not have to guess which is in force. One must be chosen, and this repository chooses the one written below.
+
+If you arrived here from a fork or a variant, that fork's text governs your use of that fork.
+
 ## What this register is not
 
 MITNC-1.0 is **not an open source license**. Under the Open Source Definition as it stands, §5 forbids discrimination against persons or groups, and an exclusion of a named party is that kind of discrimination however it is justified. Recording an exclusion honestly does not convert it into an open-source permission, and nothing here asks anyone to pretend otherwise.
@@ -55,10 +68,12 @@ That is the company's use, and it is excluded — regardless of who pressed the 
 - It is not a claim that the exclusion is proportionate. On this track the proportionality test cannot be run, because there is no schedule to test it against, and no such claim is made.
 - It is not a claim that others should adopt the same exclusion, or that the reasoning generalizes to other labs. If the same reasoning would exclude many, the scope was never narrow.
 - It is not permanent by declaration. It is in force with no end scheduled.
+- **It does not reach other instruments.** This entry's boundaries apply to `MITNC-1.0` §2 as published here. A fork whose rule is broader — for example one that excludes a person for processing the work through a listed product — is governed by that fork's text. The two cannot both be applied to one act, and this entry does not claim priority over the other.
 
 ### Change log for this entry
 
 - **2026-12-21** — entry created. End date recorded as `TBD`, termination not triggered. Scope split into five lines, including the products-versus-users boundary that was previously ambiguous.
+- **2026-12-21** — added an explicit limit on what this entry governs, after reading a sibling project that takes the opposite boundary (work-bound exclusion, no independent-user exception). The conflict is real: one act, two answers.
 
 ---
 
@@ -71,3 +86,5 @@ An objection does not automatically suspend the exclusion. The license controls,
 ## Related
 
 The framework this register borrows its vocabulary from — the three tracks and the `TBD` label — is a separate draft at <https://github.com/1-dcjiang/for-human>. It is a proposal, unreviewed and unadopted. This register does not depend on it, and that draft does not endorse this entry.
+
+The opposing reading is not hypothetical. `48ytw4q7zg-sudo/all_license_na` applies a work-bound version of the same idea across 13 license families and states that no independent-user exception exists; the comparison is being argued in <https://github.com/48ytw4q7zg-sudo/all_license_na/issues/10>. Whichever way that discussion ends, it changes nothing in this file: this register states its own boundary and does not claim the other is wrong for its own text.
