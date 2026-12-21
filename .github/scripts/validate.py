@@ -256,6 +256,8 @@ def check_project_support_docs() -> None:
     required_files = (
         "PROJECT-OVERVIEW.md",
         "PROJECT-OVERVIEW.zh-CN.md",
+        "NETWORK-INDICATORS.md",
+        "NETWORK-INDICATORS.zh-CN.md",
         "STRICT-PROFILE.md",
         "STRICT-PROFILE.zh-CN.md",
         "CLAUDE.md",
@@ -267,14 +269,14 @@ def check_project_support_docs() -> None:
             continue
         text = read_text(path)
         if name == "PROJECT-OVERVIEW.md":
-            for marker in ("Repository map", "Acknowledgements", "LeonardoKidd", "TurtlesMaster1", "1-dcjiang"):
+            for marker in ("Repository map", "Acknowledgements", "LeonardoKidd", "TurtlesMaster1", "1-dcjiang", "NETWORK-INDICATORS.md"):
                 if marker not in text:
                     fail(f"{name}: missing project-map/credit marker {marker!r}")
             for marker in ("no-claude/guard", "currentai-org", "CipherLaw", "CTanNH", "debug-zhang", "jiwangyihao/no-anthropic-licenses"):
                 if marker not in text:
                     fail(f"{name}: missing current community credit {marker!r}")
         elif name == "PROJECT-OVERVIEW.zh-CN.md":
-            for marker in ("仓库目录说明", "致谢与研究借鉴", "LeonardoKidd", "TurtlesMaster1", "1-dcjiang"):
+            for marker in ("仓库目录说明", "致谢与研究借鉴", "LeonardoKidd", "TurtlesMaster1", "1-dcjiang", "NETWORK-INDICATORS.zh-CN.md"):
                 if marker not in text:
                     fail(f"{name}: missing project-map/credit marker {marker!r}")
             for marker in ("no-claude/guard", "currentai-org", "CipherLaw", "CTanNH", "debug-zhang", "jiwangyihao/no-anthropic-licenses"):
@@ -346,6 +348,32 @@ def main() -> int:
             check_readme(path)
 
     check_project_support_docs()
+
+    for name, markers in {
+        "NA-STRICT-1.0-ADDENDUM.md": (
+            "2.6 **No knowing use of crawler-derived copies",
+            "9.3 **Network indicators are evidentiary aids",
+            "Schedule A — Dated network and service indicators (2026-12-21)",
+            "216.73.216.0/22", "AS4167", "claude.googleapis.com",
+            "34.162.46.92/32", "https://claude.com/.well-known/sail",
+        ),
+        "NETWORK-INDICATORS.md": (
+            "What Robotic actually contains", "does not contain a comprehensive list",
+            "geri4/robotic", "robots.txt", "false positives", "GitHub-hosted repository",
+        ),
+        "NETWORK-INDICATORS.zh-CN.md": (
+            "Robotic 项目实际包含什么", "并没有提供完整的爬虫网站域名封锁清单",
+            "geri4/robotic", "robots.txt", "误报", "GitHub 托管仓库",
+        ),
+    }.items():
+        path = ROOT / name
+        if not path.is_file():
+            fail(f"{name}: missing")
+            continue
+        support_text = read_text(path)
+        for marker in markers:
+            if marker not in support_text:
+                fail(f"{name}: missing network-scope marker {marker!r}")
 
     for name, markers in {
         "LEGAL.md": ("Worked example: mixed-license history", "Separately authorized prototype", "exact snapshot commit"),
