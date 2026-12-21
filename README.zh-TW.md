@@ -36,6 +36,7 @@ CC0-1.0 和 Unlicense 原文包含公有領域奉獻或權利放棄內容。後�
 - [網路指標與爬蟲部署說明](NETWORK-INDICATORS.zh-CN.md)
 - [上游 Issues、PR、Fork 研究與致謝](UPSTREAM.md)
 - [專案目錄、差異化優勢與社群致謝](PROJECT-OVERVIEW.zh-CN.md)
+- [貢獻與 main 分支治理](GOVERNANCE.md)
 
 ## 使用與貢獻
 
