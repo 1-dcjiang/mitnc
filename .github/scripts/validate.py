@@ -362,7 +362,7 @@ def main() -> int:
             "geri4/robotic", "robots.txt", "false positives", "GitHub-hosted repository",
         ),
         "NETWORK-INDICATORS.zh-CN.md": (
-            "Robotic 项目实际包含什么", "并没有提供完整的爬虫网站域名封锁清单",
+            "Robotic 项目实际包含什么", "并没有提供完整的爬虫网站域名清单",
             "geri4/robotic", "robots.txt", "误报", "GitHub 托管仓库",
         ),
     }.items():
