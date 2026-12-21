@@ -30,7 +30,7 @@ done
 [ -n "$out" ] || exit 90
 printf 'called\\n' >> "$CURL_LOG"
 cp "$CURL_FIXTURE" "$out"
-if [ "\${CURL_MODE:-success}" = "race" ]; then printf 'racing writer\\n' > LICENSE; fi
+if [ "${CURL_MODE:-success}" = "race" ]; then printf 'racing writer\\n' > LICENSE; fi
 """
 
 class InstallerTests(unittest.TestCase):
