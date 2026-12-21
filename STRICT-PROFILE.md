@@ -119,3 +119,8 @@ The current project objective is a targeted Anthropic/Claude restriction. A blan
 ## 11. Current legal status
 
 NA-STRICT-1.0 is available as 13 complete opt-in templates, one for each original license family. The 13 original license sections are preserved verbatim and the project-authored addendum is identical across all 13 strict templates. NA-1.3 remains a separate, less expansive option. The applicable terms are only those in the complete file validly selected and adopted by the actual Rights Holder. The result is custom source-available licensing, not an OSI-approved open-source license. Strict wording does not guarantee enforceability, actual access prevention or successful recovery of evidence. Review the complete selected template and obtain qualified legal advice before use.
+
+
+## 9. Public-domain dedication compatibility warning
+
+The CC0-1.0 and Unlicense strict combinations reproduce public-domain dedication / waiver language. A later NA-STRICT-1.0 addendum cannot be assumed to restore rights already waived or narrow irrevocable permissions. The original text is intentionally preserved verbatim. The files CC0-1.0_NA_STRICT.md and Unlicense_NA_STRICT.md are retained for comparison, but are **not recommended when enforceable Anthropic exclusion is the objective**. See [POLICY-DECISIONS.md](POLICY-DECISIONS.md) and [LEGAL.md](LEGAL.md).
