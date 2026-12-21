@@ -124,3 +124,8 @@ NA-STRICT-1.0 已提供 13 份完整可选模板，分别对应 13 种原始许�
 ## 9. 公有领域奉献条款的兼容性警告
 
 CC0-1.0 和 Unlicense 严格版保留了公有领域奉献/权利放弃内容。后加 NA-STRICT-1.0 附加条款不能被假定为能够恢复已经放弃的权利或缩减不可撤销的既有授权。官方原文有意保持逐字不变。CC0-1.0_NA_STRICT.md 和 Unlicense_NA_STRICT.md 仅为对照而保留，**不建议用于追求可执行 Anthropic 排除限制的场景**。详见 [POLICY-DECISIONS.zh-CN.md](POLICY-DECISIONS.zh-CN.md) 和 [LEGAL.zh-CN.md](LEGAL.zh-CN.md)。
+
+
+## 10. 排除登记册与审查状态
+
+各类排除的依据、作品/项目范围、证据标签、审查/结束状态和核验局限见 [EXCLUSION-REGISTER.zh-CN.md](EXCLUSION-REGISTER.zh-CN.md)。该文件仅供说明；真正适用的仍是采用者选择的完整 `*_NA_STRICT.md` 文件。政策取舍与 CC0/Unlicense 兼容性警告见 [POLICY-DECISIONS.zh-CN.md](POLICY-DECISIONS.zh-CN.md)。
