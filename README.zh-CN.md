@@ -186,14 +186,7 @@ CS-1.0 是单独选择加入的源码共享义务。只有当被许可人明知�
 
 完整说明请阅读 [INSTALLATION.zh-CN.md](INSTALLATION.zh-CN.md)，其中包括安全安装、占位符替换、UTF-8 处理、包管理器元数据、徽章和可复现引用。
 
-最小下载示例：
-
-~~~bash
-BASE="https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/main"
-curl -fsSL "$BASE/MIT_NA.md" -o LICENSE
-~~~
-
-此示例使用可变的 main 分支，仅用于说明下载方式，并不是固定版本。不要连续执行所有模板下载命令：它们会写入同一个目标文件，你应当只选择一种适用模板。安装前请检查项目是否已有 LICENSE；不要静默覆盖，应使用 [INSTALLATION.zh-CN.md](INSTALLATION.zh-CN.md) 中的安全安装方法。
+不要使用一行式 `curl -o LICENSE` 命令：它可能截断或替换已有文件，也不会核验所选自定义标识。请遵循 [INSTALLATION.zh-CN.md](INSTALLATION.zh-CN.md) 中固定 commit、临时文件和拒绝覆盖的安全流程。每个作品只选择一份完整模板。
 
 如需可复现采用，请先审查具体源代码版本，再固定完整 commit SHA。仓库 VERSION 文件当前记录 **1.3.1**，但版本字符串并不代表对应的 Git Tag 一定存在。v1.3.0 Tag 属于历史版本，对应较早的 NA-1.2 代际，不得将它作为当前 NA-1.3 模板的固定引用。
 
@@ -201,7 +194,7 @@ curl -fsSL "$BASE/MIT_NA.md" -o LICENSE
 
 ## 5. 验证、维护与贡献
 
-仓库提供验证脚本和 GitHub Actions 工作流。验证器会检查全部 13 份 NA-1.3 模板、全部 13 份 NA-STRICT-1.0 模板、两套规范附加条款母本、每组标准版/严格版模板中的原始许可证正文是否逐字一致、必要署名、历史 CS-1.0 文件、根目录 GPL-3.0-only 许可证以及各语言项目介绍页。
+仓库提供验证脚本、离线安装回归测试和 GitHub Actions 工作流。CI 会检查全部 13 份 NA-1.3 模板、全部 13 份 NA-STRICT-1.0 模板、规范附加条款母本、原始许可证正文逐字一致性、必要署名、历史 CS-1.0 文件、根目录 GPL-3.0-only 许可证、多语言项目介绍以及安全安装行为。
 
 欢迎通过标准 Fork 流程贡献：
 
