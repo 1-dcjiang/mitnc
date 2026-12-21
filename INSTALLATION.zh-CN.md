@@ -12,60 +12,12 @@
 
 ## 2. 下载所选文件
 
-以下示例使用当前 main 分支。main 是可变分支。如需可复现采用，请先审查相关提交，再将 main 替换为该提交的完整 commit SHA。
+为确保采用过程可审计，不要依赖会变化的 main 分支。请先审查准确的源提交，核对所选完整模板，并记录其 40 位完整 commit SHA；第 3 节会强制校验该固定版本。
 
 v1.3.0 Tag 属于历史版本，对应较早的 NA-1.2 代际，不要将其作为当前 NA-1.3 模板的固定引用。仓库 VERSION 文件当前记录 1.3.1；但不要把这个版本字符串当作 v1.3.1 Git Tag 已存在的证明。
 
-先设置基础 URL：
+不要使用 `curl -o LICENSE` 直接下载到 LICENSE：这种方式可能截断或替换已有文件。请改用第 3 节的故障安全安装脚本。在脚本中，从[标准版矩阵](README.zh-CN.md#3-许可证矩阵)或[严格版矩阵](README.zh-CN.md#3-许可证矩阵)中只选择一个文件名，并填写其对应的准确自定义 `LicenseRef-`。安装脚本会拒绝覆盖已有目标、固定经审查的完整 commit SHA、校验下载文件和版本标记，并且只有校验通过后才创建目标文件。
 
-~~~bash
-BASE="https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/main"
-~~~
-
-从下列文件中**只选择一个**：
-
-~~~bash
-# Apache License 2.0
-curl -fsSL "$BASE/Apache-2.0_NA.md" -o LICENSE
-
-# GNU General Public License v3.0
-curl -fsSL "$BASE/GPL-3.0_NA.md" -o LICENSE
-
-# MIT License
-curl -fsSL "$BASE/MIT_NA.md" -o LICENSE
-
-# BSD 2-Clause
-curl -fsSL "$BASE/BSD-2-Clause_NA.md" -o LICENSE
-
-# BSD 3-Clause
-curl -fsSL "$BASE/BSD-3-Clause_NA.md" -o LICENSE
-
-# Boost Software License 1.0
-curl -fsSL "$BASE/BSL-1.0_NA.md" -o LICENSE
-
-# Creative Commons Zero 1.0
-curl -fsSL "$BASE/CC0-1.0_NA.md" -o LICENSE
-
-# Eclipse Public License 2.0
-curl -fsSL "$BASE/EPL-2.0_NA.md" -o LICENSE
-
-# GNU Affero General Public License v3.0
-curl -fsSL "$BASE/AGPL-3.0_NA.md" -o LICENSE
-
-# GNU General Public License v2.0
-curl -fsSL "$BASE/GPL-2.0_NA.md" -o LICENSE
-
-# GNU Lesser General Public License v2.1
-curl -fsSL "$BASE/LGPL-2.1_NA.md" -o LICENSE
-
-# Mozilla Public License 2.0
-curl -fsSL "$BASE/MPL-2.0_NA.md" -o LICENSE
-
-# The Unlicense
-curl -fsSL "$BASE/Unlicense_NA.md" -o LICENSE
-~~~
-
-以上命令是互斥的备选项。如果依次执行全部命令，后面的命令会不断覆盖前面下载到 LICENSE 的文件。
 
 ## 3. 安全安装：不静默替换已有文件
 
@@ -91,6 +43,18 @@ EXPECTED_LICENSE_REF="LicenseRef-MITNA-1.3"
 # 或者改为更严格的版本（二者不能叠加）：
 # FILE="MIT_NA_STRICT.md"
 # EXPECTED_LICENSE_REF="LicenseRef-MITNA-Strict-1.0"
+case "$FILE" in
+  ""|*/*|*\\*|*..*)
+    echo "FILE 必须是模板文件名，不能是路径。" >&2
+    exit 1
+    ;;
+  *_NA.md|*_NA_STRICT.md) ;;
+  *)
+    echo "FILE 必须指向一份完整 NA 模板。" >&2
+    exit 1
+    ;;
+esac
+
 DEST="LICENSE"        # 也可以使用 LICENSE.md
 
 if [ -e "$DEST" ] || [ -L "$DEST" ]; then
@@ -124,7 +88,12 @@ if identifiers != [expected]:
     raise SystemExit(
         f"预期恰好一个 SPDX 标识 {expected!r}；实际发现 {identifiers!r}。"
     )
-for marker in ("Author of this NA edition: Qxw", "NA-1.3 Addendum"):
+edition_marker = (
+    "NA-STRICT-1.0 Addendum"
+    if expected.endswith("Strict-1.0")
+    else "NA-1.3 Addendum"
+)
+for marker in ("Author of this NA edition: Qxw", edition_marker):
     if marker not in text:
         raise SystemExit(f"下载文件缺少必需标记：{marker}")
 PY
@@ -166,8 +135,145 @@ try {
     if ($Ids.Count -ne 1 -or $Ids[0].Groups[1].Value -ne $ExpectedLicenseRef) {
         throw "下载文件没有包含预期的唯一 SPDX LicenseRef。"
     }
-    if ($TemplateText -notlike "*Author of this NA edition: Qxw*" -or $TemplateText -notlike "*NA-1.3 Addendum*") {
-        throw "下载文件缺少必需的 NA-1.3 标记。"
+    $ExpectedAddendum = if ($ExpectedLicenseRef -match 'Strict-1\.0    if (Test-Path -LiteralPath $Destination) {
+        throw "下载期间目标文件已出现；拒绝覆盖。"
+    }
+    Move-Item -LiteralPath $Temporary -Destination $Destination -NoClobber
+}
+finally {
+    if (Test-Path -LiteralPath $Temporary) {
+        Remove-Item -LiteralPath $Temporary
+    }
+}
+~~~
+
+## 4. 替换版权占位符
+
+只有原始许可证文本明确要求填写的地方才需要替换占位符。
+
+- MIT、BSD-2-Clause 和 BSD-3-Clause：替换相应的年份及版权人占位符。
+- Apache-2.0：替换附录中表示年份和版权所有者的占位符。
+- GPL、AGPL、LGPL、EPL、MPL、BSL、CC0 和 Unlicense：按照具体文件的说明处理；如果原文没有占位符，只能在你确实拥有相应权利的范围内添加自己的版权声明。
+
+Python UTF-8 安全编辑示例：
+
+~~~python
+from pathlib import Path
+
+path = Path("LICENSE")
+text = path.read_text(encoding="utf-8")
+
+if "<year>" not in text:
+    raise SystemExit("未找到预期占位符；请检查实际下载的许可证文件。")
+
+text = text.replace("<year>", "2026")
+text = text.replace("<copyright holders>", "YOUR NAME OR ORGANIZATION")
+
+path.write_text(text, encoding="utf-8")
+~~~
+
+不同许可证使用的占位符名称并不相同。运行替换脚本前应先检查所选文件，不要假设所有模板都包含相同的占位符。
+
+## 5. 保留完整许可证和来源信息
+
+不得删除或改写：
+
+- 完整的原始许可证文本；
+- 所选版本的完整附加条款（NA-1.3 或 NA-STRICT-1.0）；
+- 完整模板中准确的自定义 LicenseRef 标识；
+- LLM PROCESSING NOTICE；
+- 作者和上游署名；
+- 来源信息与逐级传递通知。
+
+如果使用历史 CS-1.0 变体，必须保留其完整且独立的文本和通知。不得将历史 NA-CS-1.0 附录追加到当前 NA-1.3 基础模板。
+
+仅对你拥有相关权利或获得授权许可的作品使用模板。不要删除或替换第三方依赖项附带的许可证声明。
+
+## 6. 包管理器元数据
+
+这些模板属于定制许可证。不要在元数据中填写 MIT 或 GPL-3.0-only 等标准 SPDX 标识，并把完整的定制模板伪装成对应的标准许可证。 本节示例使用标准 MIT NA-1.3 标识。采用 NA-STRICT-1.0 时，必须填写所选严格模板文件头中印出的准确 `LicenseRef-...Strict-1.0`，不得沿用 NA-1.3 标识。
+
+### npm / Node.js / TypeScript — package.json
+
+~~~json
+{
+  "license": "SEE LICENSE IN LICENSE"
+}
+~~~
+
+### Rust — Cargo.toml
+
+~~~toml
+license-file = "LICENSE"
+~~~
+
+使用 license-file 时应删除 license 字段；Cargo 将这两个字段视为互斥配置。
+
+### Python — pyproject.toml（PEP 639）
+
+~~~toml
+license = "LicenseRef-MITNA-1.3"
+license-files = ["LICENSE"]
+~~~
+
+请将该标识替换为你所选模板中的准确 LicenseRef 值。
+
+### Maven — pom.xml
+
+~~~xml
+<licenses>
+  <license>
+    <name>MITNA-1.3</name>
+    <url>https://github.com/48ytw4q7zg-sudo/all_license_na/blob/main/MIT_NA.md</url>
+  </license>
+</licenses>
+~~~
+
+根据你选择的模板，替换名称和 URL。
+
+### Hugging Face Hub — 模型卡
+
+Hugging Face 模型卡支持声明自定义许可证元数据。自定义许可证应将 `license` 设为 `other`，再提供完整的自定义名称和许可证文件链接：
+
+~~~yaml
+---
+license: other
+license_name: LicenseRef-MITNA-1.3
+license_link: LICENSE
+---
+~~~
+
+请将 `LicenseRef-MITNA-1.3` 替换为所选模板的准确标识和名称，并确保该 Hub 仓库中的 `LICENSE` 文件包含完整的定制许可证文本。不要把完整 NA 模板标记成普通的 `mit`、`apache-2.0` 或其他上游 SPDX 许可证，因为自定义 NA 条款也是完整许可证的一部分。请参阅 [Hugging Face 模型卡许可证元数据指南](https://huggingface.co/docs/hub/en/model-cards#specifying-a-license)。
+
+### Go 及其他生态
+
+在源码分发包中保留完整 LICENSE 文件，并在项目文档中写明完整的定制许可证名称和 LicenseRef 标识。其他元数据字段请遵循对应生态当前的规范。
+
+## 7. 可选徽章
+
+MITNA-1.3 示例：
+
+~~~markdown
+[![License: MITNA-1.3](https://img.shields.io/badge/License-MITNA--1.3-red.svg)](https://github.com/48ytw4q7zg-sudo/all_license_na/blob/main/MIT_NA.md)
+~~~
+
+徽章仅用于导航，不能替代实际许可证文件或准确的包元数据。
+
+## 8. 发布前检查
+
+发布前请确认：
+
+1. 所选基础模板与项目预期的授权模式一致。
+2. 已阅读完整原始许可证文本及 NA 附加条款。
+3. 你拥有或有权许可所有纳入范围的权利。
+4. 已检查包元数据、通知和第三方依赖。
+5. 已记录下载文件所依据的、经过审查的 commit SHA。
+6. 对重要或商业用途已请合格法律专业人士审阅。
+
+可选的自托管 TDM 通知及其他技术实践见 [ADOPTION.zh-CN.md](ADOPTION.zh-CN.md)。授权范围和兼容性边界见 [LEGAL.zh-CN.md](LEGAL.zh-CN.md)。
+) { "NA-STRICT-1.0 Addendum" } else { "NA-1.3 Addendum" }
+    if ($TemplateText -notlike "*Author of this NA edition: Qxw*" -or $TemplateText -notlike "*$ExpectedAddendum*") {
+        throw "下载文件缺少预期的 NA 版本标记。"
     }
     if (Test-Path -LiteralPath $Destination) {
         throw "下载期间目标文件已出现；拒绝覆盖。"
