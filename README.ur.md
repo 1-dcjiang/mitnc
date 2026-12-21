@@ -1,6 +1,6 @@
 **🌐 زبان:** [English](README.md) · [简体中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [Bahasa Indonesia](README.id.md) · **اردو**
 
-# all_license_na (the-shop/mitnc)
+# all_license_na
 
 **13 سرکاری لائسنس خاندانوں کے لیے 26 مکمل حسبِ ضرورت ٹیمپلیٹس: 13 NA-1.3 ایڈیشن اور 13 اختیاری زیادہ سخت NA-STRICT-1.0 ایڈیشن۔**
 
