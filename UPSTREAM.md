@@ -481,3 +481,11 @@ PR #89 是提案而非上游现行政策；PR #108、#111 在本轮快照时也�
 - README 标题继续保持 `all_license_na`，不在任何 README 标题后拼接上游名称。
 - 期望的仓库 slug 格式为 `all_license_na___the-shop_mitnc`。当前 GitHub 连接器没有仓库改名操作，因此尚未更改实际 slug；没有使用 README 变通方式伪装改名。
 - 当前仓库的 `main` 仍是规范分支。不会仅因历史分支包含某个孤立想法就强行合并；规范严格版附加条款及全部 13 份严格模板已在 `main` 同步。
+
+
+## 12. 仓库后续决策——2026-12-21
+
+- [仓库 Issue #10](https://github.com/48ytw4q7zg-sudo/all_license_na/issues/10) 比较按主体排除与按作品工具使用触发限制两种口径。本项目本轮保留已发布的 NA-1.3 和 NA-STRICT-1.0 条款，但已在 [POLICY-DECISIONS.zh-CN.md](POLICY-DECISIONS.zh-CN.md) 明确记录取舍：没有遥测意味着本项目无法证明每一次作品处理行为；按作品处理触发限制是权利人明确选择的政策，不是上游共识或独立机构认定。记录区分外部公开事实、维护者政策声明和未经核实的指控；审查日期写为 TBD，不编造到期日。文件还说明 1% 受益所有权门槛与实际控制是两项独立测试，并披露核验、隐私和比例性成本。
+- [仓库 Issue #11](https://github.com/48ytw4q7zg-sudo/all_license_na/issues/11) 指出 CC0 与 Unlicense 的公有领域奉献/权利放弃，与追加限制之间存在张力。四份组合文件仍逐字保留官方原文，但已在模板文件、README 和法律指南中加入显著警告；若目标是获得可执行的排除限制，则不建议选用。项目不会删除官方奉献条款，也不会声称附加条款能够恢复已经放弃或不可撤销授权的权利。
+- 本仓库分支审计确认 PR #2–#9 均已关闭并合并；PR #1 当时仍开放，但其旧版多语言/法律快照已被已合并的 PR #3 及后续 main 更新取代。逐文件确认没有缺失的独立有效内容后，已在 PR #1 留下说明并以过时草案关闭，而不是强行合并。该分支比当前 main 落后 171 个提交。其余历史分支逐文件对照后，确认变更对应已合并的 PR #3–#9，或属于过时快照；na-1.1 分支比 main 落后 204 个提交且没有领先提交。本次没有整支强行合并。
+- 本轮上游 PR 页面在审查快照中列出 18 个开放提案。[PR #62](https://github.com/the-shop/mitnc/pull/62) 提出固定提交、安全安装、不覆盖 LICENSE 及离线回归测试；本项目已有固定 SHA、下载校验和 POSIX/PowerShell 防覆盖示例，正在补充离线回归测试。[PR #58](https://github.com/the-shop/mitnc/pull/58) 提议单独命名的严格版 MITNC；其有价值的原则是重大限制必须单独选择并版本化，本项目已用 NA-STRICT-1.0 落实。[PR #59](https://github.com/the-shop/mitnc/pull/59) 提议更广泛的 MITNC-1.1 条款和采用工具；其中的独立用户工具例外与本项目有意选择的 NA-1.3 政策不同，因此不复制。[PR #57](https://github.com/the-shop/mitnc/pull/57) 提议 Hugging Face 元数据指南，本项目安装说明已包含相关示例。[PR #54](https://github.com/the-shop/mitnc/pull/54) 提议零依赖 CLI，属于外部采用工具思路，不是许可证正文变更，本项目不将其作为运行时依赖加入。
