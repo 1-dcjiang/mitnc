@@ -33,6 +33,8 @@ all_license_na/
 │   └── Installation, pinned revisions, placeholders and package metadata
 ├── ADOPTION.md / ADOPTION.zh-CN.md
 │   └── Optional technical controls, TDM signals and their limitations
+├── NETWORK-INDICATORS.md / NETWORK-INDICATORS.zh-CN.md
+│   └── Dated Anthropic IP/ASN/hostname indicators and deployment limits
 ├── LEGAL.md / LEGAL.zh-CN.md
 │   └── License-family boundaries, compatibility cautions and disclaimers
 ├── UPSTREAM.en.md / UPSTREAM.md
@@ -66,6 +68,7 @@ The ten main-language README files are `README.md`, `README.zh-CN.md`, `README.h
 - **Provenance and adoption support.** The repository includes installation instructions, package metadata examples, attribution/flow-down guidance, legal-boundary notes, a validator and GitHub Actions.
 - **Multilingual discovery.** Ten full project introductions make the project easier to assess before an adopter selects a license text.
 - **Reviewable research and governance.** Upstream discussions, sampled Fork branches, decisions to adopt/reject, and acknowledgements are documented instead of treating community proposals as official upstream rules.
+- **Legal and technical controls kept distinct.** The strict addendum includes a dated, non-exhaustive indicator schedule, while bilingual network guides explain how to verify and deploy indicators without treating shared cloud IPs as conclusive identity or claiming a license is a firewall.
 
 These are design and maintenance strengths, not proof that every restriction is enforceable in every jurisdiction. The project does not claim to be the largest license catalog, universally compatible, technically self-enforcing, or legally “the strictest” in all possible repositories.
 
