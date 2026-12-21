@@ -23,7 +23,7 @@ A public repository does not mean every visitor should receive direct write perm
 
 The `.github/CODEOWNERS` file names `@48ytw4q7zg-sudo` as owner for all paths. CODEOWNERS requests review; **it does not, by itself, prevent direct pushes or enforce a protected branch**. GitHub branch-protection / ruleset settings must separately require Pull Requests, owner approval and passing CI, and prohibit force-push/deletion if those controls are to be technically enforced.
 
-At the time of this governance record, the connected GitHub interface did not expose branch deletion, repository rename or branch-protection write operations. Therefore:
+At the time of this governance record, the connected GitHub interface did not expose branch deletion, repository rename or branch-protection write operations, and branch-protection status could not be independently verified. Therefore:
 - no additional branch was created by this maintenance pass;
 - historical branches created by earlier work or other contributors were not rewritten or deleted;
 - the repository remains publicly forkable and `main` remains the default branch;
