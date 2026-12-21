@@ -65,7 +65,7 @@ curl -fsSL "$BASE/MPL-2.0_NA.md" -o LICENSE
 curl -fsSL "$BASE/Unlicense_NA.md" -o LICENSE
 ~~~
 
-The commands above are alternatives. Running them all in sequence would overwrite LICENSE repeatedly.
+The commands above are alternatives. Running them all in sequence would overwrite LICENSE repeatedly. For a strict template, change both `FILE` and `EXPECTED_LICENSE_REF` to the strict pair shown in the comment; never combine a standard and strict template or append either canonical addendum a second time.
 
 ## 3. Safer installation without silently replacing an existing file
 
@@ -84,8 +84,13 @@ if [ "${#REVISION}" -ne 40 ]; then
 fi
 
 BASE="https://raw.githubusercontent.com/48ytw4q7zg-sudo/all_license_na/$REVISION"
-FILE="MIT_NA.md"       # Change to exactly one selected template
-EXPECTED_LICENSE_REF="LicenseRef-MITNA-1.3"  # Match the selected file's exact identifier
+# Choose exactly one pair. Standard edition:
+FILE="MIT_NA.md"
+EXPECTED_LICENSE_REF="LicenseRef-MITNA-1.3"
+
+# Or choose the stricter edition instead (do not stack both):
+# FILE="MIT_NA_STRICT.md"
+# EXPECTED_LICENSE_REF="LicenseRef-MITNA-Strict-1.0"
 DEST="LICENSE"        # Or LICENSE.md
 
 if [ -e "$DEST" ] || [ -L "$DEST" ]; then
@@ -208,9 +213,8 @@ Placeholder names differ by license. Inspect the selected file before using a re
 Do not remove or rewrite:
 
 - the complete original license text;
-- the complete NA-1.3 addendum;
-- the custom LicenseRef identifier;- the complete addendum for the selected edition (NA-1.3 or NA-STRICT-1.0);
-- the custom LicenseRef identifier;
+- the complete addendum for the selected edition (NA-1.3 or NA-STRICT-1.0);
+- the exact custom LicenseRef identifier printed in that complete template;
 - the LLM PROCESSING NOTICE;
 - author and upstream attribution;
 - provenance and flow-down notices.
