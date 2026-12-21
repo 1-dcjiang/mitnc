@@ -245,6 +245,8 @@ Upstream: MIT + NO CLAUDE License (MITNC-1.0), Copyright (c) 2026 The Shop — h
 
 ---
 
+对于自行托管的网站和服务，带日期的 Anthropic 爬虫 IP/ASN/主机名参考、官方来源链接、robots.txt 示例及防火墙/WAF 局限见 [NETWORK-INDICATORS.zh-CN.md](NETWORK-INDICATORS.zh-CN.md)。
+
 ## 7. 授权边界与重要声明
 
 ### 仓库 GPL-3.0-only 与 GPL-3.0NA 模板属于两个独立授权轨道
