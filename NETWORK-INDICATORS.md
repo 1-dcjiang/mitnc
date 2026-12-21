@@ -23,12 +23,12 @@ The full list is reproduced in Schedule A of the canonical strict addendum so th
 - 15 crawler IPv4 prefixes from the published bots.json snapshot;
 - Anthropic outbound service ranges, clearly distinguished from crawler-only addresses;
 - inbound API / Console / claude.ai destination ranges, clearly distinguished from source addresses;
-- five ASN numbers referenced by Robotic;
+- five ASN numbers and four non-empty announced route prefixes in the Robotic snapshot;
 - service and routing hostnames documented by Anthropic;
 - crawler / hosted-browser user-agent tokens;
 - five retired addresses explicitly marked as inactive.
 
-Do not collapse these categories into one undifferentiated blocklist. In particular, inbound API destination ranges are not crawler source ranges. Outbound service ranges can include customer-facing integration traffic. ASN-level blocking can have a wider blast radius than a host-specific rule.
+Do not collapse these categories into one undifferentiated blocklist. In particular, inbound API destination ranges are not crawler source ranges. Outbound service ranges can include customer-facing integration traffic. The Robotic snapshot's non-empty announced routes include 209.249.57.0/24, 160.79.104.0/23, 2607:6bc0::/48 and 2607:6bc0:11::/48. ASN-level blocking can have a wider blast radius than a host-specific rule.
 
 ## 3. Dynamic feeds and source hierarchy
 
