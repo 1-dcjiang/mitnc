@@ -10,8 +10,8 @@
 
 ```text
 all_license_na/
-├── README.md / README.zh-CN.md / README.*.md
-│   └── 十种语言的项目介绍入口
+├── README.md / README.zh-CN.md / README.*.md / README.zh-TW.md
+│   └── 十种完整语言项目介绍，另有繁体中文导览摘要
 ├── NA-1.3-ADDENDUM.md
 │   └── 统一 NA-1.3 附加条款的规范母本
 ├── 13 个标准 NA-1.3 模板（*_NA.md）
@@ -41,12 +41,18 @@ all_license_na/
 │   └── 上游 Issue/PR 研究、抽样 Fork 对比及采纳/拒绝理由
 ├── STRICT-PROFILE.md / STRICT-PROFILE.zh-CN.md
 │   └── 已发布 NA-STRICT-1.0 版本的说明及采用边界文本
+├── EXCLUSION-REGISTER.md / EXCLUSION-REGISTER.zh-CN.md
+│   └── 排除范围、依据、证据标签、结束状态和审查局限
+├── POLICY-DECISIONS.md / POLICY-DECISIONS.zh-CN.md
+│   └── 政策取舍和高风险兼容性决策记录
 ├── PROJECT-OVERVIEW.md / PROJECT-OVERVIEW.zh-CN.md
 │   └── 本目录说明、项目优势、研究致谢
 ├── CLAUDE.md
 │   └── 非约束性 Agent 提示；不具备技术访问控制能力
 ├── CONTRIBUTING.md
 │   └── 贡献流程和来源记录要求
+├── tests/test_installation_examples.py
+│   └── 对固定版本、防覆盖安装示例的离线测试
 └── .github/
     ├── scripts/validate.py
     │   └── 检查模板标识、原始许可证文本、通知和文档要求
@@ -56,7 +62,7 @@ all_license_na/
         └── 变更审查清单
 ```
 
-十种完整语言版 README 分别为：`README.md`、`README.zh-CN.md`、`README.hi.md`、`README.es.md`、`README.ar.md`、`README.fr.md`、`README.bn.md`、`README.pt.md`、`README.id.md` 和 `README.ur.md`。`README.en.md` 是兼容入口，不额外计为一种完整译文。
+十种完整语言版 README 分别为：`README.md`、`README.zh-CN.md`、`README.hi.md`、`README.es.md`、`README.ar.md`、`README.fr.md`、`README.bn.md`、`README.pt.md`、`README.id.md` 和 `README.ur.md`。另有 `README.zh-TW.md` 繁体中文导览摘要，链接至完整简体中文指南；`README.en.md` 是兼容入口，不额外计为一种完整译文。
 
 ## 2. 本项目希望提供的核心价值
 
@@ -66,7 +72,9 @@ all_license_na/
 - **更明确的主体与路由边界。** NA-1.3 涉及定义中的 Anthropic 相关主体、所有权/控制关系、定向活动、中介、隐藏路由、权利人自我授权限制、禁止转交和反规避。最终应以所选模板中的完整定义和阈值为准。
 - **授权轨道分离。** 历史 NA-1.2 + CS-1.0 材料继续单独命名，不会被静默拼进当前 13 个 NA-1.3 模板。
 - **来源和采用配套。** 仓库提供安装说明、包元数据示例、归属/逐级传递要求、法律边界文档、验证脚本和 GitHub Actions。
-- **多语言项目入口。** 十种完整语言的项目介绍，有助于采用者先理解规则，再决定选用哪份许可证。
+- **多语言项目入口。** 十种完整语言的项目介绍，另有繁体中文导览摘要，有助于采用者先理解规则，再决定选用哪份许可证。
+- **明确的排除登记册。** 双语登记册区分外部可核查事实、权利人政策选择和未经核实的假设，并记录适用范围、证据局限、审查状态及没有自动日落的现状。
+- **安装安全回归测试。** 离线测试覆盖本项目 POSIX 安装示例，包括固定 SHA、无效内容、目标文件竞态和拒绝覆盖。
 - **可审查的研究记录。** 上游讨论、抽样 Fork 分支、采纳和拒绝理由以及致谢均有单独记录，不把社区提案冒充上游正式规则。
 - **法律限制与技术控制分层。** 严格版附加条款包含带日期、非穷尽的网络指标附表；双语网络指南说明如何核验和部署指标，避免把共享云 IP 当作身份确证，也不宣称许可证本身就是防火墙。
 
@@ -93,10 +101,11 @@ all_license_na/
 |---|---|---|---|
 | **The Shop** — [the-shop/mitnc](https://github.com/the-shop/mitnc) | MITNC-1.0、上游 Issues 和 Pull Requests | MIT + NO CLAUDE 思路的源头，以及 NA 改编所参考的公开讨论 | 标明上游思路来源；本项目独立维护，不代表上游背书 |
 | **LeonardoKidd** — [MITNC Strict 分支](https://github.com/leonardokidd/mitnc/tree/add-mitnc-strict-1.0)、[PR #89](https://github.com/the-shop/mitnc/pull/89) | 独立命名的 Strict 方案 | 单独版本/标识、明确路由范围、无 ZDR/企业计划捷径、输出洗白分析和补救机制 | 借鉴单独版本治理原则；不复制未合并的许可证文本，也不静默修改 NA-1.3 |
-| **debug-zhang** — [PR #62](https://github.com/the-shop/mitnc/pull/62) | 安全安装 LICENSE 的提案 | UTF-8 安全输入、固定来源提交、精确占位符校验、原子化防覆盖和离线回归测试 | 将安全原则落实到本项目已有的固定提交、校验和禁止覆盖的 POSIX/PowerShell 安装说明；上游脚本仍是未合并提案 |
-| **TurtlesMaster1** — [工具分支](https://github.com/TurtlesMaster1/mitnc/tree/improve-tooling)、[PR #108](https://github.com/the-shop/mitnc/pull/108) | Bash/PowerShell 安装脚本、TDMRep/robots 模板和测试 | 跨平台采用流程、避免意外覆盖、写入前校验、安装逻辑可测试 | 作为独立工具提案致谢；由于脚本、安装器、自动化和平台工作不属于本项目 Markdown-only 许可证范围，因此不采纳 |
-| **1-dcjiang** — [排除登记分支](https://github.com/1-dcjiang/mitnc/tree/add-exclusion-register)、[使用声明分支](https://github.com/1-dcjiang/mitnc/tree/add-usage-attestation)、[终止日期分支](https://github.com/1-dcjiang/mitnc/tree/add-sunset-clause) | 排除对象登记表、可选 Agent 自报日志和自动终止日期提案 | 明确记录排除依据、范围、状态及局限；披露自报日志的证据弱点 | 借鉴范围/状态透明化；不采用自动日落，也不把自报日志当作证明；登记表对终端用户的宽松解释不是本项目政策 |
+| **debug-zhang** — [PR #62](https://github.com/the-shop/mitnc/pull/62) | 安全安装 LICENSE 的提案 | UTF-8 安全输入、固定来源提交、精确占位符校验、原子化防覆盖和离线回归测试 | 已为本项目自己的 POSIX/PowerShell 安装说明增加离线回归测试；保留本项目 13 种 LicenseRef 和严格版检查，不复制仅适用于 MITNC 的脚本 |
+| **TurtlesMaster1** — [工具分支](https://github.com/TurtlesMaster1/mitnc/tree/improve-tooling)、[PR #108](https://github.com/the-shop/mitnc/pull/108) | Bash/PowerShell 安装脚本、TDMRep/robots 模板和测试 | 跨平台采用流程、避免意外覆盖、写入前校验、安装逻辑可测试 | 将安全校验与测试原则用于本项目固定版本的安装示例；不直接复制针对 MITNC 单文件的脚本或执行可变 main 的安装命令 |
+| **1-dcjiang** — [排除登记分支](https://github.com/1-dcjiang/mitnc/tree/add-exclusion-register)、[使用声明分支](https://github.com/1-dcjiang/mitnc/tree/add-usage-attestation)、[终止日期分支](https://github.com/1-dcjiang/mitnc/tree/add-sunset-clause)、[PR #111](https://github.com/the-shop/mitnc/pull/111) | 排除对象登记表、可选 Agent 自报日志和日落提案 | 明确列出排除依据、范围、状态与局限；说明自报日志的证据弱点 | 仅采纳登记结构，并建立符合 NA 政策的双语登记册；不导入上游按主体排除的实质政策、自动日落或自报日志 |
 | **Raindow-dev** — [CLAUDE.md 分支](https://github.com/Raindow-dev/mitnc/tree/docs/add-claude-md) | 非约束性的 Agent 提示 | 人类阅读完整许可证前，机器可读提示可以传达作者意愿 | 保留与 NA-1.3 一致的信息提示，同时明确其不具约束性且不能阻止访问 |
+| **minwiki7456** — [PR #57](https://github.com/the-shop/mitnc/pull/57) | Hugging Face 元数据、SPDX 文件头和 TDM 退出说明 | 正确描述自定义许可证元数据并保留逐文件来源信息 | 安装指南已加入 Hugging Face `license: other`、明确的 `license_name` 与 `license_link` 示例；不复制上游脚本 |
 | **PaulSpaceLab** — [PNAL](https://github.com/PaulSpaceLab/pnal) | 双语许可证指南及 [27 个场景 FAQ](https://github.com/PaulSpaceLab/pnal/blob/main/FAQ.md) | 私聊、自动路由、企业/ZDR、代理、多层中介、意外路由和无关工具等场景化回答 | 借鉴场景式说明方式；具体结论仍以所选 NA-1.3 文本为准 |
 | **Nagisa Nzenin** — [MITNC Pulse](https://github.com/nagisanzenin/mitnc-pulse) | 设计和统计方法说明 | 统计指标可追溯、暴露时间戳和记录、保留最后一次有效快照、披露不完整扫描 | 未来公布采用统计时可参考；当前不声称未经核实的采用数量 |
 | **ProgrammedSoul** — [CIC-NA](https://github.com/ProgrammedSoul/CIC-NA) | 面向非代码创作的 CC 风格许可证 | 图纸、模型、原理图和制造文件等相邻场景的需求 | 属于独立项目和独立许可架构，不直接复制到本软件模板系列 |
@@ -110,6 +119,7 @@ all_license_na/
 | **CipherLaw** — [expand-anthropic-exclusion](https://github.com/CipherLaw/mitnc/tree/expand-anthropic-exclusion) | 包含 MITNC-1.1 风格排除条款的社区分支 | 更明确地处理定向资助项目、间接中介和多层分包商 | 作为提案分支致谢；不是上游官方政策，也未复制为本项目有效条款 |
 | **CTanNH** — [mit-minus](https://github.com/CTanNH/mit-minus) | 覆盖多个实体类别和基础许可证家族的逐公司政策生成器 | 展示限制政策可以模块化、按实体分类 | 不并入 NA 模板：本项目仍专门针对 Anthropic；扩大到多家厂商须另行命名并审查 |
 | **jiwangyihao** — [no-anthropic-licenses](https://github.com/jiwangyihao/no-anthropic-licenses) | 独立的多许可证家族 No-Anthropic 套件 | 22 种参考许可证配置中的逐级传递和路由处理场景 | 作为独立、更严格的架构致谢；其许可证套件和同意机制并非本项目“所选官方原文 + 统一附加条款”的直接替代品，因此不复制 |
+| **PR #122 贡献者** — [繁体中文 README 提案](https://github.com/the-shop/mitnc/pull/122) | 繁体中文语言入口 | 为繁体中文使用者增加母语导览 | 已为本项目 13 种基础许可/26 份模板结构新增繁体中文导览摘要，并链接至完整简体中文指南 |
 | **SPDX 与原始许可证维护者** | [SPDX License List](https://spdx.org/licenses/) 及各基础许可证原文 | 基础许可证家族的正式标识和原始文本来源 | 原始版权及许可证声明仍归各自权利人；列出不代表其认可本项目 |
 
 本轮审阅涉及的 PR #58、#59、#62、#73、#89 和 #108 均按其 GitHub 当前状态区分提案与已合并规则；未合并内容不称为上游现行政策。新审阅的社区工具仅作为独立项目致谢，不表示本项目已集成或背书。当前分支快照和审查日期见 [UPSTREAM.md](UPSTREAM.md)。
