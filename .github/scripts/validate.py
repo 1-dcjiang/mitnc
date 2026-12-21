@@ -354,7 +354,7 @@ def main() -> int:
             "2.6 **No knowing use of crawler-derived copies",
             "9.3 **Network indicators are evidentiary aids",
             "Schedule A — Dated network and service indicators (2026-12-21)",
-            "216.73.216.0/22", "AS4167", "claude.googleapis.com",
+            "216.73.216.0/22", "AS4167", "209.249.57.0/24", "2607:6bc0:11::/48", "claude.googleapis.com",
             "34.162.46.92/32", "https://claude.com/.well-known/sail",
         ),
         "NETWORK-INDICATORS.md": (
