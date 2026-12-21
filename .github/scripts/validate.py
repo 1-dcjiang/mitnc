@@ -188,8 +188,10 @@ def check_readme(path: Path) -> None:
         fail(f"{path.name}: missing separate GPL-3.0NA-1.3 custom LicenseRef")
     if "NA-1.3" not in text:
         fail(f"{path.name}: current base-template edition is not documented")
-    if "# all_license_na (the-shop/mitnc)" not in text:
-        fail(f"{path.name}: project title must identify the upstream project in parentheses")
+    if "# all_license_na" not in text:
+        fail(f"{path.name}: original project title is missing")
+    if "# all_license_na (the-shop/mitnc)" in text:
+        fail(f"{path.name}: upstream attribution must not be appended to the README project title")
 
     first = text.splitlines()[0] if text.splitlines() else ""
     for name in README_FILES:
