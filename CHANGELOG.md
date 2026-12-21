@@ -17,6 +17,13 @@
 - Expanded bilingual project acknowledgements for safe-adoption tooling, runtime guardrails, read-only WAF auditing, multi-vendor policy builders and relevant fork branches. The documentation distinguishes external technical controls from operative license terms.
 - Extended CI validation to check the requested display title, newly acknowledged community projects, strict installer instructions and the latest upstream research references.
 - PR #89's separate standalone-template copying permission was reviewed but not added: creating a new reuse grant requires explicit approval from the relevant rights holder. No additional copyright permission is implied.
+- Restored `# all_license_na` as the title in all ten full-language README files. The upstream project name remains in dedicated attribution/credits, not the README heading; CI rejects reintroducing the suffix.
+- Hardened both installation guides: removed direct `curl -o LICENSE` examples, pinned adoption to a reviewed full commit SHA, validated the exact custom LicenseRef and edition-specific addendum marker, rejected unsafe path-shaped filenames and invalid UTF-8/BOM/CR line endings, and preserved no-overwrite/temporary-cleanup behavior for POSIX and PowerShell.
+- Added a worked mixed-license / separately authorized snapshot example in English and Chinese LEGAL guides, explicitly covering earlier irrevocable grants, new original work, third-party dependencies, exact commit/path scope and multi-contributor authority.
+- Refreshed bilingual upstream research with current PR/Issue statuses, newly reviewed fork branches, the PR #62 installer safety proposal, the Issue #52 shareholder discussion, and a comparison of historical branches against current main. Added credit for the independent jiwangyihao/no-anthropic-licenses suite without copying its separate license architecture.
+- Extended CI validation for README title restoration, strict installer checks, legal worked examples, current upstream review markers and community acknowledgements.
+- Requested repository slug target is `all_license_na_the-shop_mitnc`; the connected GitHub action set does not expose repository rename, so no rename is claimed or simulated in README text.
+
 - No license-template body, root LICENSE, historical CS-1.0 terms or project version was changed.
 
 ## 1.3.1 — 2026-12-20
