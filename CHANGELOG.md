@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — Markdown license edition and research refresh (project version remains 1.3.1)
+## Unreleased — strict-template integrity and upstream research refresh (project version remains 1.3.1)
 
 - Added 13 complete opt-in NA-STRICT-1.0 templates, one for each of the 13 original license families.
 - Added the canonical NA-STRICT-1.0-ADDENDUM.md master and NA-1.3-ADDENDUM.md master. The 13 strict templates share one byte-identical strict addendum; the 13 standard templates were verified against the byte-identical NA-1.3 master.
@@ -8,7 +8,9 @@
 - Added English and Simplified Chinese README matrix entries, project maps, advantages, legal-boundary notes and contributor acknowledgements for both selectable editions.
 - Rewrote CONTRIBUTING.md to define Markdown-only license/documentation contributions, verbatim official-text preservation and identical shared addendum requirements.
 - Refreshed bilingual upstream research with current PR/Issue discussion, newly observed forks and branch snapshots; clearly distinguished official upstream main from community fork branches.
-- No scripts, programs, GitHub Actions, workflows, CI configuration, installers, platform integrations, root LICENSE, historical CS-1.0 terms or project version were changed.
+- Strengthened `.github/scripts/validate.py` to verify all 13 strict templates, exact equality with the canonical strict addendum, exact equality of each standard addendum with its canonical master, and byte-identical original-license sections between each standard/strict pair.
+- Refreshed bilingual upstream research with later PRs #107/#108/#111, Issues #112/#130/#134/#139, new community tools and the `Raindow-dev/mitnc` `docs/add-claude-md` fork branch. Pending proposals and unmerged branches are explicitly labelled; unsafe bulk relicensing, unsupported adoption counts and policy wording that conflicts with NA scope are not adopted.
+- No license-template body, root LICENSE, historical CS-1.0 terms or project version was changed.
 
 ## 1.3.1 — 2026-12-20
 
