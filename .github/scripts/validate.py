@@ -126,6 +126,12 @@ def check_strict_templates() -> None:
 
         standard_text = read_text(standard_path)
         strict_text = read_text(strict_path)
+        standard_addendum = read_text(standard_addendum_path)
+        if not standard_text.endswith(standard_addendum):
+            fail(
+                f"{standard_name}: standard addendum differs from the canonical "
+                "NA-1.3-ADDENDUM.md text"
+            )
         for marker in (
             "Author of this NA edition: Qxw",
             "NA-STRICT-1.0 Addendum",
@@ -136,7 +142,7 @@ def check_strict_templates() -> None:
                 fail(f"{strict_name}: missing strict-template marker {marker!r}")
 
         identifier = re.search(
-            r"^SPDX-License-Identifier: (LicenseRef-[^\\s]+)$",
+            r"^SPDX-License-Identifier: (LicenseRef-[^\s]+)$",
             strict_text,
             re.M,
         )
