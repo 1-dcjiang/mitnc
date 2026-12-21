@@ -301,6 +301,10 @@ def check_project_support_docs() -> None:
             for marker in ("non-binding author notice", "zero-data-retention", "cannot technically guarantee"):
                 if marker not in text:
                     fail(f"{name}: missing non-binding access-notice marker {marker!r}")
+        elif name == "GOVERNANCE.md":
+            for marker in ("Default branch:", "Anyone may", "initiator/maintainer is the only person intended", "CODEOWNERS", "does not, by itself, prevent direct pushes"):
+                if marker not in text:
+                    fail(f"{name}: missing governance marker {marker!r}")
         elif name == "EXCLUSION-REGISTER.md":
             for marker in ("External fact / source record", "Rights Holder policy choice", "Unverified / evidence-limited", "## E-005", "no automatic sunset specified"):
                 if marker not in text:
@@ -318,7 +322,7 @@ def check_project_support_docs() -> None:
                 if marker not in text:
                     fail(f"{name}: missing policy-decision marker {marker!r}")
         elif name == "GOVERNANCE.md":
-            for marker in ("Default branch:", "`main`", "anyone may", "only the project initiator/maintainer", "CODEOWNERS"):
+            for marker in ("Default branch:", "`main`", "Anyone may", "initiator/maintainer is the only person intended", "CODEOWNERS"):
                 if marker not in text:
                     fail(f"{name}: missing governance marker {marker!r}")
 
@@ -399,6 +403,18 @@ def main() -> int:
             if marker not in tests_text:
                 fail(f"tests/test_installation_examples.py: missing test {marker!r}")
 
+    for name in ("CC0-1.0_NA.md", "CC0-1.0_NA_STRICT.md",
+                 "Unlicense_NA.md", "Unlicense_NA_STRICT.md"):
+        path = ROOT / name
+        if not path.is_file():
+            fail(f"{name}: missing high-risk reference template")
+        else:
+            template_text = read_text(path)
+            if "Public-domain compatibility warning" not in template_text:
+                fail(f"{name}: missing public-domain compatibility warning")
+            if "not recommended" not in template_text.lower():
+                fail(f"{name}: missing not-recommended status for enforceable exclusion")
+
     for name, markers in {
         "NA-STRICT-1.0-ADDENDUM.md": (
             "2.6 **No knowing use of crawler-derived copies",
@@ -436,7 +452,7 @@ def main() -> int:
             "User-agent: Claude-SearchBot", "__usage_ai-training",
             "Claude-Agent", "SAIL Feed", "IETF 草案",
         ),
-        "GOVERNANCE.md": ("open Fork", "main", "CODEOWNERS"),
+        "GOVERNANCE.md": ("public and accepts community participation", "`main`", "CODEOWNERS"),
     }.items():
         path = ROOT / name
         if not path.is_file():
