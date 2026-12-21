@@ -1,6 +1,6 @@
 **🌐 Bahasa:** [English](README.md) · [简体中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · **Bahasa Indonesia** · [اردو](README.ur.md)
 
-# all_license_na
+# all_license_na (MIT + NO CLAUDE License)
 
 **26 templat khusus lengkap untuk 13 keluarga lisensi resmi: 13 edisi NA-1.3 dan 13 edisi opsional yang lebih ketat, NA-STRICT-1.0.**
 
