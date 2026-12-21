@@ -88,6 +88,8 @@ NA-STRICT-1.0 is a deliberately stringent, Anthropic-specific option. It adds bo
 
 2.5 **No independent-user exception.** A licensee's own choice to use Claude or another Anthropic Product or Service to process this Work is prohibited even where the licensee is not affiliated with Anthropic and the use is performed for the licensee's own purposes. This restriction is specific to the Work and Licensed Project; it does not permanently disqualify that person from using unrelated works under unrelated licenses.
 
+2.6 **No knowing use of crawler-derived copies or intermediated retrieval.** A licensee must not knowingly retrieve, ingest, import, index, embed, summarize, evaluate, or otherwise use a copy or representation of the Work or Protected Material that the licensee knows, or has received clear and specific notice, was obtained, copied, cached, mirrored, indexed, or transformed through Prohibited Processing by or for an Excluded Party. This includes copies obtained through a search index, archive, proxy, mirror, dataset broker, answer engine, hosted browser, or other intermediary. The prohibition does not arise solely because a general-purpose website or search engine returns a result: the relevant Work or Protected Material must be identifiable, and the licensee must have the knowledge described above. Independently created material, public facts, lawful independent copies, and commentary that does not reproduce or disclose Protected Material are not automatically covered.
+
 ### 3. NO ANTHROPIC PRODUCTS IN THE LICENSED PROJECT
 
 3.1 **Project-wide condition.** The rights granted by this combined custom license are conditional on the licensee not using, incorporating, integrating, depending upon, deploying, operating, maintaining or providing any Anthropic Product or Service in, by, for, or in connection with the Licensed Project. This condition applies even where the licensee believes that no source text was included in a prompt or that the provider does not retain the submitted material.
@@ -160,6 +162,36 @@ NA-STRICT-1.0 is a deliberately stringent, Anthropic-specific option. It adds bo
 
 9.2 No license text, README, agent instruction, prompt, watermark, fingerprint, hook, access log or machine-readable signal can guarantee that a model, crawler, service or human will refuse or be technically prevented from accessing public material. A license establishes rights and obligations; it is not a firewall, access-control mechanism or proof that training occurred.
 
+9.3 **Network indicators are evidentiary aids, not a closed identity definition.** Schedule A below records selected hostnames, user-agent tokens, IP prefixes and autonomous system numbers published by Anthropic or collected by the independent Robotic project. A match is a reason to investigate and apply the substantive definitions in Sections 1 and 2; it is not, by itself, conclusive proof that a particular request was made by an Excluded Party. A non-match does not establish that a request is permitted. Shared cloud infrastructure, relays, proxies, NAT, hosting platforms, routing changes, spoofed headers and stale feeds can cause false positives or false negatives. The list is a dated snapshot and may become incomplete or obsolete. Later edits to a companion indicator file do not silently amend this Addendum or change the scope of an earlier grant.
+
+**Schedule A — Dated network and service indicators (2026-12-21)**
+
+The following indicators are included for defensive review and corroboration. They are not an instruction to block unrelated customers or shared infrastructure solely because they use the same network.
+
+**A.1 Anthropic crawler source prefixes from the published crawler feed** (https://claude.com/crawling/bots.json; feed creation time observed: 2026-12-19T23:26:35Z):
+
+- IPv4: 216.73.216.0/22, 34.162.230.222/32, 34.162.244.71/32, 34.162.191.81/32, 34.162.86.102/32, 136.79.143.251/32, 136.83.20.215/32, 34.162.111.78/32, 34.162.90.102/32, 34.162.27.34/32, 34.152.124.140/32, 34.153.21.190/32, 34.186.252.4/32, 34.162.153.71/32, 153.61.208.192/27.
+
+**A.2 Anthropic-published outbound service prefixes** (requests from Anthropic infrastructure to customer-operated systems; not crawler-only):
+
+- IPv4: 160.79.104.0/21, 153.61.208.0/20.
+
+**A.3 Anthropic-published inbound API / Console / claude.ai destination prefixes** (customer networks connecting to Anthropic; these are destination indicators, not crawler source addresses):
+
+- IPv4: 160.79.104.0/23, 153.61.224.0/22.
+- IPv6: 2607:6bc0::/48.
+
+**A.4 Autonomous system registrations referenced by Robotic** (snapshot source: ARIN organization/ASN registration and RIPE announced-prefix data; observed in the Robotic data snapshot dated 2026-12-20): AS4167, AS60808, AS399358, AS400243, AS401551. ASN matching can be broader than a specific product endpoint; independently verify the registrant, current routes and actual traffic before applying a network-wide block.
+
+**A.5 Anthropic service and routing hostnames documented in official materials** (hostnames are not IP addresses and do not prove the origin of a request): api.anthropic.com, claude.ai, claude.com, console.anthropic.com, platform.claude.com, claude.googleapis.com, and aws-external-anthropic.{region}.api.aws (replace {region} with the applicable AWS region). Hosted-browser source addresses for the Claude-Agent service are published separately at https://claude.com/.well-known/sail; that feed is dynamic and must be fetched and validated according to its own format rather than copied as a permanent static list.
+
+**A.6 User-agent tokens documented for Anthropic web access:** ClaudeBot, Claude-User, Claude-SearchBot, and Claude-Agent. User-agent strings are self-asserted and can be spoofed; verify source addresses where possible. ClaudeBot, Claude-User, and Claude-SearchBot are crawler/fetcher categories; Claude-Agent identifies hosted browser activity and is distinct from those crawlers.
+
+**A.7 Retired addresses are intentionally not active block indicators.** The official IP documentation lists 34.162.46.92/32, 34.162.102.82/32, 34.162.136.91/32, 34.162.142.92/32, and 34.162.183.95/32 as phased out. Do not copy these into an active block set unless a current authoritative source republishes them.
+
+**A.8 Scope and deployment warning.** The independent Robotic repository supplied nftables, Cloudflare WAF, IP-prefix and ASN-derived exports, not a comprehensive domain-deny list. Its preserved fork is a historical snapshot, not an authoritative live feed. The hostname list above is separately sourced from Anthropic's current official documentation. IP/ASN/hostname indicators cannot cover residential proxies, third-party datasets, unlisted cloud egress, shared infrastructure or custom relays. Apply only to systems and domains the operator controls; retain an allow/rollback path and review false positives before deployment.
+
+
 ### 10. CUSTOM-LICENSE STATUS AND COMPATIBILITY
 
 10.1 This combined text is a custom, source-available license, not the unmodified Original License and not an OSI-approved Open Source License. The custom identifier at the beginning of the complete template must be used where a licensing identifier is required. Do not label the complete template solely as MIT, Apache-2.0, GPL, BSD, CC0, Unlicense or another unmodified standard license.
@@ -169,6 +201,12 @@ NA-STRICT-1.0 is a deliberately stringent, Anthropic-specific option. It adds bo
 ### 11. DISCLAIMER
 
 THE WORK AND THIS ADDENDUM ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT, TO THE EXTENT PERMITTED BY APPLICABLE LAW. NOTHING IN THIS ADDENDUM GUARANTEES THAT A RESTRICTION IS ENFORCEABLE, THAT AN EXCLUDED PARTY CAN BE IDENTIFIED, THAT PUBLIC ACCESS CAN BE PREVENTED, OR THAT COPYING, MODEL TRAINING OR OTHER PROCESSING CAN BE DETECTED. ALL CLAIMS AND REMEDIES REMAIN SUBJECT TO APPLICABLE LAW AND THE RELEVANT COURT'S STANDARDS.
+
+---
+
+**NA-STRICT-1.0 provenance:** The original license section in each template is reproduced from the corresponding official/SPDX source without alteration. The NA-STRICT-1.0 Addendum is the common, project-authored restriction text maintained by all_license_na. The exact text of this Addendum must be identical in every NA-STRICT-1.0 template.  
+**NA-edition author:** Qxw · **Upstream concept:** The Shop / MITNC · **Project:** https://github.com/48ytw4q7zg-sudo/all_license_na
+
 
 ---
 
