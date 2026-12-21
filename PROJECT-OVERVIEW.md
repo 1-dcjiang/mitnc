@@ -43,6 +43,8 @@ all_license_na/
 │   └── Explanation and adoption notes for the published NA-STRICT-1.0 edition
 ├── EXCLUSION-REGISTER.md / EXCLUSION-REGISTER.zh-CN.md
 │   └── Scope, basis, evidence labels, end status and review limitations
+├── GOVERNANCE.md
+│   └── Public Fork/PR contribution model and maintainer-controlled main policy
 ├── POLICY-DECISIONS.md / POLICY-DECISIONS.zh-CN.md
 │   └── Documented policy choices and high-risk compatibility decisions
 ├── PROJECT-OVERVIEW.md / PROJECT-OVERVIEW.zh-CN.md
@@ -76,6 +78,7 @@ The ten full-language README files are `README.md`, `README.zh-CN.md`, `README.h
 - **Reviewable research and governance.** Upstream discussions, sampled Fork branches, decisions to adopt/reject, and acknowledgements are documented instead of treating community proposals as official upstream rules.
 - **Explicit exclusion register.** A bilingual register separates externally documented facts, rights-holder policy choices and unverified hypotheses, and records scope, evidence limits, review status and the absence of an automatic sunset.
 - **Install-safety regression tests.** Offline tests exercise the published POSIX installation example, including fixed-SHA checks, invalid content, destination races and no-overwrite behavior.
+- **Open contribution, controlled release.** Anyone may Fork, open Issues and submit PRs; the maintainer alone is intended to approve and merge the authoritative main branch. The repository avoids granting direct main write access as a condition of contribution.
 - **Legal and technical controls kept distinct.** The strict addendum includes a dated, non-exhaustive indicator schedule, while bilingual network guides explain how to verify and deploy indicators without treating shared cloud IPs as conclusive identity or claiming a license is a firewall.
 
 These are design and maintenance strengths, not proof that every restriction is enforceable in every jurisdiction. The project does not claim to be the largest license catalog, universally compatible, technically self-enforcing, or legally “the strictest” in all possible repositories.
@@ -140,6 +143,6 @@ This repository provides custom source-available license texts. They are not unm
 Use only rights you own or are authorized to license. Review the complete chosen template and seek qualified legal advice for important, commercial or cross-border adoption.
 
 
-## 6. Newly documented limitations and decisions
+## 7. Additional governance and decision records
 
-The project now maintains [POLICY-DECISIONS.md](POLICY-DECISIONS.md), which records the trade-off between entity-based exclusion and Work-specific tool-use restrictions, the limitations of proving knowledge without telemetry, the intended meaning and costs of the NA-1.3 1% beneficial-ownership threshold, and the treatment of future policy changes. It also prominently flags the CC0 and Unlicense combinations as high-risk and not recommended for enforceable exclusion because their original public-domain dedication / waiver language remains unchanged. This transparency is a project strength; it is not a claim that those combinations are enforceable.
+The project maintains [POLICY-DECISIONS.md](POLICY-DECISIONS.md) and [EXCLUSION-REGISTER.md](EXCLUSION-REGISTER.md) to document policy trade-offs, evidence labels, exclusion scope, review/end status and verification limits. The CC0 and Unlicense combinations are flagged as high-risk and are not recommended when enforceable exclusion is the objective, because their official public-domain dedication / waiver text remains unchanged. [GOVERNANCE.md](GOVERNANCE.md) describes the public Fork/PR model, maintainer-controlled main and the technical controls that still require owner-side GitHub settings.
